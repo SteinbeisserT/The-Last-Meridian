@@ -1,0 +1,479 @@
+{
+  "npcs": [
+    {
+      "id": "martha",
+      "name": "Meisterin Martha Blei",
+      "role": "Kesselschmiedin",
+      "districtId": "zahnradgassen",
+      "description": "Breitschultrig, rußgeschwärzte Schürze, lacht selten, aber dann wie ein Donnerwetter.",
+      "motivation": "Will ihre Gießerei sauber halten – plagt das Gewissen wegen eines heimlichen Nachtauftrags.",
+      "accentColor": "#e08a4b",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_martha",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 720,
+          "locationId": "giesserei",
+          "activity": "Gießt Messingringe am Schmelzofen"
+        },
+        {
+          "startMin": 720,
+          "endMin": 810,
+          "locationId": "zahnradplatz",
+          "activity": "Trinkt Schwarzbier am Dampfbrunnen"
+        },
+        {
+          "startMin": 810,
+          "endMin": 1080,
+          "locationId": "giesserei",
+          "activity": "Poliert Ausgleichsgewichte"
+        },
+        {
+          "startMin": 810,
+          "endMin": 1080,
+          "locationId": "werkstatt",
+          "activity": "Wartet auf dich in deiner Werkstatt, um den Bolzen abzusichern",
+          "priority": 10,
+          "condition": { "requiresFlags": ["flag_martha_hilft"] }
+        }
+      ]
+    },
+    {
+      "id": "pip",
+      "name": "Lehrling Pip",
+      "role": "Laufbursche & Tee-Kenner",
+      "districtId": "zahnradgassen",
+      "description": "Viel zu große Lederweste, hellwache Augen und immer ein Becher Zitronentee in der Hand.",
+      "motivation": "Möchte eines Tages echter Uhrmacher werden und sammelt jedes Gerücht der Stadt.",
+      "accentColor": "#d9b75b",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_pip",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 510,
+          "locationId": "werkstatt",
+          "activity": "Kehrt die Stufen vor deiner Werkstatt"
+        },
+        {
+          "startMin": 510,
+          "endMin": 900,
+          "locationId": "zahnradplatz",
+          "activity": "Beobachtet Passanten am Teestand"
+        },
+        {
+          "startMin": 900,
+          "endMin": 1080,
+          "locationId": "giesserei",
+          "activity": "Schleppt Kohlekörbe für Martha"
+        }
+      ]
+    },
+    {
+      "id": "jelena",
+      "name": "Kurierin Jelena Vane",
+      "role": "Botin der Stadtpost",
+      "districtId": "zahnradgassen",
+      "description": "Wettergegerbter Ledermantel, schmale Tasche voller Wachssiegel, trockener Spott auf den Lippen.",
+      "motivation": "Überlebt durch Neutralität – hat aber ein Herz für jene, die gegen den Rat aufbegehren.",
+      "accentColor": "#82a8b8",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 1, "loyal": 3 },
+      "rootDialogId": "dlg_jelena",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 600,
+          "locationId": "zahnradplatz",
+          "activity": "Sortiert versiegelte Postsäcke"
+        },
+        {
+          "startMin": 600,
+          "endMin": 840,
+          "locationId": "glashalle",
+          "activity": "Liefert Depeschen an den Rat"
+        },
+        {
+          "startMin": 840,
+          "endMin": 1080,
+          "locationId": "zahnradplatz",
+          "activity": "Raucht Nelkentabak am Brunnen"
+        }
+      ]
+    },
+    {
+      "id": "bramm",
+      "name": "Archivar Bramm",
+      "role": "Kontor-Chronist",
+      "districtId": "zahnradgassen",
+      "description": "Zwei Lesebrillen übereinander, tintenblaue Finger und ein Gedächtnis voller vergessener Baupläne.",
+      "motivation": "Fürchtet, dass die Stadt ihre eigene Geschichte verliert – was ironischerweise längst geschieht.",
+      "accentColor": "#a89882",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_bramm",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 660,
+          "locationId": "zahnradplatz",
+          "activity": "Katalogisiert alte Stadtrollen am Stand"
+        },
+        {
+          "startMin": 660,
+          "endMin": 960,
+          "locationId": "werkstatt",
+          "activity": "Durchstöbert deine alten Schubladen nach Entwürfen"
+        },
+        {
+          "startMin": 960,
+          "endMin": 1080,
+          "locationId": "zahnradplatz",
+          "activity": "Packt seine Akten vor der Abenddämmerung"
+        }
+      ]
+    },
+    {
+      "id": "dorn",
+      "name": "Ratsherr Aurelius Dorn",
+      "role": "Vorsitzender des Stadtrats",
+      "districtId": "glasviertel",
+      "description": "Samtkragen, goldener Siegelring mit weißem Wachs und ein Lächeln wie poliertes Eis.",
+      "motivation": "Will seine eigene Haut retten und hält die Angst der Bürger für ein Verwaltungsproblem.",
+      "accentColor": "#c95b5b",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 2, "loyal": 4 },
+      "rootDialogId": "dlg_dorn",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 840,
+          "locationId": "glashalle",
+          "activity": "Hält Audienzen und prüft Evakuierungslisten"
+        },
+        {
+          "startMin": 840,
+          "endMin": 1020,
+          "locationId": "salon_vermilion",
+          "activity": "Stolziert auf dem Maskenball in weißer Dominomaske"
+        },
+        {
+          "startMin": 1020,
+          "endMin": 1080,
+          "locationId": "glashalle",
+          "activity": "Bereitet heimlich seine Privatbarke ‚Albatros‘ vor"
+        }
+      ]
+    },
+    {
+      "id": "isolde",
+      "name": "Gräfin Isolde von Glass",
+      "role": "Mäzenin & Verbotene Astronomin",
+      "districtId": "glasviertel",
+      "description": "Silbernes Haar, tiefblaue Robe, Augen, die in der Vergangenheit nach einem verlorenen Namen suchen.",
+      "motivation": "Erinnert sich dunkel an den Ersten Konstrukteur und will wissen, warum das Bild im Salon ihr Herz bricht.",
+      "accentColor": "#7fb3c8",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_isolde",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 660,
+          "locationId": "salon_vermilion",
+          "activity": "Zeichnet Sternenbahnen auf Pergament"
+        },
+        {
+          "startMin": 660,
+          "endMin": 840,
+          "locationId": "glashalle",
+          "activity": "Streitet leise mit Ratsherr Dorn"
+        },
+        {
+          "startMin": 840,
+          "endMin": 1080,
+          "locationId": "salon_vermilion",
+          "activity": "Empfängt Gäste auf dem Maskenball"
+        }
+      ]
+    },
+    {
+      "id": "cassian",
+      "name": "Cassian Klee",
+      "role": "Schauspieler & Informationshändler",
+      "districtId": "glasviertel",
+      "description": "Federmantel, spöttische Verbeugung und drei verschiedene Akzente vor dem Mittagessen.",
+      "motivation": "Verkauft Geheimnisse, hasst aber Monopole – besonders die des Rates.",
+      "accentColor": "#b882c4",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 1, "loyal": 3 },
+      "rootDialogId": "dlg_cassian",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 780,
+          "locationId": "glashalle",
+          "activity": "Sammelt Gerüchte unter den Schreibern"
+        },
+        {
+          "startMin": 780,
+          "endMin": 1080,
+          "locationId": "salon_vermilion",
+          "activity": "Führt durch die Logen des Maskenballs"
+        }
+      ]
+    },
+    {
+      "id": "greta",
+      "name": "Greta Soot",
+      "role": "Hausmeisterin des Glasviertels",
+      "districtId": "glasviertel",
+      "description": "Graues Kopftuch, Schlüsselbund mit vierzig Bärten, hört durch jedes Schlüsselloch.",
+      "motivation": "Schützt die einfachen Dienstboten vor den Ränken des Rates.",
+      "accentColor": "#8b949e",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 1, "loyal": 3 },
+      "rootDialogId": "dlg_greta",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 720,
+          "locationId": "salon_vermilion",
+          "activity": "Wachst das Parkett vor dem Maskenball"
+        },
+        {
+          "startMin": 720,
+          "endMin": 1080,
+          "locationId": "glashalle",
+          "activity": "Putzt die hohen Buntglasbögen"
+        }
+      ]
+    },
+    {
+      "id": "nadia",
+      "name": "Kapitänin Nadia Rourke",
+      "role": "Nebelschifferin",
+      "districtId": "tiefenkais",
+      "description": "Tiefe Narbe über der Braue, Messingkompass am Gürtel, spricht so knapp wie ein Telegramm.",
+      "motivation": "Hält die ‚Silberkiemen‘ flugbereit, ringt aber um die Medizin-Kisten für die Klinik.",
+      "accentColor": "#63a388",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_nadia",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 690,
+          "locationId": "nebeldock",
+          "activity": "Überprüft die Auftriebsschläuche der ‚Silberkiemen‘"
+        },
+        {
+          "startMin": 690,
+          "endMin": 870,
+          "locationId": "untergrund_taverne",
+          "activity": "Handelt mit Proviant und Wacholderschnaps"
+        },
+        {
+          "startMin": 870,
+          "endMin": 1080,
+          "locationId": "nebeldock",
+          "activity": "Macht die Leinen für den Ernstfall klar"
+        }
+      ]
+    },
+    {
+      "id": "tarek",
+      "name": "Sprengmeister Tarek ‚Zunder‘",
+      "role": "Untergrund-Ingenieur",
+      "districtId": "tiefenkais",
+      "description": "Verbrannte Ärmel, breites Grinsen und zitternde Finger unter dem schwarzen Humor.",
+      "motivation": "Brauchte Geld für Medikamente seiner Schwester; ahnt nicht, dass sein Auftrag ganz Dock 7 zerfetzt.",
+      "accentColor": "#d96b43",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 1, "loyal": 3 },
+      "rootDialogId": "dlg_tarek",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 780,
+          "locationId": "untergrund_taverne",
+          "activity": "Trinkt schwarzen Kaffee und prüft Zündschnüre"
+        },
+        {
+          "startMin": 780,
+          "endMin": 1080,
+          "locationId": "nebeldock",
+          "activity": "Überwacht die Sprengkapseln am Hauptträger"
+        },
+        {
+          "startMin": 780,
+          "endMin": 1080,
+          "locationId": "untergrund_taverne",
+          "activity": "Entschärft reumütig seine Vorräte und hilft Dr. Mohn",
+          "priority": 10,
+          "condition": { "requiresFlags": ["flag_tarek_gestoppt"] }
+        }
+      ]
+    },
+    {
+      "id": "helena",
+      "name": "Dr. Helena Mohn",
+      "role": "Ärztin der Dock-Klinik",
+      "districtId": "tiefenkais",
+      "description": "Blutunterlaufene Augen, ruhige Hände, riecht nach Äther und Kamille.",
+      "motivation": "Kämpft gegen die mysteriöse Chrono-Amnesie und versucht verzweifelt, Erinnerungen zu retten.",
+      "accentColor": "#72b8a8",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_helena",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 900,
+          "locationId": "untergrund_taverne",
+          "activity": "Untersucht Arbeiter mit Gedächtnislücken"
+        },
+        {
+          "startMin": 900,
+          "endMin": 1080,
+          "locationId": "nebeldock",
+          "activity": "Wartet auf ihre überfällige Medizinkiste"
+        }
+      ]
+    },
+    {
+      "id": "clara",
+      "name": "Prof. Dr. Clara Voss",
+      "role": "Astrophysikerin",
+      "districtId": "observatorium",
+      "description": "Kreidestaub auf den Brillen, redet schneller, als andere mitdenken können.",
+      "motivation": "Will beweisen, dass Meridian nicht aus Zufall stürzt, und sucht nach einer Gegenfrequenz.",
+      "accentColor": "#9d8cd6",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_clara",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 840,
+          "locationId": "kuppel",
+          "activity": "Misst die Schwingungen des großen Zifferblatts"
+        },
+        {
+          "startMin": 840,
+          "endMin": 1080,
+          "locationId": "archivturm",
+          "activity": "Berechnet Gegenschwingungen an der großen Tafel"
+        },
+        {
+          "startMin": 840,
+          "endMin": 1080,
+          "locationId": "kuppel",
+          "activity": "Bleibt in der Kuppel, weil der Archivturm verschlossen ist",
+          "priority": -1
+        }
+      ]
+    },
+    {
+      "id": "lukas",
+      "name": "Lukas Winter",
+      "role": "Rechen-Assistent",
+      "districtId": "observatorium",
+      "description": "Perfekt gekämmtes Haar, zerknitterter Stehkragen, blickt ständig nervös über die Schulter.",
+      "motivation": "Wird von Ratsherr Dorn erpresst, die Resonanz-Berichte zu fälschen.",
+      "accentColor": "#6f86ad",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 1, "loyal": 3 },
+      "rootDialogId": "dlg_lukas",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 720,
+          "locationId": "kuppel",
+          "activity": "Schreibt korrigierte Messprotokolle"
+        },
+        {
+          "startMin": 720,
+          "endMin": 900,
+          "locationId": "glashalle",
+          "activity": "Erstatten Dorn unter vier Augen Bericht"
+        },
+        {
+          "startMin": 900,
+          "endMin": 1080,
+          "locationId": "kuppel",
+          "activity": "Sortiert die Nachtlinsen"
+        }
+      ]
+    },
+    {
+      "id": "nullsieben",
+      "name": "Kurator ‚Null-Sieben‘",
+      "role": "Messing-Automaton",
+      "districtId": "observatorium",
+      "description": "Ein zwei Meter hoher Uhrwerk-Archivar mit leuchtender Bernsteindiode und höflicher Melancholie.",
+      "motivation": "Hütet das Vermächtnis seines Schöpfers und sehnt sich danach, die letzte Sprachwalze endlich abzuspielen.",
+      "accentColor": "#c89b3c",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_nullsieben",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 1080,
+          "locationId": "archivturm",
+          "activity": "Katalogisiert Wachswalzen im Turm der Berechnungen"
+        }
+      ]
+    },
+    {
+      "id": "gideon",
+      "name": "Groß-Konstrukteur Gideon Falk",
+      "role": "Hüter des Chronarchen",
+      "districtId": "uhrwerk",
+      "description": "Langer kupferfarbener Mantel, silberne Brille, Augen voller Müdigkeit über Jahrhunderten von Schleifen.",
+      "motivation": "Gegenspieler: Behält seine Erinnerungen und hält Meridian im 12h-Kreis gefangen, weil draußen das Aschmeer brennt.",
+      "accentColor": "#d96b43",
+      "initialTrust": 0,
+      "trustThresholds": { "friendly": 2, "loyal": 4 },
+      "rootDialogId": "dlg_gideon",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 960,
+          "locationId": "vorhalle_uhrwerk",
+          "activity": "Überwacht die Ätherleitungen der Aufzugsbrücken"
+        },
+        {
+          "startMin": 960,
+          "endMin": 1080,
+          "locationId": "herz_chronarch",
+          "activity": "Steht am Hemmungsrad und wartet auf 18:00"
+        }
+      ]
+    },
+    {
+      "id": "seraphina",
+      "name": "Wächterin Seraphina Kamm",
+      "role": "Blinde Ring-Mechanikerin",
+      "districtId": "uhrwerk",
+      "description": "Trägt ein Tuch über den Augen und horcht mit einer Stimmgabel an den Messingträgern.",
+      "motivation": "Kennt den Klang deines Herzschlags und deiner Arbeit – zweifelt langsam an Gideons Weg.",
+      "accentColor": "#d6a16b",
+      "initialTrust": 1,
+      "trustThresholds": { "friendly": 2, "loyal": 3 },
+      "rootDialogId": "dlg_seraphina",
+      "schedule": [
+        {
+          "startMin": 360,
+          "endMin": 1080,
+          "locationId": "vorhalle_uhrwerk",
+          "activity": "Horcht mit ihrer Stimmgabel auf den Takt des zwölften Zahns"
+        }
+      ]
+    }
+  ]
+}

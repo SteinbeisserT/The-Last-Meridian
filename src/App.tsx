@@ -1,0 +1,158 @@
+import { useEffect, useState } from 'preact/hooks';
+import { gameStore } from './core/store';
+import { MeridianCanvas, type MeridianCanvasHandle } from './render/MeridianCanvas';
+import { audioEngine } from './systems/audioEngine';
+import { fullscreenManager, type FullscreenState } from './systems/fullscreen';
+import { DebugOverlay } from './ui/DebugOverlay';
+import { DialogOverlay } from './ui/DialogOverlay';
+import { EndingModal } from './ui/EndingModal';
+import { HudBar } from './ui/HudBar';
+import { JournalModal } from './ui/JournalModal';
+import { LocationPanel } from './ui/LocationPanel';
+import { LoopResetModal } from './ui/LoopResetModal';
+import { MapModal } from './ui/MapModal';
+import { MindPalaceModal } from './ui/MindPalaceModal';
+import { SaveLoadModal } from './ui/SaveLoadModal';
+import { SettingsModal } from './ui/SettingsModal';
+import { TitleScreen } from './ui/TitleScreen';
+import { ToastStack } from './ui/ToastStack';
+
+export default function App() {
+  const [, setTick] = useState(0);
+  const [canvasHandle, setCanvasHandle] = useState<MeridianCanvasHandle | null>(null);
+  const [fsState, setFsState] = useState<FullscreenState>(() => fullscreenManager.getState());
+
+  useEffect(() => {
+    const unsubStore = gameStore.subscribe(() => setTick((t) => t + 1));
+    const unsubFs = fullscreenManager.subscribe(setFsState);
+
+    const handlePointerUnlock = () => {
+      if (gameStore.getState().meta.hasStarted) {
+        audioEngine.unlockAndStart();
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+        return;
+      }
+
+      const state = gameStore.getState();
+      if (!state.meta.hasStarted) return;
+
+      if (e.key === 'Escape') {
+        if (gameStore.getActiveDialog()) {
+          gameStore.closeDialog();
+        } else if (gameStore.getActiveModal()) {
+          gameStore.setModal(null);
+        } else if (fullscreenManager.getState().isZenMode) {
+          fullscreenManager.exitZen();
+        }
+        return;
+      }
+
+      if (gameStore.getActiveDialog()) return;
+
+      switch (e.key.toLowerCase()) {
+        case 'g':
+          gameStore.setModal(gameStore.getActiveModal() === 'mind_palace' ? null : 'mind_palace');
+          break;
+        case 'k':
+          gameStore.setModal(gameStore.getActiveModal() === 'map' ? null : 'map');
+          break;
+        case 'j':
+          gameStore.setModal(gameStore.getActiveModal() === 'journal' ? null : 'journal');
+          break;
+        case ' ':
+          e.preventDefault();
+          gameStore.togglePause();
+          break;
+      }
+    };
+
+    window.addEventListener('pointerdown', handlePointerUnlock, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      unsubStore();
+      unsubFs();
+      window.removeEventListener('pointerdown', handlePointerUnlock);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const state = gameStore.getState();
+  const activeModal = gameStore.getActiveModal();
+  const activeDialog = gameStore.getActiveDialog();
+  const toasts = gameStore.getToasts();
+  const catastrophePending = gameStore.isCatastrophePending();
+  const nearbyFocus = gameStore.getNearbyFocus();
+  const trackedNpcId = gameStore.getTrackedNpcId();
+
+  return (
+    <div class="relative min-h-dvh w-full overflow-x-hidden">
+      <MeridianCanvas onReady={setCanvasHandle} />
+
+      {!state.meta.hasStarted ? (
+        <TitleScreen />
+      ) : (
+        <>
+          {!fsState.isZenMode ? (
+            <HudBar state={state} activeModal={activeModal} fullscreen={fsState} />
+          ) : (
+            <button
+              type="button"
+              onClick={() => fullscreenManager.exitZen()}
+              style={{
+                top: 'max(0.75rem, var(--safe-top))',
+                right: 'max(0.75rem, var(--safe-right))',
+              }}
+              class="fixed z-30 min-h-[44px] rounded-lg border border-[var(--border-brass)] bg-[#0d0f14]/90 px-3.5 py-2 text-xs font-medium text-[#f2d388] shadow-lg hover:bg-[#181d28]"
+            >
+              Vollbild beenden
+            </button>
+          )}
+
+          <ToastStack toasts={toasts} />
+          <DebugOverlay />
+
+          {catastrophePending && (
+            <div
+              class="fixed inset-0 z-50 flex items-center justify-center bg-[#330d0b]/68 p-6 text-center"
+              role="alert"
+            >
+              <div class="max-w-lg rounded-xl border border-[#d96b43] bg-[#130b0d]/95 p-7 shadow-2xl">
+                <p class="font-mono-tabular text-sm tracking-[0.2em] text-[#e37b54]">18:00 UHR</p>
+                <h2 class="font-display mt-2 text-3xl font-bold text-[#f7ece4]">
+                  Der Chronarch schlägt zwölfmal
+                </h2>
+                <p class="mt-2 text-sm text-[#dec5bc]">
+                  Die Anker lösen sich. Meridian sinkt in das Nebelmeer...
+                </p>
+              </div>
+            </div>
+          )}
+
+          {!activeModal && !activeDialog && !catastrophePending && (
+            <LocationPanel
+              state={state}
+              nearbyFocus={nearbyFocus}
+              trackedNpcId={trackedNpcId}
+              canvasHandle={canvasHandle}
+              isTouchEnvironment={fsState.isTouchEnvironment}
+            />
+          )}
+
+          {activeDialog && <DialogOverlay session={activeDialog} state={state} />}
+          {activeModal === 'mind_palace' && <MindPalaceModal state={state} />}
+          {activeModal === 'map' && <MapModal state={state} />}
+          {activeModal === 'journal' && <JournalModal state={state} />}
+          {activeModal === 'saves' && <SaveLoadModal />}
+          {activeModal === 'settings' && <SettingsModal state={state} />}
+          {activeModal === 'loop_reset' && <LoopResetModal state={state} />}
+          {activeModal === 'ending' && <EndingModal state={state} />}
+        </>
+      )}
+    </div>
+  );
+}

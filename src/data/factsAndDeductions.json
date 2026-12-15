@@ -1,0 +1,362 @@
+{
+  "facts": [
+    {
+      "id": "fakt_taschenuhr",
+      "title": "Die gesprungene Taschenuhr",
+      "category": "spur",
+      "summary": "Deine eigene Messinguhr trägt die Gravur ‚Vergiss den 12. Zahn nicht‘.",
+      "detail": "Als du um 06:00 erwacht bist, lag sie warm in deiner Handfläche. Das Glas ist gesprungen, doch das Werk schlägt exakt synchron zum Chronarchen über der Stadt.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": false
+    },
+    {
+      "id": "fakt_absturz_1800",
+      "title": "Der Sturz um 18:00",
+      "category": "mechanik",
+      "summary": "Jeden Tag um Punkt 18:00 schlägt der Chronarch zwölfmal und Meridian stürzt ab.",
+      "detail": "Niemand in der Stadt behält die Katastrophe im Gedächtnis – außer dir. Mit jedem Reset bröckeln jedoch ungesicherte Erinnerungen.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": false
+    },
+    {
+      "id": "fakt_spur_giesserei",
+      "title": "Notiz zur Kesselschmiede",
+      "category": "spur",
+      "summary": "Deine alte Handschrift verweist auf Meisterin Martha Blei in der Gießerei.",
+      "detail": "Eine frühere Version deiner selbst hat diese Kreidezeile für den Morgen aufbewahrt.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_zwoelfter_zahn",
+      "title": "Der abgefeilte zwölfte Zahn",
+      "category": "mechanik",
+      "summary": "In deiner Taschenuhr fehlt exakt der zwölfte Zahn des Hemmungsrads.",
+      "detail": "Kein Produktionsfehler – jemand hat ihn mit einer Präzisionsfeile entfernt, als sollte genau dieser Schlag nie vollständig greifen.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_maskenball_termin",
+      "title": "Maskenball ab 14:00",
+      "category": "spur",
+      "summary": "Ab 14:00 Uhr versammelt sich der Adel im Salon der Gräfin.",
+      "detail": "Unter den goldenen Masken fallen die Zungen leichter als in den Sitzungssälen des Rates.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_bolzen_auftrag",
+      "title": "Der heimliche Gegengewichts-Bolzen",
+      "category": "spur",
+      "summary": "Meisterin Martha goss heimlich einen schweren Sonderbolzen für den Chronarchen.",
+      "detail": "Der Auftraggeber zahlte in altem Gold und siegelte den Brief mit weißem Wachs aus dem Glasviertel.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_bote_glasviertel",
+      "title": "Der Bote vor Morgengrauen",
+      "category": "person",
+      "summary": "Lehrling Pip sah um 05:30 einen Boten mit weißem Wachssiegel an der Gießerei.",
+      "detail": "Der Bote trug die Livree des Rates und humpelte leicht am linken Bein.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_alte_skizze",
+      "title": "Vergilbte Chronarch-Skizze",
+      "category": "geheimnis",
+      "summary": "Archivar Bramm besitzt Ur-Entwürfe des Chronarchen – mit deinen Initialen.",
+      "detail": "Das Papier ist brüchig, doch die Federführung der Zahlen gleicht deiner heutigen Handschrift bis ins Detail.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_passierschein_glasviertel",
+      "title": "Passierschein ins Glasviertel",
+      "category": "spur",
+      "summary": "Kurierin Jelena öffnet dir den Übergang ins Glasviertel.",
+      "detail": "Ein gestempelter Kurier-Ausweis erlaubt jederzeit den Aufstieg über die Kristalltreppen.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_tiefenkais_weg",
+      "title": "Schmuggelweg in die Tiefenkais",
+      "category": "spur",
+      "summary": "Ein verborgener Lastenaufzug führt hinab zu Nebeldock 7.",
+      "detail": "Pip oder Jelena verraten dir den sicheren Einstieg in die Unterstadt.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_evakuierung_rat",
+      "title": "Geheime Fluchtbarke des Rates",
+      "category": "geheimnis",
+      "summary": "Ratsherr Dorn lässt für 17:50 eine Luftbarke nur für den inneren Kreis betanken.",
+      "detail": "Während die Bevölkerung in der Schleife gefangen bleibt, will der Rat notfalls allein über den Nebel entkommen.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_portraet_glasviertel",
+      "title": "Das verhüllte Porträt",
+      "category": "person",
+      "summary": "Gräfin Isolde bewahrt ein Porträt von dir als ‚Erster Konstrukteur‘ auf.",
+      "detail": "Gemalt vor Jahren – doch deine Erinnerungen an jene Zeit sind wie abgeschnitten.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_isolde_brief",
+      "title": "Isoldes ungesiegelter Brief",
+      "category": "geheimnis",
+      "summary": "‚Wenn die Stadt je zu brennen droht, halte die zwölf Stunden fest – bis ich zurückkehre.‘",
+      "detail": "Isolde übergibt dir den Schlüssel zu deiner eigenen Vergangenheit im Observatorium.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_maskenball_gefluester",
+      "title": "Passwort ‚AUREA-XII‘",
+      "category": "mechanik",
+      "summary": "Beim Maskenball flüstern Eingeweihte das heutige Losungswort zum Uhrwerk.",
+      "detail": "Ohne dieses Wort bleiben die Aufzugsbrücken des Chronarchen blockiert.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_observatorium_einladung",
+      "title": "Zugang zum Observatorium",
+      "category": "spur",
+      "summary": "Empfehlung oder Schlüssel öffnen die Astrolabium-Kuppel.",
+      "detail": "Gräfin Isolde oder Kurierin Jelena öffnen dir den Weg hinauf zu den Wissenschaftlern.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_sprengung_1745",
+      "title": "Sabotage an den Tiefenkais (17:45)",
+      "category": "mechanik",
+      "summary": "Tarek wurde angeheuert, um 17:45 die Hauptventile von Dock 7 zu sprengen.",
+      "detail": "Der Auftrag stammt vom selben weißen Siegel wie Marthas Bolzen – jemand will verhindern, dass Beweise oder Boote entkommen.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_nadia_schiff",
+      "title": "Nadias Nebelboot ‚Silberkiemen‘",
+      "category": "spur",
+      "summary": "Kapitänin Nadia besitzt das einzige flugfähige Langstreckenboot im Dock.",
+      "detail": "Im Laderaum liegen Kisten mit knapper Medizin für die Dock-Klinik – ein harter Konflikt zwischen Ladung und Passagieren.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_chrono_amnesie",
+      "title": "Die schleichende Chrono-Amnesie",
+      "category": "mechanik",
+      "summary": "Dr. Mohn belegt, dass jede Schleife Erinnerungen aller Bürger ausfranst.",
+      "detail": "Der Reset ist nicht kostenlos – bleibt die Stadt ewig in diesen 12 Stunden, verliert Meridian irgendwann sein ganzes Selbst.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_resonanz_berechnung",
+      "title": "Gesteuerte Resonanz-Katastrophe",
+      "category": "mechanik",
+      "summary": "Prof. Voss beweist: Punkt 18:00 zündet ein innerer Impuls den Chronarchen.",
+      "detail": "Es ist kein natürlicher Defekt. Das zwölfte Zahnrad wird absichtlich als Auslöser missbraucht.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_archiv_schluessel",
+      "title": "Archiv-Schlüssel des Observatoriums",
+      "category": "spur",
+      "summary": "Öffnet den Turm der Verbotenen Berechnungen.",
+      "detail": "Lukas Winter oder Prof. Voss händigen dir den schweren Messingschlüssel aus.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_sprachwalze",
+      "title": "Die eigene Sprachwalze (Schleife 1)",
+      "category": "geheimnis",
+      "summary": "Auf Null-Siebens Messingwalze spricht deine eigene Stimme aus Schleife 1.",
+      "detail": "‚Mein Name ist ... und ich schließe heute das Werk, bevor das Aschmeer uns erreicht. Gideon, versprich mir, dass du mich weckst, wenn es vorbei ist.‘",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_krieg_draussen",
+      "title": "Das Aschmeer draußen",
+      "category": "geheimnis",
+      "summary": "Hinter den Wolken brennt die Welt in einem verheerenden Ätherkrieg.",
+      "detail": "Meridian floh einst in den Himmel, weil unten nichts als glühende Asche übrig blieb.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_gideon_anker",
+      "title": "Gideons Äther-Anker",
+      "category": "person",
+      "summary": "Groß-Konstrukteur Gideon Falk behält jede einzelne Schleife im Gedächtnis.",
+      "detail": "Er nutzt den Kern des Chronarchen als Schutzschild für die Stadt – und als persönlichen Gedächtnisanker.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "fakt_sabotage_netzwerk",
+      "title": "Schlussfolgerung: Das weiße Siegel",
+      "category": "schlussfolgerung",
+      "summary": "Ein koordiniertes Netzwerk zwischen Rat, Gießerei und Tiefenkais bereitet den 18:00-Impuls vor.",
+      "detail": "Der Sonderbolzen und der geheime Bote gehören zusammen – jemand hält den Mechanismus absichtlich auf Kurs.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    },
+    {
+      "id": "fakt_selbst_konstrukteur",
+      "title": "Schlussfolgerung: Du bist der Erste Konstrukteur",
+      "category": "schlussfolgerung",
+      "summary": "Du selbst hast den Chronarchen in einer vergessenen Schleife gebaut.",
+      "detail": "Handschrift, Porträt und Sprachwalze lassen keinen Zweifel: Die Maschine am Himmel ist dein eigenes Werk – und deine Strafe.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    },
+    {
+      "id": "fakt_gideon_motiv_krieg",
+      "title": "Schlussfolgerung: Gideons Dilemma",
+      "category": "schlussfolgerung",
+      "summary": "Gideon bewahrt die Zeitschleife, um Meridian vor dem Aschmeer draußen zu retten.",
+      "detail": "Er ist kein blinder Bösewicht, sondern ein gebrochener Hüter, der vor einer unmöglichen Wahl kapituliert hat.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    },
+    {
+      "id": "fakt_zugang_uhrwerk",
+      "title": "Schlussfolgerung: Der Weg ins Uhrwerk",
+      "category": "schlussfolgerung",
+      "summary": "Kombination aus Isoldes Schlüsselbrief und dem Passwort ‚AUREA-XII‘.",
+      "detail": "Damit lassen sich die großen Aufzugsbrücken hinauf in den Chronarchen entriegeln.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    },
+    {
+      "id": "fakt_resonanz_harmonie",
+      "title": "Schlussfolgerung: Harmonische Gegen-Resonanz",
+      "category": "schlussfolgerung",
+      "summary": "Die 18:00-Welle lässt sich neutralisieren statt abbrechen.",
+      "detail": "Wenn man die berechnete Frequenz mit dem Gedächtnis-Echo synchronisiert, bleibt die Schwerkraft stabil – auch nach 18:00.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    },
+    {
+      "id": "fakt_fluchtweg_klar",
+      "title": "Schlussfolgerung: Flucht über den Nebel",
+      "category": "schlussfolgerung",
+      "summary": "Sowohl Dorns Barke als auch Nadias Schiff könnten Meridian verlassen.",
+      "detail": "Ein bitterer Ausweg für wenige – während die schwebende Stadt hinter ihnen stirbt.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    },
+    {
+      "id": "fakt_offene_hemmung_theorie",
+      "title": "Schlussfolgerung: Die Offene Hemmung",
+      "category": "schlussfolgerung",
+      "summary": "Der geheime dritte Ausweg: Du kennst das Werk und kannst die Schleife sanft öffnen.",
+      "detail": "Als Erbauer des Chronarchen und mit Prof. Voss’ Resonanzformel kannst du Meridian im Himmel halten und in eine freie Zukunft führen – vorausgesetzt, die Stadt hilft dir rechtzeitig.",
+      "decayLoops": 0,
+      "anchorable": false,
+      "isConclusion": true
+    }
+  ],
+  "deductions": [
+    {
+      "id": "ded_sabotage_spur",
+      "title": "Das weiße Siegel",
+      "requiredFacts": ["fakt_bolzen_auftrag", "fakt_bote_glasviertel"],
+      "resultFactId": "fakt_sabotage_netzwerk",
+      "insightText": "Der heimliche Bolzen aus der Gießerei wurde vor Morgengrauen von einem Ratsboten bestellt. Der Absturz ist kein Unfall.",
+      "hintText": "Verbinde Marthas Gussauftrag mit Pips Beobachtung vor Morgengrauen."
+    },
+    {
+      "id": "ded_selbst_konstrukteur",
+      "title": "Das Werk deiner eigenen Hände",
+      "requiredFacts": ["fakt_alte_skizze", "fakt_sprachwalze"],
+      "resultFactId": "fakt_selbst_konstrukteur",
+      "insightText": "Die alte Skizze aus Bramms Archiv und die Stimme auf Null-Siebens Walze stammen beide von dir. Du hast den Chronarchen erschaffen!",
+      "hintText": "Vergleiche deine alte Handschrift in den Bauplänen mit der Stimme auf der Sprachwalze."
+    },
+    {
+      "id": "ded_gideon_motiv",
+      "title": "Warum die Uhr schlagen muss",
+      "requiredFacts": ["fakt_krieg_draussen", "fakt_gideon_anker"],
+      "resultFactId": "fakt_gideon_motiv_krieg",
+      "insightText": "Gideon behält seine Erinnerungen nicht aus Eitelkeit – er hält die zwölf Stunden aus Angst vor dem brennenden Aschmeer draußen fest.",
+      "hintText": "Setze die Nachricht aus der Außenwelt in Bezug zu Gideons Äther-Anker."
+    },
+    {
+      "id": "ded_zugang_uhrwerk",
+      "title": "Die Brücke zum Chronarchen",
+      "requiredFacts": ["fakt_maskenball_gefluester", "fakt_isolde_brief"],
+      "resultFactId": "fakt_zugang_uhrwerk",
+      "insightText": "Mit Isoldes Wissen über den Ersten Konstrukteur und dem beim Maskenball belauschten Losungswort ‚AUREA-XII‘ kannst du den Aufzug ins Uhrwerk aktivieren.",
+      "hintText": "Kombiniere das Passwort vom Maskenball mit Gräfin Isoldes altem Abschiedsbrief."
+    },
+    {
+      "id": "ded_resonanz_harmonie",
+      "title": "Gegenschwingung statt Bruch",
+      "requiredFacts": ["fakt_resonanz_berechnung", "fakt_chrono_amnesie"],
+      "resultFactId": "fakt_resonanz_harmonie",
+      "insightText": "Dieselbe Resonanz, die Erinnerungen löscht, trägt das Gewicht der Stadt. Stimmt man den Takt harmonisch um, bleibt Meridian in der Luft.",
+      "hintText": "Verknüpfe Prof. Voss’ Resonanzformel mit Dr. Mohns Erkenntnissen zur Chrono-Amnesie."
+    },
+    {
+      "id": "ded_fluchtweg",
+      "title": "Rettung über die Wolken",
+      "requiredFacts": ["fakt_nadia_schiff", "fakt_evakuierung_rat"],
+      "resultFactId": "fakt_fluchtweg_klar",
+      "insightText": "Du kennst nun sowohl die geheime Barke des Rates als auch Nadias Schmuggelroute über den Nebel.",
+      "hintText": "Kombiniere das Geheimmanifest des Rates mit Kapitänin Nadias Fluchtboot."
+    },
+    {
+      "id": "ded_offene_hemmung",
+      "title": "Die Offene Hemmung",
+      "requiredFacts": ["fakt_selbst_konstrukteur", "fakt_resonanz_harmonie"],
+      "resultFactId": "fakt_offene_hemmung_theorie",
+      "insightText": "Als ursprünglicher Erbauer kannst du die harmonische Gegen-Resonanz direkt in den 12. Zahn einspeisen – wenn wichtige Menschen der Stadt gemeinsam gegensteuern.",
+      "hintText": "Verbinde die Wahrheit über deine eigene Herkunft mit der harmonischen Gegen-Resonanz."
+    }
+  ]
+}

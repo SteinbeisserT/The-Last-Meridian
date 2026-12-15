@@ -1,0 +1,129 @@
+{
+  "events": [
+    {
+      "id": "ev_mittagsglocke",
+      "title": "Mittagsschlag des Chronarchen",
+      "description": "Sechs dumpfe Schläge hallen über die Bezirke. Staub rieselt von den Dächern der Zahnradgassen.",
+      "triggerTime": 720
+    },
+    {
+      "id": "ev_maskenball_beginn",
+      "title": "Der Große Maskenball beginnt",
+      "description": "Im Salon der Gräfin werden goldene Masken verteilt. Der Adel zieht sich von der Glashalle zurück.",
+      "triggerTime": 840
+    },
+    {
+      "id": "ev_uhrwerk_oeffnet",
+      "title": "Die letzte Stunde beginnt (16:00)",
+      "description": "Der Himmel färbt sich kupferrot. Das Hemmungstor zum Herzen des Chronarchen steht nun für die letzte Entscheidung offen.",
+      "triggerTime": 960
+    },
+    {
+      "id": "ev_tarek_explosion",
+      "title": "Detonation an Nebeldock 7!",
+      "description": "Um 17:45 erschüttert eine Explosion die Tiefenkais – Tareks Sprengsätze haben den Hauptträger zerrissen.",
+      "triggerTime": 1065,
+      "condition": {
+        "forbiddenFlags": ["flag_tarek_gestoppt"]
+      },
+      "effects": {
+        "setFlags": ["flag_dock_zerstoert"],
+        "journalNote": "Eine gewaltige Explosion hat um 17:45 die Tiefenkais erschüttert."
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "ende_freiheit_sturz",
+      "code": "ENDE A",
+      "title": "Der Sturz in die Freiheit",
+      "subtitle": "Schleife gebrochen · Zeit fließt weiter",
+      "category": "break",
+      "condition": {
+        "requiresFlags": ["flag_ende_a_ausgeloest"]
+      },
+      "fateSummary": "Der Chronarch zerspringt um 18:00. Meridian sinkt langsam in den Nebel, doch viele überleben auf den Booten.",
+      "epilogueParagraphs": [
+        "Mit einem eisernen Hebel sprengst du das Hemmungsrad aus seiner Messingfassung. Ein klirrender Ton zerreißt die Kathedrale der Zahnräder, als zwölf Jahrhunderte aufgestauter Zeit auf einen Schlag weiterfließen.",
+        "Um 18:01 geht keine Sonne unter – stattdessen kippt der Horizont. Die Schwerkrafttürme versagen, und Meridian gleitet langsam wie ein müder Wal in das bernsteingraue Meer aus Wolken hinab.",
+        "Unten an den Kais legt Kapitänin Nadia ab; oben löst sich Dorns Barke. Es ist kein schmerzloser Sieg, und die alten Mauern versinken im Dunst – doch zum ersten Mal seit unzähligen Tagen atmet die Menschheit einen echten Abend."
+      ]
+    },
+    {
+      "id": "ende_ewige_zwoelf",
+      "code": "ENDE B",
+      "title": "Ewige Zwölf",
+      "subtitle": "Schleife repariert · Frieden im Gefängnis",
+      "category": "repair",
+      "condition": {
+        "requiresFlags": ["flag_ende_b_ausgeloest"]
+      },
+      "fateSummary": "Du schließt dich Gideon an, setzt Marthas neuen Bolzen ein und versiegelst Meridian für alle Zeit.",
+      "epilogueParagraphs": [
+        "‚Dann lass mich wenigstens die Last teilen‘, flüsterst du und schiebst Marthas schweren Messingbolzen in die leere Lücke des zwölften Zahns. Gideon nickt – Tränen ziehen schmale Bahnen durch den Ruß auf seinem Gesicht.",
+        "Der Chronarch schlägt zwölfmal. Die Welt draußen bleibt Asche, die Stadt bleibt sicher, jung und ahnungslos. Doch damit der Schmerz dich nicht zerbricht, öffnest du deine Taschenuhr und lässt den Äther auch deine letzte Erinnerung forttragen.",
+        "Morgen um 06:00 wirst du aufwachen, eine gesprungene Uhr in der Hand, und dich fragen, warum dir dieser eine Name auf der Zunge brennt."
+      ]
+    },
+    {
+      "id": "ende_offene_hemmung",
+      "code": "ENDE C · GEHEIM",
+      "title": "Die Offene Hemmung",
+      "subtitle": "Wahrer dritter Ausweg · Meridian schwebt in die Zukunft",
+      "category": "secret",
+      "condition": {
+        "requiresFacts": [
+          "fakt_offene_hemmung_theorie",
+          "fakt_gideon_motiv_krieg",
+          "fakt_zugang_uhrwerk"
+        ],
+        "requiresFlags": ["flag_tarek_gestoppt", "flag_ende_c_ausgeloest"],
+        "minTrustedCount": {
+          "npcIds": ["martha", "isolde", "clara", "nadia", "helena"],
+          "threshold": 3,
+          "count": 3
+        }
+      },
+      "fateSummary": "Mit vereintem Wissen und Vertrauen kalibrierst du das Werk neu. Die Schleife endet – Meridian bleibt am Himmel.",
+      "epilogueParagraphs": [
+        "Gideon weicht zurück, als du nicht den Hammer hebst, sondern Dr. Voss’ Resonanzformel direkt in deine eigene Konstruktion überträgst. Unten in der Gießerei nimmt Martha das Gegengewicht von der Welle; in der Kuppel richtet Clara die Spiegel; an den unversehrten Tiefenkais koordiniert Helena die Beruhigung der Bürger.",
+        "Schlag 18:00 hebt der Chronarch an – doch statt des vernichtenden zwölften Schlags klingt ein reiner, schwebender Akkord über ganz Meridian. Das Zeitschloss öffnet sich, während die Schwerkrafttürme auf dem neuen Takt ruhig weitertragen.",
+        "Zum ersten Mal fällt echtes Abendlicht durch das Glasviertel. Vor dir liegt eine ungewisse, vielleicht harte Welt über dem Aschmeer – doch niemand muss sie in Vergessenheit verbringen."
+      ]
+    },
+    {
+      "id": "ende_einsame_barke",
+      "code": "ENDE D",
+      "title": "Die einsame Barke",
+      "subtitle": "Flucht vor 18:00 · Das Licht hinter dir erlischt",
+      "category": "escape",
+      "condition": {
+        "requiresFacts": ["fakt_fluchtweg_klar"],
+        "requiresFlags": ["flag_ende_d_ausgeloest"]
+      },
+      "fateSummary": "Du entkommst kurz vor 18:00 über den Nebelozean und überlässt Meridian seinem Schicksal.",
+      "epilogueParagraphs": [
+        "Während hinter dir die ersten dumpfen Schläge des Chronarchen über die Giebel rollen, löst du die Halteleinen und stößt in den grauen Ozean hinaus. Der Wind reißt an deinem Mantel, als die Türme von Meridian kleiner werden.",
+        "Punkt 18:00 siehst du in der Ferne ein kurzes bernsteinfarbenes Aufleuchten durch die Wolkendecke – dann nur noch treibenden Nebel. Du bist frei von der Uhr, frei vom Vergessen.",
+        "Doch jedes Mal, wenn in der Ferne eine Hafenlaterne schaukelt, greift deine Hand unwillkürlich in die leere Tasche nach einer gesprungenen Messinguhr."
+      ]
+    },
+    {
+      "id": "ende_stilles_pendel",
+      "code": "ENDE E",
+      "title": "Das stille Pendel",
+      "subtitle": "Das eigene Opfer · Der Uhrmacher wird Teil des Werks",
+      "category": "sacrifice",
+      "condition": {
+        "requiresFacts": ["fakt_selbst_konstrukteur"],
+        "requiresFlags": ["flag_ende_e_ausgeloest"]
+      },
+      "fateSummary": "Du setzt deine eigene Taschenuhr und dein Leben als Anker ein: Meridian bleibt frei, du wirst zum Takt der Stadt.",
+      "epilogueParagraphs": [
+        "‚Es war immer mein Fehler, Gideon‘, sagst du leise und legst die gesprungene Taschenuhr mitten in den Lichtbogen des Hemmungsrades. Messing und Erinnerung schmelzen zu einem einzigen ruhigen Puls zusammen.",
+        "Die Schleife bricht, ohne dass die Schwerkraft versagt. Die Menschen von Meridian blicken um 18:05 verwundert zum Himmel empor, wo die großen Zeiger erstmals stillstehen – und darunter ein goldenes Pendel ruhig weiter schwingt.",
+        "Man erzählt sich, dass Gräfin Isolde und der junge Pip jeden Morgen frische Kamille vor eine alte Werkstatt in den Zahnradgassen legen, deren Tür für immer geschlossen bleibt."
+      ]
+    }
+  ]
+}
