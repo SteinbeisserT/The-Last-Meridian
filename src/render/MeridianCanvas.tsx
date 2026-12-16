@@ -6,6 +6,12 @@ export interface MeridianCanvasHandle {
   triggerPrimaryInteract: () => void;
   triggerEavesdrop: () => void;
   triggerFollow: () => void;
+  getPlayerMapPose: () => {
+    x: number;
+    z: number;
+    playerYaw: number;
+    cameraYaw: number;
+  } | null;
 }
 
 interface MeridianCanvasProps {
@@ -25,6 +31,7 @@ export function MeridianCanvas({ onReady }: MeridianCanvasProps) {
       triggerPrimaryInteract: () => renderer.triggerPrimaryInteract(),
       triggerEavesdrop: () => renderer.triggerEavesdrop(),
       triggerFollow: () => renderer.triggerFollow(),
+      getPlayerMapPose: () => renderer.getPlayerMapPose(),
     });
 
     return () => {

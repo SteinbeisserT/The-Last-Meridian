@@ -5,22 +5,25 @@ import type { GameState, Inspectable } from '../core/types';
 import { WORLD_BUNDLE } from '../data/world';
 import type { NpcAgent, NpcAgentManager } from '../actors/npcAgent';
 import type { PlayerController } from '../actors/playerController';
-import type { BuiltDistrictScene } from '../world/zoneBuilder';
+import type { BuiltCityScene } from '../world/zoneBuilder';
 
-const INTERACT_RADIUS = 3.5;
-const EAVESDROP_RADIUS = 7.8;
+const INTERACT_RADIUS = 3.8;
+const EAVESDROP_RADIUS = 8.2;
 
 export class InteractionSystem {
   private focusedNpc: NpcAgent | null = null;
   private focusedPropId: string | null = null;
   private focusedGateTarget: string | null = null;
+  private focusedGateMinutes: number | undefined = undefined;
   private readonly raycaster = new THREE.Raycaster();
   private readonly ndc = new THREE.Vector2();
 
   constructor(
     private readonly npcManager: NpcAgentManager,
-    private readonly districtScene: BuiltDistrictScene,
+    private readonly cityScene: BuiltCityScene,
     private readonly player: PlayerController,
+    private readonly activeDistrictId: string,
+    private readonly activeDeckY: number,
   ) {}
 
   private findInspectableById(id: string): Inspectable | null {
@@ -31,8 +34,11 @@ export class InteractionSystem {
     return null;
   }
 
+  private isPropOnActiveTerrace(districtId: string, deckY: number): boolean {
+    return districtId === this.activeDistrictId && Math.abs(deckY - this.activeDeckY) < 2;
+  }
+
   public update(state: GameState, blocked: boolean): string | null {
-    // Clear previous outline highlights
     for (const agent of this.npcManager.agents.values()) {
       agent.rig.setHighlighted(false);
     }
@@ -41,6 +47,7 @@ export class InteractionSystem {
       this.focusedNpc = null;
       this.focusedPropId = null;
       this.focusedGateTarget = null;
+      this.focusedGateMinutes = undefined;
       gameStore.setNearbyFocus(null);
       return null;
     }
@@ -51,6 +58,7 @@ export class InteractionSystem {
     this.focusedNpc = null;
     this.focusedPropId = null;
     this.focusedGateTarget = null;
+    this.focusedGateMinutes = undefined;
 
     // 1. Named NPCs within talk or eavesdrop range
     for (const agent of this.npcManager.agents.values()) {
@@ -61,6 +69,7 @@ export class InteractionSystem {
         this.focusedNpc = agent;
         this.focusedPropId = null;
         this.focusedGateTarget = null;
+        this.focusedGateMinutes = undefined;
         const canTalk = dist <= INTERACT_RADIUS;
         bestFocus = {
           kind: 'npc',
@@ -74,9 +83,10 @@ export class InteractionSystem {
       }
     }
 
-    // 2. Inspectable props
-    for (const [id, mesh] of this.districtScene.propMeshes.entries()) {
-      const dist = pPos.distanceTo(mesh.position);
+    // 2. Inspectable props on active terrace
+    for (const [id, entry] of this.cityScene.propMeshes.entries()) {
+      if (!this.isPropOnActiveTerrace(entry.districtId, entry.deckY)) continue;
+      const dist = pPos.distanceTo(entry.mesh.position);
       if (dist <= INTERACT_RADIUS && dist < bestScore) {
         const item = this.findInspectableById(id);
         if (!item) continue;
@@ -87,6 +97,7 @@ export class InteractionSystem {
         this.focusedNpc = null;
         this.focusedPropId = id;
         this.focusedGateTarget = null;
+        this.focusedGateMinutes = undefined;
         bestFocus = {
           kind: 'inspectable',
           id,
@@ -102,8 +113,9 @@ export class InteractionSystem {
       }
     }
 
-    // 3. District gate portals
-    for (const gate of this.districtScene.gateMeshes) {
+    // 3. District gate / cable car portals on active terrace
+    for (const gate of this.cityScene.gateMeshes) {
+      if (!this.isPropOnActiveTerrace(gate.districtId, gate.deckY)) continue;
       const dist = pPos.distanceTo(gate.pos);
       if (dist <= INTERACT_RADIUS && dist < bestScore) {
         const loc = WORLD_INDEX.locationsById[gate.targetLocationId];
@@ -116,11 +128,16 @@ export class InteractionSystem {
         this.focusedNpc = null;
         this.focusedPropId = null;
         this.focusedGateTarget = gate.targetLocationId;
+        this.focusedGateMinutes = gate.travelMinutes;
         bestFocus = {
           kind: 'gate',
           id: gate.targetLocationId,
           label: gate.label,
-          sublabel: allowed ? 'Bezirksübergang betreten' : 'Zugang derzeit versperrt',
+          sublabel: allowed
+            ? gate.travelMinutes
+              ? `Übergang betreten (${gate.travelMinutes} Min.)`
+              : 'Bezirksübergang betreten'
+            : 'Zugang derzeit versperrt',
           canInteract: allowed,
           lockedReason: allowed ? undefined : 'Dir fehlt ein Zugangshinweis.',
         };
@@ -155,7 +172,7 @@ export class InteractionSystem {
     }
 
     if (this.focusedGateTarget) {
-      gameStore.travelToLocation(this.focusedGateTarget);
+      gameStore.travelToLocation(this.focusedGateTarget, this.focusedGateMinutes);
     }
   }
 
@@ -183,16 +200,19 @@ export class InteractionSystem {
     this.ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(this.ndc, camera);
 
-    // Check interactable targets (NPCs, props, gates) first
     const targets: THREE.Object3D[] = [];
     for (const agent of this.npcManager.agents.values()) {
       if (agent.isNamed) targets.push(agent.rig.root);
     }
-    for (const prop of this.districtScene.propMeshes.values()) {
-      targets.push(prop);
+    for (const entry of this.cityScene.propMeshes.values()) {
+      if (this.isPropOnActiveTerrace(entry.districtId, entry.deckY)) {
+        targets.push(entry.mesh);
+      }
     }
-    for (const gate of this.districtScene.gateMeshes) {
-      targets.push(gate.mesh);
+    for (const gate of this.cityScene.gateMeshes) {
+      if (this.isPropOnActiveTerrace(gate.districtId, gate.deckY)) {
+        targets.push(gate.mesh);
+      }
     }
 
     const hits = this.raycaster.intersectObjects(targets, true);
@@ -213,24 +233,32 @@ export class InteractionSystem {
         }
         const propId = cur.userData.inspectableId as string | undefined;
         if (propId) {
-          const propMesh = this.districtScene.propMeshes.get(propId);
-          if (propMesh) {
-            if (this.player.position.distanceTo(propMesh.position) <= INTERACT_RADIUS) {
+          const propEntry = this.cityScene.propMeshes.get(propId);
+          if (propEntry && this.isPropOnActiveTerrace(propEntry.districtId, propEntry.deckY)) {
+            if (this.player.position.distanceTo(propEntry.mesh.position) <= INTERACT_RADIUS) {
               gameStore.inspectObject(propId);
             } else {
-              this.player.setWalkTarget(propMesh.position, () => gameStore.inspectObject(propId));
+              this.player.setWalkTarget(propEntry.mesh.position, () =>
+                gameStore.inspectObject(propId),
+              );
             }
           }
           return;
         }
         const gateTarget = cur.userData.gateTarget as string | undefined;
         if (gateTarget) {
-          const gate = this.districtScene.gateMeshes.find((g) => g.targetLocationId === gateTarget);
+          const gate = this.cityScene.gateMeshes.find(
+            (g) =>
+              g.targetLocationId === gateTarget &&
+              this.isPropOnActiveTerrace(g.districtId, g.deckY),
+          );
           if (gate) {
             if (this.player.position.distanceTo(gate.pos) <= INTERACT_RADIUS) {
-              gameStore.travelToLocation(gateTarget);
+              gameStore.travelToLocation(gateTarget, gate.travelMinutes);
             } else {
-              this.player.setWalkTarget(gate.pos, () => gameStore.travelToLocation(gateTarget));
+              this.player.setWalkTarget(gate.pos, () =>
+                gameStore.travelToLocation(gateTarget, gate.travelMinutes),
+              );
             }
           }
           return;
@@ -239,10 +267,13 @@ export class InteractionSystem {
       }
     }
 
-    // Otherwise click-to-walk on the diorama cobblestone floor
-    const floorHits = this.raycaster.intersectObjects(this.districtScene.group.children, true);
+    // Click-to-walk on the active terrace floor at player's elevation
+    const floorHits = this.raycaster.intersectObjects(this.cityScene.group.children, true);
     for (const hit of floorHits) {
-      if (hit.object.userData.isWalkableFloor) {
+      if (
+        hit.object.userData.isWalkableFloor &&
+        Math.abs(hit.point.y - this.player.position.y) < 1.5
+      ) {
         this.player.setWalkTarget(hit.point);
         return;
       }

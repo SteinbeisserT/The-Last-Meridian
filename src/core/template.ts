@@ -3,18 +3,21 @@ import type { PlayerIdentity } from './types';
 export function getPlayerTitle(gender: PlayerIdentity['gender']): string {
   switch (gender) {
     case 'female':
-      return 'Uhrmacherin';
+      return 'Obere Uhrmeisterin';
     case 'male':
-      return 'Uhrmacher';
+      return 'Oberer Uhrmeister';
     case 'nonbinary':
-      return 'Uhrmachende';
+      return 'Oberes Uhrmacherwesen';
   }
 }
 
 export function renderTemplateText(text: string, player: PlayerIdentity): string {
   const title = getPlayerTitle(player.gender);
+  const firstName = player.name.trim() || 'Elena';
+  const fullName = firstName.toLowerCase().includes('marren') ? firstName : `${firstName} Marren`;
   const tokens: Record<string, string> = {
-    name: player.name.trim() || 'Vesper',
+    name: firstName,
+    fullname: fullName,
     titel: title,
     sie_er: player.gender === 'female' ? 'sie' : player.gender === 'male' ? 'er' : 'es',
     ihr_sein: player.gender === 'female' ? 'ihr' : 'sein',

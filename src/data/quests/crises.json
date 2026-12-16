@@ -1,0 +1,511 @@
+{
+  "quests": [
+    {
+      "id": "QK01",
+      "type": "crisis",
+      "act": 1,
+      "title": "07:20 · Rauch über Mathildes Ofen",
+      "summary": "Ab 07:10 staut sich schwerer Rauch am Backofen Z02. Mathilde hustet vor dem Dampfrohr.",
+      "journalNote": "Wenn am frühen Morgen der Schornstein blockiert, steht mir ein ehrliches Fenster im Hintergang auf dem Spiel.",
+      "locationId": "zahnradplatz",
+      "npcId": "mathilde",
+      "timeWindow": ["07:05", "07:35"],
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "facts": ["F008"], "trust": { "mathilde": 1 } },
+      "objectives": [
+        { "id": "qk01_o", "verb": "ask", "target": "mathilde", "label": "Vor 07:35 Mathilde helfen oder Doktor Fenn hinzuziehen", "locationId": "zahnradplatz", "npcId": "mathilde", "window": ["07:05", "07:35"], "grants": "F008" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Am frühen Morgen riecht es nach verbranntem Holz auf dem Marktplatz." },
+        { "level": 2, "text": "Schau um 07:15 bei Mathildes Backstube Z02 nach dem Rechten.", "targetLocationId": "zahnradplatz", "targetNpcId": "mathilde", "suggestedTime": "07:15" },
+        { "level": 3, "text": "Besuche Mathilde zwischen 07:05 und 07:35 auf dem Marktplatz der Räder.", "targetLocationId": "zahnradplatz", "targetNpcId": "mathilde", "suggestedTime": "07:15" }
+      ],
+      "diegeticHint": "Ein beißender Teerzug streicht über das frühe Pflaster.",
+      "alternatives": [
+        { "via": "listen:mathilde", "grants": "F008", "description": "Mathilde am Hintergang belauschen und das Fenster aufstoßen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK01"
+    },
+    {
+      "id": "QK02",
+      "type": "crisis",
+      "act": 1,
+      "title": "11:15 · Funkenbrand in der Schmiede",
+      "summary": "Überhitzter Dampf am Blasbalg in Z03: Um 11:15 droht ein schwerer Funkenbrand.",
+      "journalNote": "Wenn das Ventil klemmt, erstickt Rauch die Gießerei und Brun verliert Vertrauen und ruhige Hand. Vorher muss ich den Balg sichern.",
+      "locationId": "giesserei",
+      "npcId": "brun",
+      "timeWindow": ["06:00", "11:20"],
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "flags": ["flag_brun_gewarnt"] },
+      "objectives": [
+        { "id": "qk02_o1", "verb": "examine", "target": "insp_blasbalg_z03", "label": "Überhitzten Blasbalg in Z03 rechtzeitig sichern", "locationId": "giesserei", "window": ["06:00", "11:15"], "grants": "F013" },
+        { "id": "qk02_o2", "verb": "ask", "target": "brun", "label": "Brun direkt am Amboss vor 11:15 warnen", "locationId": "giesserei", "npcId": "brun", "requires": { "facts": ["F013"] } }
+      ],
+      "hints": [
+        { "level": 1, "text": "In Schmiede Z03 zischt das Ventil lauter als das Feuer." },
+        { "level": 2, "text": "Prüfe vor 11:15 das Blasbalg-Ventil in der Schmiede und warne Brun.", "targetLocationId": "giesserei", "targetNpcId": "brun", "suggestedTime": "11:00" },
+        { "level": 3, "text": "Untersuche insp_blasbalg_z03 in der Schmiede ‚Die Glut‘ und wähle bei Brun ‚Dein Blasbalg-Ventil zischt gefährlich‘.", "targetLocationId": "giesserei", "targetNpcId": "brun", "suggestedTime": "11:00" }
+      ],
+      "diegeticHint": "Tick flattert unruhig fort von den zischenden Kupferrohren.",
+      "alternatives": [
+        { "via": "examine:insp_blasbalg_z03", "grants": "F013", "description": "Eigenhändig das Ventil am Hauptbalg entlasten." },
+        { "via": "ask:mathilde:m_ask_hintergang", "grants": "F008", "description": "Mathildes Hintergang offenhalten rettet alle Lehrlinge durch den Rauch." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK02"
+    },
+    {
+      "id": "QK03",
+      "type": "crisis",
+      "act": 3,
+      "title": "12:00 · Barnabas’ flackernde Lampe",
+      "summary": "Am äußeren Kai flackert vor Mittag die Nebellaterne, während der Wind das Fährboot drückt.",
+      "journalNote": "Ohne ruhiges Licht verliert der alte Lotse am Mittag sein Maß für den Südost-Strom.",
+      "locationId": "nebeldock",
+      "npcId": "barnabas",
+      "timeWindow": ["11:40", "12:20"],
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "facts": ["F047"] },
+      "objectives": [
+        { "id": "qk03_o", "verb": "ask", "target": "barnabas", "label": "Zwischen 11:40 und 12:20 bei Barnabas an Kai 3 das Boot stützen", "locationId": "nebeldock", "npcId": "barnabas", "window": ["11:40", "12:20"], "grants": "F047" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Gegen Mittag ruft das Nebelhorn an den Tiefenkais." },
+        { "level": 2, "text": "Hilf Lotse Barnabas um 12:00 am Nebeldock.", "targetLocationId": "nebeldock", "targetNpcId": "barnabas", "suggestedTime": "11:55" },
+        { "level": 3, "text": "Sprich um 12:00 mit Barnabas am Kai 3 oder nimm die Seekarte im Fährhaus.", "targetLocationId": "nebeldock", "targetNpcId": "barnabas", "suggestedTime": "11:55" }
+      ],
+      "diegeticHint": "Ein tiefes Tuten dringt feucht von unten durch die Dielen.",
+      "alternatives": [
+        { "via": "listen:barnabas", "grants": "F047", "description": "Dem Lotsen am Poller still beistehen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK03"
+    },
+    {
+      "id": "QK04",
+      "type": "crisis",
+      "act": 3,
+      "title": "13:00 · Yara am Kai gestellt",
+      "summary": "Ab 12:40 drängen Ratsdiener zur Taverne, um Yaras Quarzpendel zu beschlagnahmen.",
+      "journalNote": "Wenn man ihr die geeichten Pendel zerschlägt, bleibt die Stundenzahl ohne Zeugen.",
+      "locationId": "untergrund_taverne",
+      "npcId": "yara",
+      "timeWindow": ["12:40", "13:20"],
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "facts": ["F048"] },
+      "objectives": [
+        { "id": "qk04_o", "verb": "ask", "target": "yara", "label": "Yara Selks Pendeldaten vor 13:20 im Wirtshaus sichern", "locationId": "untergrund_taverne", "npcId": "yara", "window": ["12:40", "13:20"], "grants": "F048" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Nach Mittag werden die Zahlen der Physikerin unbequem." },
+        { "level": 2, "text": "Hole Yaras Duplikate im ‚Ertrunkenen Mond‘ um 13:00 Uhr.", "targetLocationId": "untergrund_taverne", "targetNpcId": "yara", "suggestedTime": "12:55" },
+        { "level": 3, "text": "Besuche Yara zwischen 12:40 und 13:20 in der Taverne T02/T03 oder sichere ihr Quarzprotokoll.", "targetLocationId": "untergrund_taverne", "targetNpcId": "yara", "suggestedTime": "12:55" }
+      ],
+      "diegeticHint": "Strenge Stiefel hallen auf den feuchten Treppen zum Kai.",
+      "alternatives": [
+        { "via": "examine:insp_krankenakte", "grants": "F048", "description": "Yaras Duplikatblätter auf dem Wirtshaustisch lesen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK04"
+    },
+    {
+      "id": "QK05",
+      "type": "crisis",
+      "act": 1,
+      "title": "14:05 · Pips Sturz über den Dächern",
+      "summary": "Gegen 13:55 klettert Pip auf das nasse Blechdach am Marktplatz und droht abzurutschen.",
+      "journalNote": "Der Junge kennt jede Dachroute, aber bei Nässe täuscht auch geübter Fuß.",
+      "locationId": "zahnradplatz",
+      "npcId": "pip",
+      "timeWindow": ["13:50", "14:20"],
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "trust": { "pip": 2 } },
+      "objectives": [
+        { "id": "qk05_o", "verb": "be_at", "target": "zahnradplatz", "label": "Um 14:05 am Marktplatz für Pip dasein und ihm Vertrauen schenken", "locationId": "zahnradplatz", "npcId": "pip", "window": ["13:50", "14:20"] }
+      ],
+      "hints": [
+        { "level": 1, "text": "Nach zwei Uhr ruft eine junge Stimme hoch über dem Brunnen." },
+        { "level": 2, "text": "Halte dich gegen 14:00 am Marktplatz der Räder auf.", "targetLocationId": "zahnradplatz", "targetNpcId": "pip", "suggestedTime": "14:00" },
+        { "level": 3, "text": "Sei zwischen 13:50 und 14:20 auf Z06 und sprich mit Pip über deine Brötchen und seinen Mut.", "targetLocationId": "zahnradplatz", "targetNpcId": "pip", "suggestedTime": "14:00" }
+      ],
+      "diegeticHint": "Tick schaut steil nach oben zu den Dachrinnen.",
+      "alternatives": [
+        { "via": "ask:pip:p_zucker_bote", "grants": "F007", "description": "Pip rechtzeitig mit Kümmelgebäck auf dem Pflaster halten." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK05"
+    },
+    {
+      "id": "QK06",
+      "type": "crisis",
+      "act": 3,
+      "title": "14:40 · Schatten in Pells Pfandhaus",
+      "summary": "Gegen 14:30 taucht ein fremder Sammler bei Mordecai Pell auf, um echte Glasphiolen fortzutragen.",
+      "journalNote": "Wenn die echte Phiole heute verschwindet, bleibt nur leeres Fälscherglas im Regal.",
+      "locationId": "untergrund_taverne",
+      "npcId": "pell",
+      "timeWindow": ["14:30", "15:00"],
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "facts": ["F049"] },
+      "objectives": [
+        { "id": "qk06_o", "verb": "ask", "target": "pell", "label": "Um 14:40 Pell zu den gefälschten Phiolen stellen", "locationId": "untergrund_taverne", "npcId": "pell", "window": ["14:30", "15:00"], "grants": "F049" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Am frühen Nachmittag schleicht jemand durch das Pfandhaus." },
+        { "level": 2, "text": "Prüfe gegen 14:40 das Phiolen-Regal im ‚Ertrunkenen Mond‘.", "targetLocationId": "untergrund_taverne", "targetNpcId": "pell", "suggestedTime": "14:40" },
+        { "level": 3, "text": "Sprich um 14:40 mit Pell oder prüfe insp_krankenakte in der Taverne.", "targetLocationId": "untergrund_taverne", "targetNpcId": "pell", "suggestedTime": "14:40" }
+      ],
+      "diegeticHint": "Glas klirrt leise unter der Theke.",
+      "alternatives": [
+        { "via": "listen:pell", "grants": "F049", "description": "Pell beim Zählen falscher Etiketten belauschen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK06"
+    },
+    {
+      "id": "QK07",
+      "type": "crisis",
+      "act": 2,
+      "title": "15:30 · Catos zitternde Hände am Flügel",
+      "summary": "Vor dem Festvortrag zittert Cato über zerrissenen Noten und hört das falsche Fis immer schärfer.",
+      "journalNote": "Ohne Ruhe in seinen Fingern fehlt heute Abend der reine Akkord.",
+      "locationId": "salon_vermilion",
+      "npcId": "cato",
+      "timeWindow": ["15:15", "15:45"],
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F042"] },
+      "objectives": [
+        { "id": "qk07_o", "verb": "ask", "target": "cato", "label": "Cato vor 15:45 mit Ticks Melodie beruhigen", "locationId": "salon_vermilion", "npcId": "cato", "window": ["15:15", "15:45"], "grants": "F042" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein Pianist verliert zwischen Ballgeflüster fast seinen Halt." },
+        { "level": 2, "text": "Besuche Cato um 15:30 im Aurel-Palais und spiele ihm Ticks Takte zu.", "targetLocationId": "salon_vermilion", "targetNpcId": "cato", "suggestedTime": "15:30" },
+        { "level": 3, "text": "Sprich um 15:30 mit Cato im Salon über Ticks Melodie (F042).", "targetLocationId": "salon_vermilion", "targetNpcId": "cato", "suggestedTime": "15:30" }
+      ],
+      "diegeticHint": "Ein klagender Akkord reißt mitten im Takt ab.",
+      "alternatives": [
+        { "via": "listen:cato", "grants": "F042", "description": "Cato beim leisen Durchprobieren der Gegenakkorde zuhören." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK07"
+    },
+    {
+      "id": "QK08",
+      "type": "crisis",
+      "act": 2,
+      "title": "15:40 · Die Gräfin unter Druck",
+      "summary": "Im Flur der Glashalle bedrängt Isolde Gräfin Seraphine mit ihren Kreditpapieren.",
+      "journalNote": "Eitelkeit bricht schneller als Stein. Wenn ich Seraphine jetzt treffe, zeigt sie mehr als nur ihre Kälte.",
+      "locationId": "glashalle",
+      "npcId": "seraphine",
+      "timeWindow": ["15:25", "15:55"],
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F035", "F036"] },
+      "objectives": [
+        { "id": "qk08_o", "verb": "ask", "target": "seraphine", "label": "Um 15:40 mit Gräfin Seraphine über das Hauptbuch sprechen", "locationId": "glashalle", "npcId": "seraphine", "window": ["15:25", "15:55"], "requires": { "facts": ["F025"] }, "grants": "F036" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Kurz vor vier wankt im Glasviertel eine stolze Stimme." },
+        { "level": 2, "text": "Konfrontiere Seraphine gegen 15:40 mit dem Fehlbetrag aus dem Hauptbuch (F025).", "targetLocationId": "glashalle", "targetNpcId": "seraphine", "suggestedTime": "15:40" },
+        { "level": 3, "text": "Sprich um 15:40 in G01 mit Seraphine über die fehlenden Viertausend (F036).", "targetLocationId": "glashalle", "targetNpcId": "seraphine", "suggestedTime": "15:40" }
+      ],
+      "diegeticHint": "Seide raschelt scharf hinter den Säulen der Glashalle.",
+      "alternatives": [
+        { "via": "listen:seraphine", "grants": "F035", "description": "Dem Flüstern über die Spiegelbrücke lauschen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK08"
+    },
+    {
+      "id": "QK09",
+      "type": "crisis",
+      "act": 1,
+      "title": "16:00 · Zeitratsmänner vor Fenns Apotheke",
+      "summary": "Um vier Uhr klopft der Zeitrat an Apotheke Z04, um Fenns Träume und Salze zum Schweigen zu bringen.",
+      "journalNote": "Ohne mein Eingreifen verschwindet der Apotheker samt seinem Rezeptbuch bis zum Abend.",
+      "locationId": "zahnradplatz",
+      "npcId": "fenn",
+      "timeWindow": ["15:50", "16:15"],
+      "appearsWhen": { "facts": ["F009"] },
+      "solvedWhen": { "facts": ["F018"], "trust": { "fenn": 1 } },
+      "objectives": [
+        { "id": "qk09_o", "verb": "ask", "target": "fenn", "label": "Doktor Fenn bis 16:15 beistehen und über Ankerwasser sprechen", "locationId": "zahnradplatz", "npcId": "fenn", "window": ["15:50", "16:15"], "grants": "F018" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Gegen vier Uhr schlagen fremde Stimmen an die Apothekertür." },
+        { "level": 2, "text": "Stehe Doktor Fenn vor 16:15 am Marktplatz Z04 bei.", "targetLocationId": "zahnradplatz", "targetNpcId": "fenn", "suggestedTime": "15:55" },
+        { "level": 3, "text": "Sprich zwischen 15:50 und 16:15 mit Fenn über Träume und Ankerwasser (F018).", "targetLocationId": "zahnradplatz", "targetNpcId": "fenn", "suggestedTime": "15:55" }
+      ],
+      "diegeticHint": "Kamille und Weißmeersalz riechen scharf bis zur Tür.",
+      "alternatives": [
+        { "via": "listen:fenn", "grants": "F018", "description": "Fenn am Ladentisch über das Rezeptbuch belauschen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK09"
+    },
+    {
+      "id": "QK10",
+      "type": "crisis",
+      "act": 4,
+      "title": "16:00 · Fenwicks Gewissen auf der Dachterrasse",
+      "summary": "Assistent Fenwick Aldous kämpft oben mit seiner Schuld über die Zwölf-Uhr-Abschriften.",
+      "journalNote": "Verzeihung und Zuhören gewinnen hier einen mutigen Verbündeten im Archiv.",
+      "locationId": "archivturm",
+      "npcId": "fenwick",
+      "timeWindow": ["15:50", "16:20"],
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "facts": ["F072", "F090"] },
+      "objectives": [
+        { "id": "qk10_o", "verb": "ask", "target": "fenwick", "label": "Um 16:00 Fenwick im Archivturm ohne Anklage zuhören", "locationId": "archivturm", "npcId": "fenwick", "window": ["15:50", "16:20"], "grants": "F090" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein kleiner Assistent weiß um vier nicht mehr, wem er dienen soll." },
+        { "level": 2, "text": "Suche Fenwick gegen 16:00 im Archivturm auf.", "targetLocationId": "archivturm", "targetNpcId": "fenwick", "suggestedTime": "16:00" },
+        { "level": 3, "text": "Sprich um 16:00 mit Fenwick Aldous und beruhige ihn, um den Schlüssel (F090) zu erhalten.", "targetLocationId": "archivturm", "targetNpcId": "fenwick", "suggestedTime": "16:00" }
+      ],
+      "diegeticHint": "Das Rascheln zerknüllter Notizen klingt von den Stufen her.",
+      "alternatives": [
+        { "via": "listen:fenwick", "grants": "F072", "description": "Fenwick beim leisen Hadern belauschen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK10"
+    },
+    {
+      "id": "QK11",
+      "type": "crisis",
+      "act": 2,
+      "title": "16:20 · Streit vor dem Palais",
+      "summary": "Um 16:20 geraten Seeleute und Lord Casimir vor dem Aurel-Palais aneinander.",
+      "journalNote": "Zwischen Stolz und Schuld lässt sich schlichten, wenn jemand ein ruhiges Wort einlegt.",
+      "locationId": "salon_vermilion",
+      "npcId": "casimir",
+      "timeWindow": ["16:10", "16:35"],
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F037"] },
+      "objectives": [
+        { "id": "qk11_o", "verb": "ask", "target": "casimir", "label": "Casimir zwischen 16:10 und 16:35 ehrlich zur Seite stehen", "locationId": "salon_vermilion", "npcId": "casimir", "window": ["16:10", "16:35"], "grants": "F037" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Vor den Samtportalen werden um zwanzig nach vier laute Worte gewechselt." },
+        { "level": 2, "text": "Sprich gegen 16:20 mit Lord Casimir vor dem Palais.", "targetLocationId": "salon_vermilion", "targetNpcId": "casimir", "suggestedTime": "16:20" },
+        { "level": 3, "text": "Höre Casimir um 16:20 am Palais ehrlich zu, damit er seine Furcht offenbart (F037).", "targetLocationId": "salon_vermilion", "targetNpcId": "casimir", "suggestedTime": "16:20" }
+      ],
+      "diegeticHint": "Stimmen klirren an die kalten Glassäulen.",
+      "alternatives": [
+        { "via": "listen:casimir", "grants": "F037", "description": "Casimirs leises Geständnis im Streit mithören." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK11"
+    },
+    {
+      "id": "QK12",
+      "type": "crisis",
+      "act": 3,
+      "title": "16:30 · Zollkontrolle an Kai 3",
+      "summary": "Kontrollbeamte erscheinen am Pier, während Kapitänin Mags ihre Ladelisten verbergen muss.",
+      "journalNote": "Mit meinem Vertrauen und klarem Beleg übersteht die Kapitänin diese Prüfung.",
+      "locationId": "nebeldock",
+      "npcId": "mags",
+      "timeWindow": ["16:20", "16:45"],
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "trust": { "mags": 2 } },
+      "objectives": [
+        { "id": "qk12_o", "verb": "ask", "target": "mags", "label": "Mags vor 16:45 bei der Ladungssache an Kai 3 unterstützen", "locationId": "nebeldock", "npcId": "mags", "window": ["16:20", "16:45"] }
+      ],
+      "hints": [
+        { "level": 1, "text": "Halb fünf werden an Kai 3 die Papiere verlangt." },
+        { "level": 2, "text": "Sei um 16:30 bei Mags Strand am Nebeldock.", "targetLocationId": "nebeldock", "targetNpcId": "mags", "suggestedTime": "16:30" },
+        { "level": 3, "text": "Sprich zwischen 16:20 und 16:45 mit Mags am Pier über Erz oder Liste, bis sie dir vertraut.", "targetLocationId": "nebeldock", "targetNpcId": "mags", "suggestedTime": "16:30" }
+      ],
+      "diegeticHint": "Seile knarren warnend am Oststeg.",
+      "alternatives": [
+        { "via": "ask:mags:mg_ask_liste", "grants": "F050", "description": "Mit Mags offen über die zwölf Plätze verhandeln." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK12"
+    },
+    {
+      "id": "QK13",
+      "type": "crisis",
+      "act": 1,
+      "title": "16:45 · Grau unter Druck",
+      "summary": "Ein livrierter Bote bedrängt Wachtmeister Grau an Wache Nr. 4 wegen zu viel Nachsicht.",
+      "journalNote": "Ohne amtliche Rückendeckung verliert Grau den Mut für sein eigenes Buch.",
+      "locationId": "zahnradplatz",
+      "npcId": "grau",
+      "timeWindow": ["16:35", "16:58"],
+      "appearsWhen": { "facts": ["F010"] },
+      "solvedWhen": { "facts": ["F092"] },
+      "objectives": [
+        { "id": "qk13_o", "verb": "ask", "target": "grau", "label": "Wachtmeister Grau um 16:45 mit S01 beistehen", "locationId": "zahnradplatz", "npcId": "grau", "window": ["16:35", "16:58"], "requires": { "facts": ["F094"] }, "grants": "F092" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Kurz vor fünf steht der Wachtmeister einem Boten des Rates gegenüber." },
+        { "level": 2, "text": "Stärke Grau um 16:45 auf dem Marktplatz mit Schluss S01 den Rücken.", "targetLocationId": "zahnradplatz", "targetNpcId": "grau", "suggestedTime": "16:45" },
+        { "level": 3, "text": "Lege Grau (mit F094) zwischen 16:35 und 16:58 das Grauzinn-Protokoll vor (F092).", "targetLocationId": "zahnradplatz", "targetNpcId": "grau", "suggestedTime": "16:45" }
+      ],
+      "diegeticHint": "Der Wachstock klopft nervös gegen das Pflaster.",
+      "alternatives": [
+        { "via": "listen:grau", "grants": "F092", "description": "Graus Eintrag über Bruns Unschuld mithören." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK13"
+    },
+    {
+      "id": "QK14",
+      "type": "crisis",
+      "act": 5,
+      "title": "16:50 · Lenores Beben vor dem Spiegel",
+      "summary": "Ohne festes Vertrauen erschüttert die nackte Wahrheit über Tag Null Lenore um 16:50 so sehr, dass der ganze Tag flimmert.",
+      "journalNote": "Ich darf dieses Mädchen niemals mit kalter Härte verletzen. Erst mit tiefem Vertrauen hält sie das Spiegelbild aus.",
+      "locationId": "vorhalle_uhrwerk",
+      "npcId": "lenore",
+      "timeWindow": ["16:40", "17:05"],
+      "appearsWhen": { "facts": ["F051"] },
+      "hintedWhen": { "facts": ["F098", "F032"] },
+      "solvedWhen": { "flags": ["flag_lenore_bitte"], "forbiddenFlags": ["flag_lenore_fruehe_wahrheit"] },
+      "objectives": [
+        { "id": "qk14_o", "verb": "ask", "target": "lenore", "label": "Lenore behutsam mit Vertrauen 4 halten statt zu schockieren", "locationId": "vorhalle_uhrwerk", "npcId": "lenore", "requires": { "facts": ["F051"], "trust": { "lenore": 4 } } }
+      ],
+      "hints": [
+        { "level": 1, "text": "Härte um 16:50 lässt die Zeitschleife beben." },
+        { "level": 2, "text": "Sprich nur behutsam und erst ab Vertrauen 4 mit Lenore über Tag Null.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore", "suggestedTime": "16:45" },
+        { "level": 3, "text": "Bilde Vertrauen 4 bei Lenore im Zeitratssaal auf, bevor du ihr F051 behutsam anvertraust.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore", "suggestedTime": "16:45" }
+      ],
+      "diegeticHint": "Tick presst sich warnend vor deine Fingerspitzen.",
+      "alternatives": [
+        { "via": "listen:lenore", "grants": "F075", "description": "Vorher behutsam zuhören, wo ihre Erinnerung am 4. Nebelmond abreißt." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK14"
+    },
+    {
+      "id": "QK15",
+      "type": "crisis",
+      "act": 2,
+      "title": "17:00 · Roth will zur Seilbahn fliehen",
+      "summary": "Mit gepacktem Koffer versucht Bürgermeister Roth um fünf Uhr die Verantwortung abzustreifen.",
+      "journalNote": "Wenn der Bürgermeister davonschleicht, bleibt das Turmsiegel in seinem Schreibtisch verschlossen.",
+      "locationId": "glashalle",
+      "npcId": "roth",
+      "timeWindow": ["16:50", "17:15"],
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F032"] },
+      "objectives": [
+        { "id": "qk15_o", "verb": "ask", "target": "roth", "label": "Bürgermeister Roth mit S02 vor 17:15 zum Bleiben und Siegeln bewegen", "locationId": "glashalle", "npcId": "roth", "window": ["16:50", "17:15"], "requires": { "facts": ["F095"] }, "grants": "F032" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Punkt fünf Uhr klappert ein reisefertiger Koffer durch das Glasviertel." },
+        { "level": 2, "text": "Stelle Roth um 17:00 in der Glashalle mit Schluss S02.", "targetLocationId": "glashalle", "targetNpcId": "roth", "suggestedTime": "17:00" },
+        { "level": 3, "text": "Sprich um 17:00 mit Bürgermeister Roth (mit F095) für sein Amtssiegel (F032).", "targetLocationId": "glashalle", "targetNpcId": "roth", "suggestedTime": "17:00" }
+      ],
+      "diegeticHint": "Ein schweres Kofferschloss schnappt im Rathausflur ein.",
+      "alternatives": [
+        { "via": "ask:pip:p_uhrwerk_pfad", "needs": ["trust:pip:3", "F017"], "grants": "F032", "description": "Ohne Roth hilft ab Vertrauen 3 auch Pips Wartungsklappe." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK15"
+    },
+    {
+      "id": "QK16",
+      "type": "crisis",
+      "act": 2,
+      "title": "17:10 · Wache vor Isoldes Laden",
+      "summary": "Spät am Nachmittag nähert sich eine Durchsuchung dem Maskenladen ‚Zweites Gesicht‘.",
+      "journalNote": "Isoldes Schubladen bergen Spuren über mich und Pell, die vor den Zeitratswachen verborgen bleiben müssen.",
+      "locationId": "salon_vermilion",
+      "npcId": "isolde",
+      "timeWindow": ["17:00", "17:25"],
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F044"] },
+      "objectives": [
+        { "id": "qk16_o", "verb": "ask", "target": "isolde", "label": "Isolde um 17:10 zu den verschwundenen Akten über Pell fragen", "locationId": "salon_vermilion", "npcId": "isolde", "window": ["17:00", "17:25"], "requires": { "trust": { "isolde": 1 } }, "grants": "F044" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Nach fünf droht Isoldes Hinterzimmer eine Durchsuchung." },
+        { "level": 2, "text": "Suche Isolde um 17:10 im Palais/Maskenladen auf.", "targetLocationId": "salon_vermilion", "targetNpcId": "isolde", "suggestedTime": "17:10" },
+        { "level": 3, "text": "Sprich um 17:10 mit Isolde (Vertrauen 1) über die Schattenbücher (F044).", "targetLocationId": "salon_vermilion", "targetNpcId": "isolde", "suggestedTime": "17:10" }
+      ],
+      "diegeticHint": "Vorhänge ziehen sich vor den Glasfenstern des Maskenladens zusammen.",
+      "alternatives": [
+        { "via": "listen:isolde", "grants": "F044", "description": "Isolde beim Ordnen ihrer Schubladen belauschen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK16"
+    },
+    {
+      "id": "QK17",
+      "type": "crisis",
+      "act": 4,
+      "title": "17:20 · Gebrüll im Ratssaal über Eddas Tafeln",
+      "summary": "Professorin Edda wird erneut abgewiesen und droht kurz vor halb sechs alles hinzuschmeißen.",
+      "journalNote": "Ohne ihre Koeffizienten fehlt dem Dämpfer die halbe Rechnung. Jetzt braucht sie ein offenes Ohr.",
+      "locationId": "kuppel",
+      "npcId": "edda",
+      "timeWindow": ["17:10", "17:35"],
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "facts": ["F085"] },
+      "objectives": [
+        { "id": "qk17_o", "verb": "ask", "target": "edda", "label": "Edda um 17:20 mit Lenores Skizze aufrichten", "locationId": "kuppel", "npcId": "edda", "window": ["17:10", "17:35"], "requires": { "facts": ["F069", "F065"] }, "grants": "F085" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Kurz vor halb sechs verliert die Wissenschaftlerin die Geduld." },
+        { "level": 2, "text": "Bringe Edda um 17:20 in der Großen Kuppel Lenores Dämpfer-Skizze.", "targetLocationId": "kuppel", "targetNpcId": "edda", "suggestedTime": "17:20" },
+        { "level": 3, "text": "Besuche Edda zwischen 17:10 und 17:35 mit F069 + F065 in der Großen Kuppel.", "targetLocationId": "kuppel", "targetNpcId": "edda", "suggestedTime": "17:20" }
+      ],
+      "diegeticHint": "Kreide bricht scharf gegen die Schiefertafel.",
+      "alternatives": [
+        { "via": "listen:edda", "grants": "F065", "description": "Edda zuerst ihre Resonanzrechnung zu Ende murmeln lassen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK17"
+    },
+    {
+      "id": "QK18",
+      "type": "crisis",
+      "act": 4,
+      "title": "17:30 · Martas schweigende Prozession",
+      "summary": "Eine nach der anderen verstummen die kleinen Handglocken, während Marta den Orden zum letzten Abend versammelt.",
+      "journalNote": "Mitgehen und Zuhören zeigt mir, dass ihr Glaube und mein technischer Weg gar nicht so weit auseinanderliegen.",
+      "locationId": "archivturm",
+      "npcId": "marta",
+      "timeWindow": ["17:20", "17:45"],
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "trust": { "marta": 3 } },
+      "objectives": [
+        { "id": "qk18_o", "verb": "ask", "target": "marta", "label": "Um 17:30 an Martas stiller Runde im Archivturm teilnehmen", "locationId": "archivturm", "npcId": "marta", "window": ["17:20", "17:45"] }
+      ],
+      "hints": [
+        { "level": 1, "text": "Halb sechs sammeln sich Kerzen vor der Kapelle O04." },
+        { "level": 2, "text": "Höre Schwester Marta um 17:30 im Archivturm zu.", "targetLocationId": "archivturm", "targetNpcId": "marta", "suggestedTime": "17:30" },
+        { "level": 3, "text": "Sprich um 17:30 mit Marta über Visionen und Würde, bis sie dir Vertrauen 3 schenkt.", "targetLocationId": "archivturm", "targetNpcId": "marta", "suggestedTime": "17:30" }
+      ],
+      "diegeticHint": "Tick schlägt keine Sekunde, solange die Kerzen flackern.",
+      "alternatives": [
+        { "via": "listen:marta", "grants": "F078", "description": "Der Prozession still an der Kapellentür lauschen." }
+      ],
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.QK18"
+    }
+  ]
+}

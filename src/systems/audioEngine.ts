@@ -1,4 +1,6 @@
 import { getDreadLevel } from '../core/time';
+import type { TickCue } from '../core/types';
+import melodyLenore from '../data/audio/melody_lenore.json';
 
 /**
  * Procedural Web Audio API soundscape & horological synth for Meridian.
@@ -156,6 +158,69 @@ class AudioEngine {
       osc.start(now);
       osc.stop(now + 2.7);
     }
+  }
+
+  public playTickWhistle(cue: TickCue): void {
+    if (cue === 'melodie') {
+      this.playLenoreMelody(true);
+      return;
+    }
+    if (cue === 'kurz') {
+      this.playToneSequence([1318.5, 1567.98], 0.08, 0.1, 'sine');
+      return;
+    }
+    if (cue === 'lang') {
+      this.playToneSequence([880, 783.99, 659.25], 0.18, 0.28, 'sine');
+      return;
+    }
+    // schnell
+    this.playToneSequence([1396.91, 1567.98, 1760, 1975.53], 0.06, 0.08, 'triangle');
+  }
+
+  public playLenoreMelody(fragmentOnly = false): void {
+    if (!this.ctx || !this.masterGain || this.isMuted) return;
+    if (this.ctx.state === 'suspended') {
+      void this.ctx.resume();
+    }
+    const beatSec = 60 / melodyLenore.tempoBpm;
+    const notes = fragmentOnly ? melodyLenore.notes.slice(0, 4) : melodyLenore.notes;
+    let cursor = this.ctx.currentTime + 0.04;
+
+    for (const note of notes) {
+      const dur = note.beats * beatSec;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = fragmentOnly ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(note.freqHz, cursor);
+      gain.gain.setValueAtTime(0.0001, cursor);
+      gain.gain.exponentialRampToValueAtTime(0.07, cursor + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, cursor + Math.max(0.08, dur * 0.92));
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(cursor);
+      osc.stop(cursor + dur);
+      cursor += dur;
+    }
+  }
+
+  public playTinnitusCut(): void {
+    if (!this.ctx || !this.masterGain || this.isMuted) return;
+    if (this.ctx.state === 'suspended') {
+      void this.ctx.resume();
+    }
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(3400, now);
+    osc.frequency.exponentialRampToValueAtTime(2200, now + 1.4);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.055, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+    osc.start(now);
+    osc.stop(now + 1.55);
   }
 
   private playToneSequence(

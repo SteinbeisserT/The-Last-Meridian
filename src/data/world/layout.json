@@ -1,0 +1,908 @@
+{
+  "cityRadius": 190,
+  "undersideY": -25,
+  "player": {
+    "height": 1.75,
+    "walkSpeed": 3.5,
+    "runSpeed": 5.0
+  },
+  "chronarch": {
+    "center": [0, 430, 0],
+    "radius": 150,
+    "pendulumLength": 190,
+    "pendulumMaxAngleRad": 0.3,
+    "pendulumPeriodSec": 5.0,
+    "bobRadius": 14,
+    "chainTopY": 900
+  },
+  "tower": {
+    "plinthRadius": 45,
+    "plinthHeight": 14,
+    "shaftRadius": 30,
+    "topY": 134,
+    "roofRadius": 36,
+    "roofHeight": 24,
+    "layers": [
+      { "id": "zeitratssaal", "name": "Zeitratssaal", "yMin": 14, "yMax": 25 },
+      { "id": "zahnradkathedrale", "name": "Zahnradkathedrale", "yMin": 25, "yMax": 65 },
+      { "id": "herzkammer", "name": "Herzkammer", "yMin": 65, "yMax": 85 },
+      { "id": "pendelkammer", "name": "Pendelkammer", "yMin": 85, "yMax": 110 },
+      { "id": "glockenstube", "name": "Glockenstube", "yMin": 110, "yMax": 134 }
+    ]
+  },
+  "keel": {
+    "chainCount": 12,
+    "chainRadius": 155,
+    "chainTopY": -25,
+    "cageRingY": -130,
+    "brokenChainNumber": 7,
+    "brokenChainAngleDeg": 37,
+    "buoyancyCount": 6,
+    "buoyancyRadius": 30,
+    "buoyancyOrbitRadius": 95,
+    "buoyancyY": -62,
+    "buoyancySquashY": 0.7
+  },
+  "mistLayers": {
+    "denseY": -18,
+    "thinY": -75
+  },
+  "specialStructures": {
+    "spiegelbruecke": {
+      "from": [-62, -62],
+      "to": [-90, -105],
+      "heightAboveDeck": 8,
+      "width": 4,
+      "districtId": "glasviertel"
+    },
+    "kandelaberAllee": {
+      "start": [-90, -14],
+      "end": [-90, -84],
+      "pairCount": 6,
+      "halfWidth": 4.2,
+      "districtId": "glasviertel"
+    },
+    "cutter": {
+      "code": "T08",
+      "name": "Kutter „Weiße Witwe“",
+      "x": 205,
+      "y": -14,
+      "z": 110,
+      "length": 24,
+      "width": 6,
+      "height": 8,
+      "capacity": 12
+    },
+    "kielkammer": {
+      "code": "T09",
+      "name": "Kielkammer (Glied 7)",
+      "x": 124,
+      "z": 94,
+      "yMin": -54,
+      "yMax": -30,
+      "width": 30,
+      "depth": 20,
+      "height": 24
+    }
+  },
+  "cableCars": [
+    {
+      "id": "cable_zahnrad_glas",
+      "fromDistrictId": "zahnradgassen",
+      "toDistrictId": "glasviertel",
+      "fromStationPos": [-124, 18, 124],
+      "toStationPos": [-124, 32, -124],
+      "travelMinutes": 12
+    },
+    {
+      "id": "cable_glas_obs",
+      "fromDistrictId": "glasviertel",
+      "toDistrictId": "observatorium",
+      "fromStationPos": [-124, 32, -124],
+      "toStationPos": [124, 48, -124],
+      "travelMinutes": 15
+    },
+    {
+      "id": "cable_obs_tiefen",
+      "fromDistrictId": "observatorium",
+      "toDistrictId": "tiefenkais",
+      "fromStationPos": [124, 48, -124],
+      "toStationPos": [108, 8, 140],
+      "travelMinutes": 40
+    },
+    {
+      "id": "cable_tiefen_zahnrad",
+      "fromDistrictId": "tiefenkais",
+      "toDistrictId": "zahnradgassen",
+      "fromStationPos": [108, 8, 140],
+      "toStationPos": [-124, 18, 124],
+      "travelMinutes": 15
+    }
+  ],
+  "districts": [
+    {
+      "districtId": "zahnradgassen",
+      "name": "Die Zahnradgassen",
+      "sector": "SW",
+      "deckY": 0,
+      "undersideY": -25,
+      "innerRadius": 45,
+      "outerRadius": 190,
+      "startAngleDeg": 90,
+      "endAngleDeg": 180,
+      "spawnPos": [-65, 74],
+      "floorColor": "#35312c",
+      "schematicColor": "#d9b894",
+      "accentColor": "#d4a84f",
+      "buildings": [
+        {
+          "id": "b_z01_atelier",
+          "code": "Z01",
+          "label": "Atelier „Zur Letzten Stunde“",
+          "locationId": "werkstatt",
+          "x": -65,
+          "z": 62,
+          "width": 14,
+          "depth": 12,
+          "height": 16,
+          "wallColor": "#4c4033",
+          "roofColor": "#25211d",
+          "style": "workshop"
+        },
+        {
+          "id": "b_z02_backstube",
+          "code": "Z02",
+          "label": "Backstube Brandt",
+          "x": -122,
+          "z": 75,
+          "width": 14,
+          "depth": 12,
+          "height": 10,
+          "wallColor": "#534334",
+          "roofColor": "#2a211b",
+          "style": "workshop"
+        },
+        {
+          "id": "b_z03_schmiede",
+          "code": "Z03",
+          "label": "Schmiede „Die Glut“",
+          "locationId": "giesserei",
+          "x": -140,
+          "z": 95,
+          "width": 18,
+          "depth": 14,
+          "height": 12,
+          "wallColor": "#543528",
+          "roofColor": "#221b18",
+          "style": "workshop"
+        },
+        {
+          "id": "b_z04_apotheke",
+          "code": "Z04",
+          "label": "Apotheke „Zum Hellen Kopf“",
+          "x": -90,
+          "z": 118,
+          "width": 12,
+          "depth": 12,
+          "height": 12,
+          "wallColor": "#3f443d",
+          "roofColor": "#1f2326",
+          "style": "workshop"
+        },
+        {
+          "id": "b_z05_wache",
+          "code": "Z05",
+          "label": "Wache Nr. 4",
+          "x": -62,
+          "z": 105,
+          "width": 14,
+          "depth": 12,
+          "height": 10,
+          "wallColor": "#3f3d38",
+          "roofColor": "#1f232c",
+          "style": "workshop"
+        },
+        {
+          "id": "b_z07_kettenhalle",
+          "code": "Z07",
+          "label": "Kettenhalle (Seilbahnstation)",
+          "x": -124,
+          "z": 124,
+          "width": 18,
+          "depth": 18,
+          "height": 18,
+          "wallColor": "#453a30",
+          "roofColor": "#1d2028",
+          "style": "station"
+        }
+      ],
+      "plazas": [
+        {
+          "id": "p_z06_marktplatz",
+          "code": "Z06",
+          "label": "Marktplatz der Räder",
+          "locationId": "zahnradplatz",
+          "x": -95,
+          "z": 85,
+          "radius": 16,
+          "fountain": { "radius": 3, "height": 5 }
+        }
+      ],
+      "piers": [],
+      "zones": [
+        {
+          "locationId": "werkstatt",
+          "center": [-65, 74],
+          "radius": 15,
+          "npcSpots": [
+            { "pos": [-63.5, 72.5], "pose": "work", "lookYaw": 0.2 },
+            { "pos": [-67.5, 74.5], "pose": "idle", "lookYaw": 0.8 }
+          ]
+        },
+        {
+          "locationId": "zahnradplatz",
+          "center": [-95, 85],
+          "radius": 18,
+          "npcSpots": [
+            { "pos": [-99.5, 89], "pose": "idle", "lookYaw": 0.4 },
+            { "pos": [-89.5, 89], "pose": "sit", "lookYaw": -0.5 },
+            { "pos": [-95, 93.5], "pose": "idle", "lookYaw": 3.0 },
+            { "pos": [-101.5, 82.5], "pose": "work", "lookYaw": 1.2 }
+          ]
+        },
+        {
+          "locationId": "giesserei",
+          "center": [-124, 96],
+          "radius": 15,
+          "npcSpots": [
+            { "pos": [-126, 97], "pose": "work", "lookYaw": -0.3 },
+            { "pos": [-121, 94.5], "pose": "idle", "lookYaw": -1.1 }
+          ]
+        }
+      ],
+      "inspectableSpots": [
+        { "inspectableId": "insp_werktisch_notiz", "pos": [-68.5, 70] },
+        { "inspectableId": "insp_gravur_lupe", "pos": [-61.5, 70] },
+        { "inspectableId": "insp_atelier_tresor", "pos": [-64.5, 77] },
+        { "inspectableId": "insp_anschlagbrett", "pos": [-88.5, 81.5] },
+        { "inspectableId": "insp_gussform_12", "pos": [-128.5, 93] },
+        { "inspectableId": "insp_blasbalg_z03", "pos": [-120.5, 98] }
+      ],
+      "benches": [
+        { "pos": [-89.5, 89.4], "yaw": 3.14159 },
+        { "pos": [-100.5, 91.5], "yaw": 0.3 }
+      ],
+      "lanterns": [
+        [-74, 72],
+        [-84, 78],
+        [-106, 78],
+        [-106, 92],
+        [-118, 92],
+        [-112, 110],
+        [-78, 108]
+      ],
+      "gates": [
+        {
+          "targetLocationId": "glashalle",
+          "label": "Seilbahn ins Glasviertel (Z07)",
+          "pos": [-112, 118],
+          "yaw": 2.35,
+          "travelMinutes": 12
+        },
+        {
+          "targetLocationId": "nebeldock",
+          "label": "Seilbahn zu den Tiefenkais (Z07)",
+          "pos": [-112, 126],
+          "yaw": 1.57,
+          "travelMinutes": 15
+        },
+        {
+          "targetLocationId": "vorhalle_uhrwerk",
+          "label": "Zentralaufzug zum Uhrwerk",
+          "pos": [-40, 40],
+          "yaw": -2.35,
+          "travelMinutes": 15
+        }
+      ]
+    },
+    {
+      "districtId": "glasviertel",
+      "name": "Das Glasviertel",
+      "sector": "NW",
+      "deckY": 14,
+      "undersideY": -25,
+      "innerRadius": 45,
+      "outerRadius": 190,
+      "startAngleDeg": 180,
+      "endAngleDeg": 270,
+      "spawnPos": [-62, -46],
+      "floorColor": "#293542",
+      "schematicColor": "#9fd3cf",
+      "accentColor": "#3FA7A0",
+      "buildings": [
+        {
+          "id": "b_g01_rathaus",
+          "code": "G01",
+          "label": "Rathaus",
+          "locationId": "glashalle",
+          "x": -62,
+          "z": -62,
+          "width": 18,
+          "depth": 14,
+          "height": 16,
+          "wallColor": "#3b4e63",
+          "roofColor": "#1d2836",
+          "style": "glass"
+        },
+        {
+          "id": "b_g02_palais",
+          "code": "G02",
+          "label": "Aurel-Palais",
+          "locationId": "salon_vermilion",
+          "x": -90,
+          "z": -105,
+          "width": 36,
+          "depth": 28,
+          "height": 22,
+          "wallColor": "#4f2c3f",
+          "roofColor": "#231622",
+          "style": "glass"
+        },
+        {
+          "id": "b_g03_maskenladen",
+          "code": "G03",
+          "label": "Maskenladen „Zweites Gesicht“",
+          "x": -140,
+          "z": -60,
+          "width": 14,
+          "depth": 12,
+          "height": 12,
+          "wallColor": "#3c4b59",
+          "roofColor": "#1b2430",
+          "style": "glass"
+        },
+        {
+          "id": "b_g04_konservatorium",
+          "code": "G04",
+          "label": "Konservatorium",
+          "x": -45,
+          "z": -130,
+          "width": 20,
+          "depth": 16,
+          "height": 14,
+          "wallColor": "#354d58",
+          "roofColor": "#1a2830",
+          "style": "glass"
+        },
+        {
+          "id": "b_g05_wintergarten",
+          "code": "G05",
+          "label": "Wintergarten der Spiegel",
+          "x": -135,
+          "z": -92,
+          "width": 24,
+          "depth": 18,
+          "height": 12,
+          "wallColor": "#33545c",
+          "roofColor": "#1c333b",
+          "style": "glass"
+        },
+        {
+          "id": "b_g06_station",
+          "code": "G06",
+          "label": "Station Glasviertel",
+          "x": -124,
+          "z": -124,
+          "width": 18,
+          "depth": 18,
+          "height": 18,
+          "wallColor": "#354656",
+          "roofColor": "#19222d",
+          "style": "station"
+        }
+      ],
+      "plazas": [],
+      "piers": [],
+      "zones": [
+        {
+          "locationId": "glashalle",
+          "center": [-62, -48],
+          "radius": 16,
+          "npcSpots": [
+            { "pos": [-64, -49], "pose": "idle", "lookYaw": 0.2 },
+            { "pos": [-59, -46], "pose": "work", "lookYaw": -0.6 },
+            { "pos": [-66, -44], "pose": "idle", "lookYaw": 0.9 }
+          ]
+        },
+        {
+          "locationId": "salon_vermilion",
+          "center": [-90, -84],
+          "radius": 17,
+          "npcSpots": [
+            { "pos": [-92, -85], "pose": "idle", "lookYaw": -0.2 },
+            { "pos": [-87, -85], "pose": "talk", "lookYaw": -0.8 },
+            { "pos": [-90, -79], "pose": "sit", "lookYaw": 0.5 }
+          ]
+        }
+      ],
+      "inspectableSpots": [
+        { "inspectableId": "insp_barken_manifest", "pos": [-57, -51] },
+        { "inspectableId": "insp_prismen_licht", "pos": [-66.5, -51] },
+        { "inspectableId": "insp_sternenglas", "pos": [-95.5, -86] },
+        { "inspectableId": "insp_maskenball_gefluester", "pos": [-83.5, -82] }
+      ],
+      "benches": [
+        { "pos": [-90, -79], "yaw": 0 },
+        { "pos": [-74, -68], "yaw": 2.4 }
+      ],
+      "lanterns": [
+        [-68, -42],
+        [-56, -42],
+        [-112, -108],
+        [-126, -68]
+      ],
+      "gates": [
+        {
+          "targetLocationId": "zahnradplatz",
+          "label": "Seilbahn Zahnradgassen (G06)",
+          "pos": [-112, -118],
+          "yaw": 0.78,
+          "travelMinutes": 12
+        },
+        {
+          "targetLocationId": "kuppel",
+          "label": "Seilbahn Observatorium (G06)",
+          "pos": [-112, -126],
+          "yaw": -1.57,
+          "travelMinutes": 15
+        },
+        {
+          "targetLocationId": "vorhalle_uhrwerk",
+          "label": "Zentralaufzug ins Uhrwerk",
+          "pos": [-40, -40],
+          "yaw": -0.78,
+          "travelMinutes": 15
+        }
+      ]
+    },
+    {
+      "districtId": "observatorium",
+      "name": "Das Observatorium",
+      "sector": "NO",
+      "deckY": 30,
+      "undersideY": -25,
+      "innerRadius": 45,
+      "outerRadius": 190,
+      "startAngleDeg": 270,
+      "endAngleDeg": 360,
+      "spawnPos": [95, -68],
+      "floorColor": "#272438",
+      "schematicColor": "#9a8fc0",
+      "accentColor": "#9d8cd6",
+      "buildings": [
+        {
+          "id": "b_o01_kuppel",
+          "code": "O01",
+          "label": "Große Kuppel",
+          "locationId": "kuppel",
+          "x": 95,
+          "z": -95,
+          "width": 30,
+          "depth": 30,
+          "height": 20,
+          "wallColor": "#3c3657",
+          "roofColor": "#1d1a2d",
+          "style": "observatory",
+          "domeRadius": 15,
+          "annex": {
+            "dx": -20,
+            "dz": 0,
+            "width": 10,
+            "depth": 10,
+            "height": 8
+          }
+        },
+        {
+          "id": "b_o02_orrery",
+          "code": "O02",
+          "label": "Orrery-Saal",
+          "x": 60,
+          "z": -70,
+          "width": 22,
+          "depth": 22,
+          "height": 16,
+          "wallColor": "#373352",
+          "roofColor": "#1c1a2e",
+          "style": "observatory"
+        },
+        {
+          "id": "b_o03_archiv",
+          "code": "O03",
+          "label": "Archiv der Messungen",
+          "locationId": "archivturm",
+          "x": 140,
+          "z": -60,
+          "width": 18,
+          "depth": 14,
+          "height": 12,
+          "wallColor": "#363a52",
+          "roofColor": "#1a1d2b",
+          "style": "observatory"
+        },
+        {
+          "id": "b_o04_kapelle",
+          "code": "O04",
+          "label": "Kapelle der Stunde",
+          "x": 50,
+          "z": -130,
+          "width": 16,
+          "depth": 20,
+          "height": 14,
+          "wallColor": "#41395c",
+          "roofColor": "#201b30",
+          "style": "observatory"
+        },
+        {
+          "id": "b_o05_windkanal",
+          "code": "O05",
+          "label": "Windkanal",
+          "x": 140,
+          "z": -85,
+          "width": 26,
+          "depth": 12,
+          "height": 10,
+          "wallColor": "#34374a",
+          "roofColor": "#1a1c28",
+          "style": "observatory"
+        },
+        {
+          "id": "b_o06_station",
+          "code": "O06",
+          "label": "Station Observatorium",
+          "x": 124,
+          "z": -124,
+          "width": 18,
+          "depth": 18,
+          "height": 18,
+          "wallColor": "#383454",
+          "roofColor": "#1b1929",
+          "style": "station"
+        }
+      ],
+      "plazas": [],
+      "piers": [],
+      "zones": [
+        {
+          "locationId": "kuppel",
+          "center": [95, -72],
+          "radius": 17,
+          "npcSpots": [
+            { "pos": [93, -73], "pose": "work", "lookYaw": 0.4 },
+            { "pos": [99, -70], "pose": "idle", "lookYaw": -0.7 }
+          ]
+        },
+        {
+          "locationId": "archivturm",
+          "center": [140, -46],
+          "radius": 15,
+          "npcSpots": [
+            { "pos": [139, -47], "pose": "idle", "lookYaw": -0.2 },
+            { "pos": [143, -44], "pose": "work", "lookYaw": 0.8 }
+          ]
+        }
+      ],
+      "inspectableSpots": [
+        { "inspectableId": "insp_resonanz_tafel", "pos": [90, -75] },
+        { "inspectableId": "insp_aschmeer_depesche", "pos": [135.5, -49] }
+      ],
+      "benches": [
+        { "pos": [103, -64], "yaw": 3.14159 },
+        { "pos": [76, -54], "yaw": 0.4 }
+      ],
+      "lanterns": [
+        [86, -64],
+        [104, -64],
+        [124, -52],
+        [114, -108]
+      ],
+      "gates": [
+        {
+          "targetLocationId": "glashalle",
+          "label": "Seilbahn Glasviertel (O06)",
+          "pos": [112, -118],
+          "yaw": -1.57,
+          "travelMinutes": 15
+        },
+        {
+          "targetLocationId": "nebeldock",
+          "label": "Seilbahn Tiefenkais (O06)",
+          "pos": [112, -126],
+          "yaw": 0,
+          "travelMinutes": 40
+        },
+        {
+          "targetLocationId": "vorhalle_uhrwerk",
+          "label": "Brücke & Aufzug ins Uhrwerk",
+          "pos": [40, -40],
+          "yaw": 0.78,
+          "travelMinutes": 15
+        }
+      ]
+    },
+    {
+      "districtId": "tiefenkais",
+      "name": "Die Tiefenkais",
+      "sector": "SO",
+      "deckY": -8,
+      "undersideY": -25,
+      "innerRadius": 45,
+      "outerRadius": 190,
+      "startAngleDeg": 0,
+      "endAngleDeg": 90,
+      "spawnPos": [114, 118],
+      "floorColor": "#222d2a",
+      "schematicColor": "#7fa3b0",
+      "accentColor": "#63a388",
+      "buildings": [
+        {
+          "id": "b_t01_kai3",
+          "code": "T01",
+          "label": "Kai 3 (Frachtkontrolle)",
+          "locationId": "nebeldock",
+          "x": 135,
+          "z": 100,
+          "width": 32,
+          "depth": 18,
+          "height": 8,
+          "wallColor": "#33453f",
+          "roofColor": "#19221f",
+          "style": "dock"
+        },
+        {
+          "id": "b_t02_taverne",
+          "code": "T02",
+          "label": "Taverne „Zum Ertrunkenen Mond“",
+          "locationId": "untergrund_taverne",
+          "x": 80,
+          "z": 85,
+          "width": 16,
+          "depth": 14,
+          "height": 12,
+          "wallColor": "#453b2f",
+          "roofColor": "#1f1c18",
+          "style": "dock"
+        },
+        {
+          "id": "b_t03_pfandhaus",
+          "code": "T03",
+          "label": "Pfandhaus „Pell & Söhne“",
+          "x": 65,
+          "z": 120,
+          "width": 14,
+          "depth": 12,
+          "height": 12,
+          "wallColor": "#3b3a34",
+          "roofColor": "#1c1c1a",
+          "style": "dock"
+        },
+        {
+          "id": "b_t04_faehrhaus",
+          "code": "T04",
+          "label": "Fährhaus Barnabas",
+          "x": 150,
+          "z": 70,
+          "width": 14,
+          "depth": 12,
+          "height": 10,
+          "wallColor": "#384644",
+          "roofColor": "#1a2221",
+          "style": "dock"
+        },
+        {
+          "id": "b_t05_netzflickerei",
+          "code": "T05",
+          "label": "Netzflickerei",
+          "x": 85,
+          "z": 150,
+          "width": 16,
+          "depth": 12,
+          "height": 9,
+          "wallColor": "#32403b",
+          "roofColor": "#18201d",
+          "style": "dock"
+        },
+        {
+          "id": "b_t06_pumpstation",
+          "code": "T06",
+          "label": "Alte Pumpstation",
+          "x": 40,
+          "z": 150,
+          "width": 14,
+          "depth": 12,
+          "height": 10,
+          "wallColor": "#374247",
+          "roofColor": "#1a2024",
+          "style": "dock"
+        },
+        {
+          "id": "b_t07_station",
+          "code": "T07",
+          "label": "Station Tiefenkais",
+          "x": 108,
+          "z": 140,
+          "width": 16,
+          "depth": 16,
+          "height": 16,
+          "wallColor": "#2e4145",
+          "roofColor": "#172124",
+          "style": "station"
+        }
+      ],
+      "plazas": [],
+      "piers": [
+        {
+          "id": "pier_kai3_ost",
+          "label": "Oststeg Kai 3",
+          "x": 171,
+          "z": 110,
+          "y": -8,
+          "width": 40,
+          "depth": 4,
+          "lanternCount": 3
+        },
+        {
+          "id": "pier_laternensteg",
+          "label": "Laternensteg",
+          "x": 174,
+          "z": 70,
+          "y": -8,
+          "width": 33,
+          "depth": 4,
+          "lanternCount": 4
+        }
+      ],
+      "zones": [
+        {
+          "locationId": "nebeldock",
+          "center": [114, 114],
+          "radius": 18,
+          "npcSpots": [
+            { "pos": [112, 112], "pose": "work", "lookYaw": 0.4 },
+            { "pos": [117, 117], "pose": "idle", "lookYaw": -0.6 }
+          ]
+        },
+        {
+          "locationId": "untergrund_taverne",
+          "center": [80, 99],
+          "radius": 15,
+          "npcSpots": [
+            { "pos": [78.5, 98], "pose": "work", "lookYaw": -0.2 },
+            { "pos": [83, 101], "pose": "sit", "lookYaw": -0.9 }
+          ]
+        }
+      ],
+      "inspectableSpots": [
+        { "inspectableId": "insp_sprengladung", "pos": [121, 113.5] },
+        { "inspectableId": "insp_kielkammer_7", "pos": [110, 117] },
+        { "inspectableId": "insp_krankenakte", "pos": [76, 97] }
+      ],
+      "benches": [
+        { "pos": [83, 101.4], "yaw": 0 },
+        { "pos": [105, 118], "yaw": 3.14159 }
+      ],
+      "lanterns": [
+        [108, 108],
+        [124, 120],
+        [72, 95],
+        [88, 95],
+        [138, 76]
+      ],
+      "gates": [
+        {
+          "targetLocationId": "zahnradplatz",
+          "label": "Seilbahn Zahnradgassen (T07)",
+          "pos": [98, 132],
+          "yaw": -1.57,
+          "travelMinutes": 15
+        },
+        {
+          "targetLocationId": "kuppel",
+          "label": "Seilbahn Observatorium (T07)",
+          "pos": [116, 132],
+          "yaw": 3.14159,
+          "travelMinutes": 40
+        },
+        {
+          "targetLocationId": "vorhalle_uhrwerk",
+          "label": "Zentralaufzug ins Uhrwerk",
+          "pos": [40, 40],
+          "yaw": 2.35,
+          "travelMinutes": 15
+        }
+      ]
+    },
+    {
+      "districtId": "uhrwerk",
+      "name": "Das Uhrwerk",
+      "sector": "CENTER",
+      "deckY": 14,
+      "undersideY": -25,
+      "innerRadius": 0,
+      "outerRadius": 45,
+      "spawnPos": [0, 38],
+      "floorColor": "#2d1c19",
+      "schematicColor": "#b9964a",
+      "accentColor": "#D4A017",
+      "buildings": [],
+      "plazas": [],
+      "piers": [],
+      "zones": [
+        {
+          "locationId": "vorhalle_uhrwerk",
+          "deckY": 14,
+          "center": [0, 37.5],
+          "radius": 14,
+          "npcSpots": [
+            { "pos": [-3, 38], "pose": "work", "lookYaw": 0.4 },
+            { "pos": [3.5, 37.5], "pose": "idle", "lookYaw": -0.5 }
+          ]
+        },
+        {
+          "locationId": "herz_chronarch",
+          "deckY": 65,
+          "center": [0, 22],
+          "radius": 18,
+          "npcSpots": [
+            { "pos": [3, 21], "pose": "idle", "lookYaw": -0.2 },
+            { "pos": [-3.5, 22.5], "pose": "idle", "lookYaw": 0.7 }
+          ]
+        }
+      ],
+      "inspectableSpots": [
+        { "inspectableId": "insp_aether_anker", "pos": [-6, 36.5], "deckY": 14 },
+        { "inspectableId": "insp_hemmungsrad", "pos": [0, 14], "deckY": 65 }
+      ],
+      "benches": [],
+      "lanterns": [
+        [-8, 37],
+        [8, 37],
+        [-37, 0],
+        [37, 0]
+      ],
+      "gates": [
+        {
+          "targetLocationId": "herz_chronarch",
+          "label": "Aufzug zur Herzkammer (+65 m)",
+          "pos": [10, 36],
+          "yaw": 0,
+          "deckY": 14,
+          "travelMinutes": 5
+        },
+        {
+          "targetLocationId": "vorhalle_uhrwerk",
+          "label": "Abstieg zum Zeitratssaal (+14 m)",
+          "pos": [10, 24],
+          "yaw": 3.14159,
+          "deckY": 65,
+          "travelMinutes": 5
+        },
+        {
+          "targetLocationId": "zahnradplatz",
+          "label": "Abstieg Zahnradgassen",
+          "pos": [-28, 28],
+          "yaw": -2.35,
+          "deckY": 14,
+          "travelMinutes": 15
+        },
+        {
+          "targetLocationId": "kuppel",
+          "label": "Brücke Observatorium",
+          "pos": [28, -28],
+          "yaw": 0.78,
+          "deckY": 14,
+          "travelMinutes": 15
+        }
+      ]
+    }
+  ]
+}

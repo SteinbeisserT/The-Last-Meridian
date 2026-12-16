@@ -3,16 +3,40 @@ import { WORLD_BUNDLE } from '../../src/data/world';
 import {
   buildDistrictNavGeometry,
   DISTRICT_LAYOUTS,
+  getActiveDeckY,
+  getDistrictDressing,
   getLayoutForDistrict,
   resolveZoneAtPoint,
+  WORLD_LAYOUT,
 } from '../../src/world/worldLayout';
 
-describe('3D diorama world layouts', () => {
-  it('provides a valid 3D layout for every district and location', () => {
+describe('3D diorama world layouts (SPEC-WELT-3D)', () => {
+  it('validates global circular city, chronarch, tower, keel, and cable car geometry', () => {
+    expect(WORLD_LAYOUT.cityRadius).toBe(190);
+    expect(WORLD_LAYOUT.undersideY).toBe(-25);
+    expect(WORLD_LAYOUT.chronarch.center).toEqual([0, 430, 0]);
+    expect(WORLD_LAYOUT.chronarch.radius).toBe(150);
+    expect(WORLD_LAYOUT.chronarch.pendulumLength).toBe(190);
+    expect(WORLD_LAYOUT.keel.chainCount).toBe(12);
+    expect(WORLD_LAYOUT.keel.brokenChainNumber).toBe(7);
+    expect(WORLD_LAYOUT.keel.brokenChainAngleDeg).toBe(37);
+    expect(WORLD_LAYOUT.keel.buoyancyCount).toBe(6);
+    expect(WORLD_LAYOUT.cableCars.map((c) => c.travelMinutes)).toEqual([12, 15, 40, 15]);
+  });
+
+  it('provides a valid terraced 3D layout for every district and location', () => {
+    expect(DISTRICT_LAYOUTS.zahnradgassen.deckY).toBe(0);
+    expect(DISTRICT_LAYOUTS.glasviertel.deckY).toBe(14);
+    expect(DISTRICT_LAYOUTS.observatorium.deckY).toBe(30);
+    expect(DISTRICT_LAYOUTS.tiefenkais.deckY).toBe(-8);
+    expect(DISTRICT_LAYOUTS.uhrwerk.deckY).toBe(14);
+    expect(getActiveDeckY(DISTRICT_LAYOUTS.uhrwerk, 'vorhalle_uhrwerk')).toBe(14);
+    expect(getActiveDeckY(DISTRICT_LAYOUTS.uhrwerk, 'herz_chronarch')).toBe(65);
+
     for (const district of WORLD_BUNDLE.districts) {
       const layout = getLayoutForDistrict(district.id);
       expect(layout.districtId).toBe(district.id);
-      expect(layout.halfSize).toBeGreaterThanOrEqual(15);
+      expect(layout.outerRadius).toBeGreaterThanOrEqual(45);
 
       const districtLocations = WORLD_BUNDLE.locations.filter((l) => l.districtId === district.id);
       for (const loc of districtLocations) {
@@ -28,15 +52,28 @@ describe('3D diorama world layouts', () => {
     }
   });
 
-  it('resolves location zones by coordinates and generates non-empty navmesh geometry', () => {
+  it('resolves location zones by schematic coordinates, populates dressing, and generates navmesh', () => {
     const layout = DISTRICT_LAYOUTS.zahnradgassen;
-    expect(resolveZoneAtPoint(layout, -11, 2)).toBe('werkstatt');
-    expect(resolveZoneAtPoint(layout, 0, 3)).toBe('zahnradplatz');
-    expect(resolveZoneAtPoint(layout, 11, 3)).toBe('giesserei');
+    expect(resolveZoneAtPoint(layout, -65, 74)).toBe('werkstatt');
+    expect(resolveZoneAtPoint(layout, -95, 85)).toBe('zahnradplatz');
+    expect(resolveZoneAtPoint(layout, -124, 96)).toBe('giesserei');
 
-    const navGeo = buildDistrictNavGeometry(layout);
-    const posAttr = navGeo.getAttribute('position');
-    expect(posAttr.count).toBeGreaterThan(100);
-    navGeo.dispose();
+    for (const dist of WORLD_LAYOUT.districts) {
+      if (dist.sector !== 'CENTER') {
+        const dressing = getDistrictDressing(dist);
+        expect(dressing.secondaryBuildings.length).toBeGreaterThanOrEqual(6);
+        expect(dressing.props.length).toBeGreaterThanOrEqual(10);
+        expect(dressing.roads.length).toBeGreaterThanOrEqual(2);
+        for (const p of dressing.props) {
+          expect(Math.hypot(p.x - dist.spawnPos[0], p.z - dist.spawnPos[1])).toBeGreaterThan(4);
+        }
+      }
+
+      const firstLoc = dist.zones[0]?.locationId;
+      const navGeo = buildDistrictNavGeometry(dist, firstLoc);
+      const posAttr = navGeo.getAttribute('position');
+      expect(posAttr.count).toBeGreaterThan(100);
+      navGeo.dispose();
+    }
   });
 });

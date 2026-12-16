@@ -7,13 +7,15 @@ import { DebugOverlay } from './ui/DebugOverlay';
 import { DialogOverlay } from './ui/DialogOverlay';
 import { EndingModal } from './ui/EndingModal';
 import { HudBar } from './ui/HudBar';
-import { JournalModal } from './ui/JournalModal';
+import { JournalModal } from './ui/journal/JournalModal';
 import { LocationPanel } from './ui/LocationPanel';
 import { LoopResetModal } from './ui/LoopResetModal';
 import { MapModal } from './ui/MapModal';
 import { MindPalaceModal } from './ui/MindPalaceModal';
+import { Minimap } from './ui/Minimap';
 import { SaveLoadModal } from './ui/SaveLoadModal';
 import { SettingsModal } from './ui/SettingsModal';
+import { TickHintWidget } from './ui/TickHintWidget';
 import { TitleScreen } from './ui/TitleScreen';
 import { ToastStack } from './ui/ToastStack';
 
@@ -34,7 +36,10 @@ export default function App() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')
+      ) {
         return;
       }
 
@@ -46,6 +51,8 @@ export default function App() {
           gameStore.closeDialog();
         } else if (gameStore.getActiveModal()) {
           gameStore.setModal(null);
+        } else if (gameStore.getActiveTickHint()) {
+          gameStore.dismissTickHint();
         } else if (fullscreenManager.getState().isZenMode) {
           fullscreenManager.exitZen();
         }
@@ -63,6 +70,21 @@ export default function App() {
           break;
         case 'j':
           gameStore.setModal(gameStore.getActiveModal() === 'journal' ? null : 'journal');
+          break;
+        case 't':
+          if (
+            gameStore.getActiveModal() === 'journal' &&
+            gameStore.getActiveJournalTab() === 'heute'
+          ) {
+            gameStore.setModal(null);
+          } else {
+            gameStore.openJournal('heute');
+          }
+          break;
+        case 'h':
+          if (!gameStore.getActiveModal()) {
+            gameStore.requestTickHint();
+          }
           break;
         case ' ':
           e.preventDefault();
@@ -88,6 +110,7 @@ export default function App() {
   const catastrophePending = gameStore.isCatastrophePending();
   const nearbyFocus = gameStore.getNearbyFocus();
   const trackedNpcId = gameStore.getTrackedNpcId();
+  const activeTickHint = gameStore.getActiveTickHint();
 
   return (
     <div class="relative min-h-dvh w-full overflow-x-hidden">
@@ -134,18 +157,22 @@ export default function App() {
           )}
 
           {!activeModal && !activeDialog && !catastrophePending && (
-            <LocationPanel
-              state={state}
-              nearbyFocus={nearbyFocus}
-              trackedNpcId={trackedNpcId}
-              canvasHandle={canvasHandle}
-              isTouchEnvironment={fsState.isTouchEnvironment}
-            />
+            <>
+              <Minimap state={state} canvasHandle={canvasHandle} isZenMode={fsState.isZenMode} />
+              <LocationPanel
+                state={state}
+                nearbyFocus={nearbyFocus}
+                trackedNpcId={trackedNpcId}
+                canvasHandle={canvasHandle}
+                isTouchEnvironment={fsState.isTouchEnvironment}
+              />
+              <TickHintWidget state={state} activeHint={activeTickHint} />
+            </>
           )}
 
           {activeDialog && <DialogOverlay session={activeDialog} state={state} />}
           {activeModal === 'mind_palace' && <MindPalaceModal state={state} />}
-          {activeModal === 'map' && <MapModal state={state} />}
+          {activeModal === 'map' && <MapModal state={state} canvasHandle={canvasHandle} />}
           {activeModal === 'journal' && <JournalModal state={state} />}
           {activeModal === 'saves' && <SaveLoadModal />}
           {activeModal === 'settings' && <SettingsModal state={state} />}

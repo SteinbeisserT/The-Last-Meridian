@@ -24,8 +24,14 @@ import { createProceduralTextures, type ProceduralTexturePack } from '../procgen
 import { fullscreenManager } from '../systems/fullscreen';
 import { NavSystem } from '../world/navSystem';
 import { PhysicsWorld } from '../world/physicsWorld';
-import { getLayoutForDistrict, type DistrictDioramaLayout } from '../world/worldLayout';
-import { buildDistrictScene, type BuiltDistrictScene } from '../world/zoneBuilder';
+import {
+  getActiveDeckY,
+  getLayoutForDistrict,
+  getSpawnPositionForLocation,
+  WORLD_LAYOUT,
+  type DistrictDioramaLayout,
+} from '../world/worldLayout';
+import { buildCityWorldScene, type BuiltCityScene } from '../world/zoneBuilder';
 
 interface TrackedPointer {
   x: number;
@@ -46,6 +52,7 @@ export class DioramaRenderer {
   private readonly isTouchHardware: boolean;
   private readonly textures: ProceduralTexturePack;
   private readonly chronarch: ChronarchRig;
+  private readonly cityScene: BuiltCityScene;
   private readonly hemiLight: THREE.HemisphereLight;
   private readonly sunLight: THREE.DirectionalLight;
   private readonly rimLight: THREE.DirectionalLight;
@@ -62,19 +69,19 @@ export class DioramaRenderer {
 
   private activeDistrictId = '';
   private activeLocationId = '';
+  private activeDeckY = 0;
   private currentLayout: DistrictDioramaLayout;
-  private districtScene: BuiltDistrictScene | null = null;
   private physics: PhysicsWorld | null = null;
   private player: PlayerController | null = null;
   private npcManager: NpcAgentManager | null = null;
   private interaction: InteractionSystem | null = null;
   private districtLoadToken = 0;
 
-  private cameraYaw = 0.25;
-  private cameraPitch = 0.56;
-  private cameraDist = 14.5;
-  private readonly camLookAt = new THREE.Vector3(0, 1.3, 0);
-  private readonly camPos = new THREE.Vector3(0, 10, 14);
+  private cameraYaw = 0.45;
+  private cameraPitch = 0.52;
+  private cameraDist = 15.5;
+  private readonly camLookAt = new THREE.Vector3(0, 125, 0);
+  private readonly camPos = new THREE.Vector3(0, 175, 440);
 
   // Multi-touch & mouse pointer tracking
   private readonly activePointers = new Map<number, TrackedPointer>();
@@ -127,11 +134,11 @@ export class DioramaRenderer {
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.fog = new THREE.FogExp2(0x27303d, 0.0085);
+    this.fog = new THREE.FogExp2(0x27303d, 0.0014);
     this.scene.fog = this.fog;
     this.scene.background = this._skyColor.copy(this._noonColor);
 
-    this.camera = new THREE.PerspectiveCamera(46, width / height, 0.25, 280);
+    this.camera = new THREE.PerspectiveCamera(46, width / height, 0.5, 2200);
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLookAt);
 
@@ -144,36 +151,41 @@ export class DioramaRenderer {
     pmrem.dispose();
 
     // Lighting rig
-    this.hemiLight = new THREE.HemisphereLight(0xcfe0ff, 0x2b231d, 0.9);
+    this.hemiLight = new THREE.HemisphereLight(0xcfe0ff, 0x2b231d, 0.95);
     this.scene.add(this.hemiLight);
 
-    this.sunLight = new THREE.DirectionalLight(0xfff1d6, 2.1);
-    this.sunLight.position.set(18, 28, 16);
+    this.sunLight = new THREE.DirectionalLight(0xfff1d6, 2.15);
+    this.sunLight.position.set(30, 50, 26);
     this.sunLight.shadow.mapSize.set(1024, 1024);
     this.sunLight.shadow.camera.near = 2;
-    this.sunLight.shadow.camera.far = 90;
-    this.sunLight.shadow.camera.left = -24;
-    this.sunLight.shadow.camera.right = 24;
-    this.sunLight.shadow.camera.top = 24;
-    this.sunLight.shadow.camera.bottom = -24;
+    this.sunLight.shadow.camera.far = 140;
+    this.sunLight.shadow.camera.left = -36;
+    this.sunLight.shadow.camera.right = 36;
+    this.sunLight.shadow.camera.top = 36;
+    this.sunLight.shadow.camera.bottom = -36;
     this.sunLight.shadow.bias = -0.0005;
     this.scene.add(this.sunLight);
+    this.scene.add(this.sunLight.target);
 
-    this.rimLight = new THREE.DirectionalLight(0xd4a84f, 0.65);
-    this.rimLight.position.set(-18, 12, -26);
+    this.rimLight = new THREE.DirectionalLight(0xd4a84f, 0.68);
+    this.rimLight.position.set(-48, 36, -54);
     this.scene.add(this.rimLight);
 
-    // Procedural texture pack & monumental sky Chronarch
+    // Procedural textures, unified circular Meridian city, and monumental sky Chronarch
     this.textures = createProceduralTextures();
-    this.chronarch = createSkyChronarch(this.textures);
+    this.chronarch = createSkyChronarch(WORLD_LAYOUT.chronarch, this.textures);
     this.scene.add(this.chronarch.group);
+
+    this.cityScene = buildCityWorldScene(WORLD_LAYOUT, this.textures);
+    this.scene.add(this.cityScene.group);
 
     const state = gameStore.getState();
     this.applyGraphicsTier(state.settings.graphicsQuality);
 
     this.currentLayout = getLayoutForDistrict(state.run.currentDistrictId);
     this.activeLocationId = state.run.currentLocationId;
-    void this.loadDistrict(state.run.currentDistrictId);
+    this.activeDeckY = getActiveDeckY(this.currentLayout, this.activeLocationId);
+    void this.loadDistrict(state.run.currentDistrictId, state.run.currentLocationId);
 
     this.bindEvents();
     this.scheduleNextFrame();
@@ -203,7 +215,6 @@ export class DioramaRenderer {
     this.renderer.shadowMap.enabled = shadowsOn;
     this.sunLight.castShadow = shadowsOn;
 
-    // Rebuild postprocessing pipeline cleanly for the selected tier
     this.composer?.dispose();
     this.composer = null;
     this.dofEffect = null;
@@ -229,26 +240,26 @@ export class DioramaRenderer {
     if (tier === 'high') {
       const godRays = new GodRaysEffect(this.camera, this.chronarch.sunMesh, {
         resolutionScale: 0.45,
-        density: 0.72,
+        density: 0.68,
         decay: 0.92,
-        weight: 0.24,
-        exposure: 0.45,
+        weight: 0.22,
+        exposure: 0.42,
         samples: 36,
       });
       composer.addPass(new EffectPass(this.camera, godRays));
 
       this.dofEffect = new DepthOfFieldEffect(this.camera, {
-        focusDistance: 14,
-        focusRange: 22,
-        bokehScale: 1.4,
+        focusDistance: 15,
+        focusRange: 28,
+        bokehScale: 1.25,
         resolutionScale: 0.5,
       });
       composer.addPass(new EffectPass(this.camera, this.dofEffect));
     }
 
     const noise = new NoiseEffect({ blendFunction: BlendFunction.SOFT_LIGHT });
-    noise.blendMode.opacity.value = 0.08;
-    const vignette = new VignetteEffect({ offset: 0.28, darkness: 0.5 });
+    noise.blendMode.opacity.value = 0.07;
+    const vignette = new VignetteEffect({ offset: 0.28, darkness: 0.48 });
     const toneMapping = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
     composer.addPass(new EffectPass(this.camera, noise, vignette, toneMapping));
 
@@ -258,54 +269,62 @@ export class DioramaRenderer {
     this.composer = composer;
   }
 
-  private async loadDistrict(districtId: string): Promise<void> {
+  private async loadDistrict(districtId: string, locationId: string): Promise<void> {
     const token = ++this.districtLoadToken;
     const layout = getLayoutForDistrict(districtId);
-    const physics = await PhysicsWorld.create(layout);
+    const physics = await PhysicsWorld.create(layout, locationId);
 
     if (this.disposed || token !== this.districtLoadToken) {
       physics.dispose();
       return;
     }
 
-    this.disposeActiveDistrict();
+    this.disposeActiveActors();
 
     this.activeDistrictId = districtId;
+    this.activeLocationId = locationId;
+    this.activeDeckY = getActiveDeckY(layout, locationId);
     this.currentLayout = layout;
     this.physics = physics;
 
-    const districtScene = buildDistrictScene(layout, this.textures);
-    this.districtScene = districtScene;
-    this.scene.add(districtScene.group);
+    const nav = new NavSystem(layout, locationId);
 
-    const nav = new NavSystem(layout);
-
-    const player = new PlayerController(layout, this.textures);
+    const player = new PlayerController(layout, this.textures, locationId);
     this.player = player;
     this.scene.add(player.rig.root);
 
-    const startZone = layout.zones.find(
-      (z) => z.locationId === gameStore.getState().run.currentLocationId,
-    );
-    if (startZone) {
-      player.teleport(startZone.center[0], startZone.center[1] + 2.2, physics);
-    }
+    const spawn = getSpawnPositionForLocation(layout, locationId);
+    player.teleport(spawn.x, spawn.z, physics);
 
-    const npcManager = new NpcAgentManager(layout, this.textures, nav, gameStore.getState());
+    const npcManager = new NpcAgentManager(
+      layout,
+      this.textures,
+      nav,
+      gameStore.getState(),
+      locationId,
+    );
     this.npcManager = npcManager;
     this.scene.add(npcManager.group);
 
-    this.interaction = new InteractionSystem(npcManager, districtScene, player);
-
-    this.camLookAt.set(player.position.x, 1.35, player.position.z);
-    this.camPos.set(
-      player.position.x + Math.sin(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDist,
-      1.35 + Math.sin(this.cameraPitch) * this.cameraDist,
-      player.position.z + Math.cos(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDist,
+    this.interaction = new InteractionSystem(
+      npcManager,
+      this.cityScene,
+      player,
+      districtId,
+      this.activeDeckY,
     );
+
+    if (gameStore.getState().meta.hasStarted) {
+      this.camLookAt.set(player.position.x, this.activeDeckY + 1.35, player.position.z);
+      this.camPos.set(
+        player.position.x + Math.sin(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDist,
+        this.activeDeckY + 1.35 + Math.sin(this.cameraPitch) * this.cameraDist,
+        player.position.z + Math.cos(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDist,
+      );
+    }
   }
 
-  private disposeActiveDistrict(): void {
+  private disposeActiveActors(): void {
     if (this.npcManager) {
       this.scene.remove(this.npcManager.group);
       this.npcManager.dispose();
@@ -315,11 +334,6 @@ export class DioramaRenderer {
       this.scene.remove(this.player.rig.root);
       this.player.dispose();
       this.player = null;
-    }
-    if (this.districtScene) {
-      this.scene.remove(this.districtScene.group);
-      this.districtScene.dispose();
-      this.districtScene = null;
     }
     if (this.physics) {
       this.physics.dispose();
@@ -418,7 +432,7 @@ export class DioramaRenderer {
       const dist = this.getPinchDistance();
       if (this.lastPinchDistance > 0) {
         const delta = dist - this.lastPinchDistance;
-        this.cameraDist = THREE.MathUtils.clamp(this.cameraDist - delta * 0.045, 7.5, 24);
+        this.cameraDist = THREE.MathUtils.clamp(this.cameraDist - delta * 0.06, 7.5, 48);
       }
       this.lastPinchDistance = dist;
       this.pinchActive = true;
@@ -433,7 +447,7 @@ export class DioramaRenderer {
 
     if (this.pointerMoved && !this.pinchActive) {
       this.cameraYaw -= dx * 0.0065;
-      this.cameraPitch = THREE.MathUtils.clamp(this.cameraPitch + dy * 0.0055, 0.25, 1.05);
+      this.cameraPitch = THREE.MathUtils.clamp(this.cameraPitch + dy * 0.0055, -0.68, 1.12);
     }
   };
 
@@ -479,7 +493,7 @@ export class DioramaRenderer {
   };
 
   private onWheel = (e: WheelEvent): void => {
-    this.cameraDist = THREE.MathUtils.clamp(this.cameraDist + e.deltaY * 0.01, 7.5, 24);
+    this.cameraDist = THREE.MathUtils.clamp(this.cameraDist + e.deltaY * 0.015, 7.5, 48);
   };
 
   private onActionKeyDown = (e: KeyboardEvent): void => {
@@ -531,6 +545,21 @@ export class DioramaRenderer {
     this.interaction?.triggerFollow();
   }
 
+  public getPlayerMapPose(): {
+    x: number;
+    z: number;
+    playerYaw: number;
+    cameraYaw: number;
+  } | null {
+    if (!this.player) return null;
+    return {
+      x: this.player.position.x,
+      z: this.player.position.z,
+      playerYaw: this.player.getYaw(),
+      cameraYaw: this.cameraYaw,
+    };
+  }
+
   private scheduleNextFrame(): void {
     if (this.disposed || this.isHiddenPaused) return;
     const gl = this.renderer.getContext();
@@ -574,7 +603,7 @@ export class DioramaRenderer {
       this.applyGraphicsTier(state.settings.graphicsQuality);
     }
 
-    // Adaptive GPU frame budget guard in 'auto' mode (steps down if < ~32 FPS consistently)
+    // Adaptive GPU frame budget guard in 'auto' mode
     if (
       !this.isSoftwareGl &&
       state.settings.graphicsQuality === 'auto' &&
@@ -600,11 +629,19 @@ export class DioramaRenderer {
     }
 
     const updatedState = gameStore.getState();
+    const targetLayout = getLayoutForDistrict(updatedState.run.currentDistrictId);
+    const targetDeckY = getActiveDeckY(targetLayout, updatedState.run.currentLocationId);
 
-    // Detect district change
-    if (updatedState.run.currentDistrictId !== this.activeDistrictId) {
+    // Reload physics, navmesh & NPCs on district OR elevation change (e.g. Zeitratssaal +14m <-> Herzkammer +65m)
+    if (
+      updatedState.run.currentDistrictId !== this.activeDistrictId ||
+      Math.abs(targetDeckY - this.activeDeckY) > 0.5
+    ) {
       this.activeLocationId = updatedState.run.currentLocationId;
-      void this.loadDistrict(updatedState.run.currentDistrictId);
+      void this.loadDistrict(
+        updatedState.run.currentDistrictId,
+        updatedState.run.currentLocationId,
+      );
     } else if (updatedState.run.currentLocationId !== this.activeLocationId) {
       this.activeLocationId = updatedState.run.currentLocationId;
       if (this.player && this.physics) {
@@ -617,7 +654,8 @@ export class DioramaRenderer {
             this.player.position.z - targetZone.center[1],
           );
           if (dist > targetZone.radius + 1.5) {
-            this.player.teleport(targetZone.center[0], targetZone.center[1] + 2.0, this.physics);
+            const spawn = getSpawnPositionForLocation(this.currentLayout, this.activeLocationId);
+            this.player.teleport(spawn.x, spawn.z, this.physics);
           }
         }
       }
@@ -632,29 +670,22 @@ export class DioramaRenderer {
       activeDialog !== null ||
       isCatastrophe;
 
-    this.updateAtmosphere(updatedState.run.minutesOfDay, updatedState.settings.reduceMotion);
+    const dread = getDreadLevel(updatedState.run.minutesOfDay);
+    this.updateAtmosphere(
+      updatedState.run.minutesOfDay,
+      dread,
+      updatedState.meta.loopCount,
+      updatedState.settings.reduceMotion,
+    );
 
-    if (this.districtScene) {
-      for (let i = 0; i < this.districtScene.animatedGears.length; i++) {
-        const g = this.districtScene.animatedGears[i];
-        if (!updatedState.settings.reduceMotion) {
-          g.rotation.z += dt * (i % 2 === 0 ? 0.35 : -0.28);
-        }
-      }
-      for (let i = 0; i < this.districtScene.mistPlanes.length; i++) {
-        const m = this.districtScene.mistPlanes[i];
-        if (!updatedState.settings.reduceMotion) {
-          m.position.x = Math.sin(this.elapsedSec * 0.12 + i * 2) * 5;
-        }
-      }
-      for (const prop of this.districtScene.propMeshes.values()) {
-        const hero = prop.userData.propHero as THREE.Object3D | undefined;
-        if (hero && !updatedState.settings.reduceMotion) {
-          hero.rotation.y += dt * 1.1;
-          hero.position.y = 1.15 + Math.sin(this.elapsedSec * 2.4) * 0.06;
-        }
-      }
-    }
+    this.cityScene.update(
+      this.elapsedSec,
+      dt,
+      dread,
+      this._skyColor,
+      isCatastrophe,
+      updatedState.settings.reduceMotion,
+    );
 
     if (this.player && this.physics && this.npcManager && this.interaction) {
       this.player.update(
@@ -695,9 +726,13 @@ export class DioramaRenderer {
     this.scheduleNextFrame();
   };
 
-  private updateAtmosphere(minutesOfDay: number, reduceMotion: boolean): void {
+  private updateAtmosphere(
+    minutesOfDay: number,
+    dread: number,
+    loopCount: number,
+    reduceMotion: boolean,
+  ): void {
     const t = THREE.MathUtils.clamp((minutesOfDay - 360) / 720, 0, 1);
-    const dread = getDreadLevel(minutesOfDay);
 
     if (t < 0.45) {
       const k = t / 0.45;
@@ -711,13 +746,22 @@ export class DioramaRenderer {
 
     this.scene.background = this._skyColor;
     this.fog.color.copy(this._skyColor);
-    this.fog.density = 0.008 + dread * 0.006;
+    this.fog.density = 0.0012 + dread * 0.0011;
 
+    // Follow camLookAt with directional shadow camera so shadows stay crisp across the 190m city
     const sunAngle = THREE.MathUtils.lerp(0.35, Math.PI - 0.35, t);
-    this.sunLight.position.set(Math.cos(sunAngle) * 32, Math.sin(sunAngle) * 28 + 8, 14 - t * 24);
-    this.sunLight.intensity = THREE.MathUtils.lerp(2.2, 1.5, dread);
+    const sunOffX = Math.cos(sunAngle) * 48;
+    const sunOffY = Math.sin(sunAngle) * 42 + 18;
+    const sunOffZ = 22 - t * 34;
+    this.sunLight.position.set(
+      this.camLookAt.x + sunOffX,
+      this.camLookAt.y + sunOffY,
+      this.camLookAt.z + sunOffZ,
+    );
+    this.sunLight.target.position.copy(this.camLookAt);
+    this.sunLight.intensity = THREE.MathUtils.lerp(2.25, 1.55, dread);
 
-    this.chronarch.update(minutesOfDay, this.elapsedSec, dread, reduceMotion);
+    this.chronarch.update(minutesOfDay, this.elapsedSec, dread, loopCount, reduceMotion);
   }
 
   private updateCamera(
@@ -729,20 +773,26 @@ export class DioramaRenderer {
     if (!this.player) return;
 
     if (!hasStarted) {
-      const orbitYaw = this.elapsedSec * 0.14;
-      this._desiredCamTarget.set(0, 6.5, -18);
-      this._desiredCamPos.set(Math.sin(orbitYaw) * 24, 10, Math.cos(orbitYaw) * 24);
+      // Wide establishing showcase of the entire circular city, Pendelturm & Sky Chronarch
+      const orbitYaw = this.elapsedSec * 0.11;
+      this._desiredCamTarget.set(0, 125, 0);
+      this._desiredCamPos.set(Math.sin(orbitYaw) * 440, 175, Math.cos(orbitYaw) * 440);
     } else {
       const px = this.player.position.x;
+      const py = this.player.deckY;
       const pz = this.player.position.z;
       const shakeX = isCatastrophe && !reduceMotion ? (Math.random() - 0.5) * 0.45 : 0;
       const shakeY = isCatastrophe && !reduceMotion ? (Math.random() - 0.5) * 0.35 : 0;
 
-      this._desiredCamTarget.set(px + shakeX, 1.35 + shakeY, pz);
+      const sinPitch = Math.sin(this.cameraPitch);
+      const cosPitch = Math.cos(this.cameraPitch);
+      const lookLift = sinPitch < -0.05 ? (-sinPitch - 0.05) * this.cameraDist * 2.2 : 0;
+
+      this._desiredCamTarget.set(px + shakeX, py + 1.35 + lookLift + shakeY, pz);
       this._desiredCamPos.set(
-        px + Math.sin(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDist,
-        1.35 + Math.sin(this.cameraPitch) * this.cameraDist,
-        pz + Math.cos(this.cameraYaw) * Math.cos(this.cameraPitch) * this.cameraDist,
+        px + Math.sin(this.cameraYaw) * cosPitch * this.cameraDist,
+        Math.max(py + 0.65, py + 1.35 + sinPitch * this.cameraDist),
+        pz + Math.cos(this.cameraYaw) * cosPitch * this.cameraDist,
       );
     }
 
@@ -783,7 +833,8 @@ export class DioramaRenderer {
     dom.removeEventListener('webglcontextlost', this.onContextLost);
     dom.removeEventListener('webglcontextrestored', this.onContextRestored);
 
-    this.disposeActiveDistrict();
+    this.disposeActiveActors();
+    this.cityScene.dispose();
     this.chronarch.dispose();
     this.textures.dispose();
     this.composer?.dispose();

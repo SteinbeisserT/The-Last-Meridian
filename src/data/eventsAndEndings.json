@@ -1,129 +1,209 @@
 {
   "events": [
     {
-      "id": "ev_mittagsglocke",
-      "title": "Mittagsschlag des Chronarchen",
-      "description": "Sechs dumpfe Schläge hallen über die Bezirke. Staub rieselt von den Dächern der Zahnradgassen.",
-      "triggerTime": 720
+      "id": "ev_morgen_vesper",
+      "title": "Ein freundlicher Zufall",
+      "description": "Anselm Vesper spaziert um 06:15 über den Markt – genau in dem Moment, als du aufbrechen willst.",
+      "triggerTime": 375,
+      "effects": {
+        "grantFacts": ["F045"],
+        "journalNote": "06:15 Uhr: Meister Anselm Vesper begegnet dir ‚zufällig‘ mit warmem Lächeln und altem Gesprächsstoff."
+      }
     },
     {
-      "id": "ev_maskenball_beginn",
-      "title": "Der Große Maskenball beginnt",
-      "description": "Im Salon der Gräfin werden goldene Masken verteilt. Der Adel zieht sich von der Glashalle zurück.",
-      "triggerTime": 840
+      "id": "ev_brun_lieferung",
+      "title": "09:40 Uhr · Lieferung des Siebten Glieds",
+      "description": "Auf Schlag neun Uhr vierzig rollt Brun Kessel das matt glänzende Grauzinn-Glied aus Z03 zum Aufzug.",
+      "triggerTime": 580,
+      "effects": {
+        "grantFacts": ["F004"],
+        "journalNote": "09:40 Uhr: Brun liefert das Siebte Glied. Die vier Ziffern dieser Uhrzeit kommen dir seltsam vertraut vor."
+      }
     },
     {
-      "id": "ev_uhrwerk_oeffnet",
-      "title": "Die letzte Stunde beginnt (16:00)",
-      "description": "Der Himmel färbt sich kupferrot. Das Hemmungstor zum Herzen des Chronarchen steht nun für die letzte Entscheidung offen.",
-      "triggerTime": 960
-    },
-    {
-      "id": "ev_tarek_explosion",
-      "title": "Detonation an Nebeldock 7!",
-      "description": "Um 17:45 erschüttert eine Explosion die Tiefenkais – Tareks Sprengsätze haben den Hauptträger zerrissen.",
-      "triggerTime": 1065,
+      "id": "ev_brun_funkenbrand",
+      "title": "11:15 Uhr · Funkenbrand in der Schmiede",
+      "description": "Schwarzer Qualm bricht aus Schmiede Z03! Wurde das Ventil gesichert oder hilft Mathildes Hintergang, überleben alle.",
+      "triggerTime": 675,
       "condition": {
-        "forbiddenFlags": ["flag_tarek_gestoppt"]
+        "forbiddenFlags": ["flag_brun_gewarnt"]
       },
       "effects": {
-        "setFlags": ["flag_dock_zerstoert"],
-        "journalNote": "Eine gewaltige Explosion hat um 17:45 die Tiefenkais erschüttert."
+        "grantFacts": ["F013"],
+        "journalNote": "11:15 Uhr: Funkenbrand bei Brun! Ohne rechtzeitige Sicherung am Ventil verfehlt dich ein ehrliches Geständnis."
+      }
+    },
+    {
+      "id": "ev_brun_gerettet_automatisch",
+      "title": "11:15 Uhr · Rauch abgefangen",
+      "description": "Dank deiner Ventil-Sicherung und Mathildes offenem Gewölbegang erstickt der Funkenbrand, bevor jemand zu Schaden kommt.",
+      "triggerTime": 675,
+      "condition": {
+        "requiresFlags": ["flag_brun_gewarnt"]
+      },
+      "effects": {
+        "setFlags": ["flag_brun_gerettet"],
+        "grantFacts": ["F014"],
+        "deltaTrust": { "brun": 2, "mathilde": 1 },
+        "journalNote": "11:15 Uhr: Alle Lehrlinge entkommen unversehrt durch Mathildes Gang; Brun bricht ihr Schweigen."
+      }
+    },
+    {
+      "id": "ev_maskenball_beginnt",
+      "title": "14:00 Uhr · Maskenball im Aurel-Palais",
+      "description": "Die Samtvorhänge im Glasviertel öffnen sich für das Jubiläum. Die Rabenfrau-Maske öffnet nun stille Türen.",
+      "triggerTime": 840,
+      "effects": {
+        "journalNote": "14:00 Uhr: Der Maskenball im Aurel-Palais beginnt – und im Rathaus steht die Sonne im Südglas."
+      }
+    },
+    {
+      "id": "ev_prismen_trick",
+      "title": "14:20 Uhr · Der Prismen-Trick",
+      "description": "Schräges Licht durch das hohe Südglas des Rathauses legt geheime Schriftzüge unter Gräfin Seraphines Hauptbuch frei.",
+      "triggerTime": 860,
+      "effects": {
+        "journalNote": "14:20 Uhr: Das Mittagsprisma trifft exakt die Schreibpulte in der Glashalle."
+      }
+    },
+    {
+      "id": "ev_lenore_krise",
+      "title": "16:50 Uhr · Beben im Federwerk",
+      "description": "Die Luft in der Herzkammer flimmert scharf, falls Lenore zu früh ohne Halt die Wahrheit erfährt.",
+      "triggerTime": 1010,
+      "condition": {
+        "requiresFlags": ["flag_lenore_fruehe_wahrheit"]
+      },
+      "effects": {
+        "journalNote": "16:50 Uhr: Lenore taumelt vor dem Riss ihrer Zeit – die Schleife vibriert gefährlich bis sechs."
+      }
+    },
+    {
+      "id": "ev_ueberfahrt_wahl",
+      "title": "17:50 Uhr · Das Fenster der Weißen Witwe",
+      "description": "Im Südosten atmet der Nebel für genau acht Minuten aus. Zwölf Laternen brennen am Kutter – nicht eine mehr.",
+      "triggerTime": 1070,
+      "effects": {
+        "journalNote": "17:50 Uhr: Mags Strand ruft an Kai 3 zur Überfahrt – wer mitwill, braucht jetzt einen Platz."
       }
     }
   ],
   "endings": [
     {
-      "id": "ende_freiheit_sturz",
-      "code": "ENDE A",
-      "title": "Der Sturz in die Freiheit",
-      "subtitle": "Schleife gebrochen · Zeit fließt weiter",
+      "id": "ende_letzter_schlag",
+      "code": "ENDE I · DIE SCHLEIFE BRECHEN",
+      "title": "Der Letzte Schlag",
+      "subtitle": "Du zerschlägst die Herzfeder – und schenkst der Stadt ihren echten Abschied.",
       "category": "break",
       "condition": {
-        "requiresFlags": ["flag_ende_a_ausgeloest"]
+        "requiresFacts": ["F097", "F053"]
       },
-      "fateSummary": "Der Chronarch zerspringt um 18:00. Meridian sinkt langsam in den Nebel, doch viele überleben auf den Booten.",
       "epilogueParagraphs": [
-        "Mit einem eisernen Hebel sprengst du das Hemmungsrad aus seiner Messingfassung. Ein klirrender Ton zerreißt die Kathedrale der Zahnräder, als zwölf Jahrhunderte aufgestauter Zeit auf einen Schlag weiterfließen.",
-        "Um 18:01 geht keine Sonne unter – stattdessen kippt der Horizont. Die Schwerkrafttürme versagen, und Meridian gleitet langsam wie ein müder Wal in das bernsteingraue Meer aus Wolken hinab.",
-        "Unten an den Kais legt Kapitänin Nadia ab; oben löst sich Dorns Barke. Es ist kein schmerzloser Sieg, und die alten Mauern versinken im Dunst – doch zum ersten Mal seit unzähligen Tagen atmet die Menschheit einen echten Abend."
-      ]
+        "Mit deinem alten Uhrmacherhammer löst {fullname} die überspannte Herzfeder aus ihrem Lager. Ein trockenes Klirren geht durch die Herzkammer – kein gewaltsamer Knall, nur das Ausatmen einer Maschine, die 1.213 Tage lang den Atem angehalten hat.",
+        "Um Punkt 18:00 Uhr neigt sich Meridian langsam in das Weißmeer. Doch keine Rückspulung reißt den Augenblick ab: Brun hält deine Hand bis zuletzt, Pip singt mit heller Stimme gegen den Wind an, und Mathilde bricht in der warmen Backstube ihr letztes Brot.",
+        "Zum ersten Mal wird es still, ohne dass du um sechs Uhr wieder erwachst."
+      ],
+      "fateSummary": "Die Schleife bricht. Meridian sinkt in Frieden, begleitet von denen, die dir vertrauten."
     },
     {
-      "id": "ende_ewige_zwoelf",
-      "code": "ENDE B",
-      "title": "Ewige Zwölf",
-      "subtitle": "Schleife repariert · Frieden im Gefängnis",
+      "id": "ende_ewiges_heute",
+      "code": "ENDE II · DIE SCHLEIFE REPARIEREN",
+      "title": "Das Ewige Heute",
+      "subtitle": "Du gibst deine letzten Erinnerungen an die Maschine – für einen schmerzlosen Morgen.",
       "category": "repair",
       "condition": {
-        "requiresFlags": ["flag_ende_b_ausgeloest"]
+        "requiresFacts": ["F052", "F079"]
       },
-      "fateSummary": "Du schließt dich Gideon an, setzt Marthas neuen Bolzen ein und versiegelst Meridian für alle Zeit.",
       "epilogueParagraphs": [
-        "‚Dann lass mich wenigstens die Last teilen‘, flüsterst du und schiebst Marthas schweren Messingbolzen in die leere Lücke des zwölften Zahns. Gideon nickt – Tränen ziehen schmale Bahnen durch den Ruß auf seinem Gesicht.",
-        "Der Chronarch schlägt zwölfmal. Die Welt draußen bleibt Asche, die Stadt bleibt sicher, jung und ahnungslos. Doch damit der Schmerz dich nicht zerbricht, öffnest du deine Taschenuhr und lässt den Äther auch deine letzte Erinnerung forttragen.",
-        "Morgen um 06:00 wirst du aufwachen, eine gesprungene Uhr in der Hand, und dich fragen, warum dir dieser eine Name auf der Zunge brennt."
-      ]
+        "Du legst deine eigenen letzten Erinnerungsbilder freiwillig in die Schale der Herzfeder. Der Riss im Taktwerk schließt sich wie verheilte Haut. Anselm Vesper schaut stumm zu Boden, als spüre er endlich die volle Last dieses Geschenks.",
+        "Am nächsten Morgen weckt dich sanftes Sonnenlicht am 3. Nebelmond, Jahr 214. Dein Atelier duftet nach frisch gemahlenem Kaffee; du lächelst frei und ohne jede Schuld – denn du weißt nicht mehr, wer du warst.",
+        "Der Platz auf dem Bettpfosten bleibt leer: Tick ist fort. Erst im letzten Verhallen hört man hoch oben im Turm ein Mädchen fröhlich ihre Werkbank-Melodie pfeifen."
+      ],
+      "fateSummary": "Süßer Horror: Meridian bleibt sicher im ewigen Morgen gefangen, Marren verliert jedes Gedächtnis."
     },
     {
-      "id": "ende_offene_hemmung",
-      "code": "ENDE C · GEHEIM",
-      "title": "Die Offene Hemmung",
-      "subtitle": "Wahrer dritter Ausweg · Meridian schwebt in die Zukunft",
-      "category": "secret",
+      "id": "ende_ueberfahrt",
+      "code": "ENDE III · FLUCHT ÜBER DAS WEISSMEER",
+      "title": "Die Überfahrt",
+      "subtitle": "Auf Mags’ Kutter ‚Weiße Witwe‘ durch das Nebelfenster ans Gestade.",
+      "category": "escape",
       "condition": {
-        "requiresFacts": [
-          "fakt_offene_hemmung_theorie",
-          "fakt_gideon_motiv_krieg",
-          "fakt_zugang_uhrwerk"
-        ],
-        "requiresFlags": ["flag_tarek_gestoppt", "flag_ende_c_ausgeloest"],
+        "requiresFacts": ["F050", "F047", "F096"],
+        "timeRange": [1050, 1080]
+      },
+      "epilogueParagraphs": [
+        "Zwölf Laternen brennen am Oststeg, als Kapitänin Mags Strand die Leinen kappt und Barnabas das Ruder in die achtminütige Lücke des Südostnebels lenkt. Hinter dem Heck dröhnt der letzte, endgültige Schlag über die leeren Türme von Meridian.",
+        "Niemand an Bord spricht ein lautes Wort. Jeder Platz zwischen den Kisten trägt einen Namen, den du dir abgerungen hast – und auf den Stegen hinter euch blieben bekannte Gesichter zurück.",
+        "Stunden später weicht das weiße Grau. Kein goldener Triumph empfängt {fullname}, sondern kühler Wind, graues Wasser, Salz auf den Lippen – und das erste echte Gras an einem fremden Ufer."
+      ],
+      "fateSummary": "Hoffnung mit schwerem Preis: Bis zu zwölf Überlebende erreichen das Gestade hinter dem Nebel."
+    },
+    {
+      "id": "ende_heiliges_fallen",
+      "code": "ENDE IV · ORDEN DER LETZTEN STUNDE",
+      "title": "Das Heilige Fallen",
+      "subtitle": "Du läutest selbst die Jubiläumsglocke im Einklang mit Schwester Martas Visionen.",
+      "category": "order",
+      "condition": {
+        "requiresFacts": ["F053", "F084"],
+        "minTrust": { "marta": 3 }
+      },
+      "epilogueParagraphs": [
+        "Statt der Herzfeder greift {fullname} hinauf zum dicken Hanfseil der Glockenstube. Unten auf den Stufen lächelt Schwester Marta Wend ruhig unter ihren Kerzen – ihre Visionen waren kein Wahn, auch wenn der Orden das Wort der Stunde erst im letzten Augenblick versteht.",
+        "Der mächtige Bronzeklang trägt keine Wut, sondern eine feierliche, erhabene Stille über alle fünf Viertel. Die Kielkette löst sich im Takt, und Meridian sinkt wie ein geschlossenes Buch in die Wolken.",
+        "Hoch über den letzten Rauchfahnen des Pendelturms steigt ein einziger kleiner Vogel senkrecht in das freie Abendlicht auf."
+      ],
+      "fateSummary": "Düster und erhaben: Der Fall vollzieht sich als bewusste Zeremonie der Erinnerung."
+    },
+    {
+      "id": "ende_neunzehn_uhr",
+      "code": "ENDE V · DAS WAHRE ENDE",
+      "title": "Neunzehn Uhr",
+      "subtitle": "Der Perfekte Tag gelingt. Es wird 18:01 Uhr – und es geht weiter.",
+      "category": "true_end",
+      "condition": {
+        "requiresFacts": ["F097", "F098", "F054", "F051"],
+        "requiresFlags": ["flag_daempfer_bereit", "flag_gegenton_bereit"],
         "minTrustedCount": {
-          "npcIds": ["martha", "isolde", "clara", "nadia", "helena"],
+          "npcIds": [
+            "brun",
+            "pip",
+            "mathilde",
+            "fenn",
+            "grau",
+            "isolde",
+            "cato",
+            "mags",
+            "yara",
+            "edda",
+            "lenore"
+          ],
           "threshold": 3,
           "count": 3
         }
       },
-      "fateSummary": "Mit vereintem Wissen und Vertrauen kalibrierst du das Werk neu. Die Schleife endet – Meridian bleibt am Himmel.",
       "epilogueParagraphs": [
-        "Gideon weicht zurück, als du nicht den Hammer hebst, sondern Dr. Voss’ Resonanzformel direkt in deine eigene Konstruktion überträgst. Unten in der Gießerei nimmt Martha das Gegengewicht von der Welle; in der Kuppel richtet Clara die Spiegel; an den unversehrten Tiefenkais koordiniert Helena die Beruhigung der Bürger.",
-        "Schlag 18:00 hebt der Chronarch an – doch statt des vernichtenden zwölften Schlags klingt ein reiner, schwebender Akkord über ganz Meridian. Das Zeitschloss öffnet sich, während die Schwerkrafttürme auf dem neuen Takt ruhig weitertragen.",
-        "Zum ersten Mal fällt echtes Abendlicht durch das Glasviertel. Vor dir liegt eine ungewisse, vielleicht harte Welt über dem Aschmeer – doch niemand muss sie in Vergessenheit verbringen."
-      ]
+        "Auf Schlag sechs Uhr greifen alle Hände von Meridian ineinander: Bruns Eisenbügel hält das Gegenlager, Eddas Resonanz-Dämpfer teilt die tödliche Welle, und Catos drei Stimmgabeln schlagen im Zeitratssaal den reinen Gegenakkord an. Das Siebte Glied ächzt – und hält.",
+        "Der große Zeiger springt über die Zwölf: 18:01 Uhr. Zum ersten Mal seit 1.213 Tagen fällt kein Stein ins Weißmeer. Mit einem heißen Stich kehrt jede gestohlene Erinnerung in deine Brust zurück – die alten Freunde, das Atelier und die grausame Wahrheit über Lenores Tod am Tag Null.",
+        "Es wird nicht plötzlich alles wieder gut. Aber auf den Gassen schlagen echte Uhren nun in den Abend hinein."
+      ],
+      "fateSummary": "Katharsis: Die Stadt überlebt 18:01, alle Erinnerungen kehren zurück, das Schicksal Vespers entscheidet sich im Epilog."
     },
     {
-      "id": "ende_einsame_barke",
-      "code": "ENDE D",
-      "title": "Die einsame Barke",
-      "subtitle": "Flucht vor 18:00 · Das Licht hinter dir erlischt",
-      "category": "escape",
+      "id": "ende_ausschlafen",
+      "code": "ENDE VI · GEHEIMES ENDE",
+      "title": "Ausschlafen",
+      "subtitle": "Drei Tage einfach im Bett geblieben – bis selbst der Chronarch Gähnen lernt.",
+      "category": "secret",
       "condition": {
-        "requiresFacts": ["fakt_fluchtweg_klar"],
-        "requiresFlags": ["flag_ende_d_ausgeloest"]
+        "minLoop": 1
       },
-      "fateSummary": "Du entkommst kurz vor 18:00 über den Nebelozean und überlässt Meridian seinem Schicksal.",
       "epilogueParagraphs": [
-        "Während hinter dir die ersten dumpfen Schläge des Chronarchen über die Giebel rollen, löst du die Halteleinen und stößt in den grauen Ozean hinaus. Der Wind reißt an deinem Mantel, als die Türme von Meridian kleiner werden.",
-        "Punkt 18:00 siehst du in der Ferne ein kurzes bernsteinfarbenes Aufleuchten durch die Wolkendecke – dann nur noch treibenden Nebel. Du bist frei von der Uhr, frei vom Vergessen.",
-        "Doch jedes Mal, wenn in der Ferne eine Hafenlaterne schaukelt, greift deine Hand unwillkürlich in die leere Tasche nach einer gesprungenen Messinguhr."
-      ]
-    },
-    {
-      "id": "ende_stilles_pendel",
-      "code": "ENDE E",
-      "title": "Das stille Pendel",
-      "subtitle": "Das eigene Opfer · Der Uhrmacher wird Teil des Werks",
-      "category": "sacrifice",
-      "condition": {
-        "requiresFacts": ["fakt_selbst_konstrukteur"],
-        "requiresFlags": ["flag_ende_e_ausgeloest"]
-      },
-      "fateSummary": "Du setzt deine eigene Taschenuhr und dein Leben als Anker ein: Meridian bleibt frei, du wirst zum Takt der Stadt.",
-      "epilogueParagraphs": [
-        "‚Es war immer mein Fehler, Gideon‘, sagst du leise und legst die gesprungene Taschenuhr mitten in den Lichtbogen des Hemmungsrades. Messing und Erinnerung schmelzen zu einem einzigen ruhigen Puls zusammen.",
-        "Die Schleife bricht, ohne dass die Schwerkraft versagt. Die Menschen von Meridian blicken um 18:05 verwundert zum Himmel empor, wo die großen Zeiger erstmals stillstehen – und darunter ein goldenes Pendel ruhig weiter schwingt.",
-        "Man erzählt sich, dass Gräfin Isolde und der junge Pip jeden Morgen frische Kamille vor eine alte Werkstatt in den Zahnradgassen legen, deren Tür für immer geschlossen bleibt."
-      ]
+        "Auch am dritten Morgen weigert sich {fullname}, dem Drängen von Zeitrat, Kesseln oder Rädern nachzugeben. Draußen bleibt Bruns Tür still; kein Bote klopft. Tick hüpft sacht vom Pfosten ans Kissen und pfeift ein leises Schlaflied.",
+        "Irgendwo fern verliert Meridian erneut den Halt im Nebel, doch unter der warmen Wolldecke riecht es nur nach geborgter Ruhe. Du drehst dich auf die Seite und murmelst: ‚Dann eben morgen.‘",
+        "Im stillen Abspann öffnet eine kleine Standuhr ihr Türchen – und statt zwölf Uhr schlägt ihr Pendel sanft: ‚Gute Nacht‘."
+      ],
+      "fateSummary": "Warm-absurd: Wer sich dreimal dem Druck entzieht, findet einen erstaunlich friedlichen Ausstieg."
     }
   ]
 }

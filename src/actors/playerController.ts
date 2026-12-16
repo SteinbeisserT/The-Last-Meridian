@@ -3,11 +3,18 @@ import { gameStore } from '../core/store';
 import { createMarionette, getMarionetteSpec, type MarionetteRig } from '../procgen/marionette';
 import type { ProceduralTexturePack } from '../procgen/textures';
 import type { PhysicsWorld } from '../world/physicsWorld';
-import { resolveZoneAtPoint, type DistrictDioramaLayout } from '../world/worldLayout';
+import {
+  getActiveDeckY,
+  getSpawnPositionForLocation,
+  resolveZoneAtPoint,
+  WORLD_LAYOUT,
+  type DistrictDioramaLayout,
+} from '../world/worldLayout';
 
 export class PlayerController {
   public readonly rig: MarionetteRig;
   public readonly position = new THREE.Vector3();
+  public readonly deckY: number;
 
   private readonly keys = new Set<string>();
   private virtualInput = new THREE.Vector2(0, 0);
@@ -20,14 +27,20 @@ export class PlayerController {
   private readonly _forward = new THREE.Vector2();
   private readonly _right = new THREE.Vector2();
 
-  constructor(layout: DistrictDioramaLayout, textures: ProceduralTexturePack) {
+  constructor(
+    layout: DistrictDioramaLayout,
+    textures: ProceduralTexturePack,
+    activeLocationId?: string,
+  ) {
     this.rig = createMarionette(
       getMarionetteSpec('player'),
       textures.toonGradient,
       textures.paperGrain,
       textures.contactShadow,
     );
-    this.position.set(layout.spawnPos[0], 0, layout.spawnPos[1]);
+    this.deckY = getActiveDeckY(layout, activeLocationId);
+    const spawn = getSpawnPositionForLocation(layout, activeLocationId);
+    this.position.set(spawn.x, this.deckY, spawn.z);
     this.rig.root.position.copy(this.position);
 
     window.addEventListener('keydown', this.handleKeyDown);
@@ -55,7 +68,7 @@ export class PlayerController {
 
   public setWalkTarget(target: THREE.Vector3, onArrive?: () => void): void {
     this.walkTarget = target.clone();
-    this.walkTarget.y = 0;
+    this.walkTarget.y = this.deckY;
     this.onArriveAction = onArrive ?? null;
   }
 
@@ -64,9 +77,13 @@ export class PlayerController {
     this.onArriveAction = null;
   }
 
+  public getYaw(): number {
+    return this.yaw;
+  }
+
   public teleport(x: number, z: number, physics: PhysicsWorld): void {
     physics.teleportPlayer(x, z);
-    this.position.set(x, 0, z);
+    this.position.set(x, this.deckY, z);
     this.rig.root.position.copy(this.position);
     this.walkTarget = null;
     this.onArriveAction = null;
@@ -121,7 +138,7 @@ export class PlayerController {
       const dx = this.walkTarget.x - this.position.x;
       const dz = this.walkTarget.z - this.position.z;
       const dist = Math.hypot(dx, dz);
-      if (dist < 0.45) {
+      if (dist < 0.55) {
         const cb = this.onArriveAction;
         this.walkTarget = null;
         this.onArriveAction = null;
@@ -129,18 +146,18 @@ export class PlayerController {
       } else {
         this._moveVec.set(dx / dist, dz / dist);
         isMoving = true;
-        isRunning = dist > 9.5;
+        isRunning = dist > 10;
       }
     }
 
     if (isMoving) {
-      const speed = isRunning ? 6.2 : 3.9;
+      const speed = isRunning ? WORLD_LAYOUT.player.runSpeed : WORLD_LAYOUT.player.walkSpeed;
       const nextPos = physics.movePlayer(
         this._moveVec.x * speed * dt,
         -0.06,
         this._moveVec.y * speed * dt,
       );
-      this.position.set(nextPos.x, 0, nextPos.z);
+      this.position.set(nextPos.x, this.deckY, nextPos.z);
       this.rig.root.position.copy(this.position);
 
       const targetYaw = Math.atan2(this._moveVec.x, this._moveVec.y);
@@ -148,7 +165,7 @@ export class PlayerController {
       this.rig.root.rotation.y = this.yaw;
       this.rig.updateAnimation(isRunning ? 'run' : 'walk', dt, 0);
 
-      const zoneId = resolveZoneAtPoint(layout, this.position.x, this.position.z);
+      const zoneId = resolveZoneAtPoint(layout, this.position.x, this.position.z, this.deckY);
       if (zoneId) {
         gameStore.syncWalkedLocation(zoneId);
       }

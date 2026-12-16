@@ -1,0 +1,33 @@
+{
+  "forbiddenInPrologueTerms": [
+    "Lenore starb",
+    "Lenore ist gestorben",
+    "Splitterfeder",
+    "Herzfeder",
+    "1.213",
+    "selbst gebaut",
+    "Erbauerin",
+    "Tag Null gestorben",
+    "Schleife erschaffen",
+    "Entlassung vor drei Jahren"
+  ],
+  "forbiddenInEndingPreUnlockTitles": [
+    "Der Letzte Schlag",
+    "Das Ewige Heute",
+    "Die Überfahrt",
+    "Das Heilige Fallen",
+    "Neunzehn Uhr",
+    "Ausschlafen"
+  ],
+  "allowedPrologueReveals": [
+    "Meridian",
+    "Chronarch",
+    "Orden der Letzten Stunde",
+    "Die Stunde richtet nicht, sie erinnert",
+    "Jubiläumsfeier",
+    "Vesper",
+    "Lenore",
+    "Kielkammer",
+    "Siebte Glied"
+  ]
+}

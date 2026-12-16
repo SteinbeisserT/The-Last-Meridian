@@ -2,10 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { WORLD_BUNDLE } from '../../src/data/world';
 
 describe('World Data Integrity', () => {
-  it('contains 5 districts, >= 15 named NPCs, and >= 5 endings', () => {
+  it('contains 5 districts, 20 canonical NPCs, >= 150 facts, >= 60 deductions, and 6 endings', () => {
     expect(WORLD_BUNDLE.districts.length).toBe(5);
-    expect(WORLD_BUNDLE.npcs.length).toBeGreaterThanOrEqual(15);
-    expect(WORLD_BUNDLE.endings.length).toBeGreaterThanOrEqual(5);
+    expect(WORLD_BUNDLE.npcs.length).toBe(20);
+    expect(WORLD_BUNDLE.facts.length).toBeGreaterThanOrEqual(150);
+    expect(WORLD_BUNDLE.deductions.length).toBeGreaterThanOrEqual(60);
+    expect(WORLD_BUNDLE.endings.length).toBe(6);
+  });
+
+  it('enforces foreshadowing precursors (>= 3) for S01..S09 and unique deduction pairs', () => {
+    const factIds = new Set(WORLD_BUNDLE.facts.map((f) => f.id));
+    const pairs = new Set<string>();
+
+    for (const ded of WORLD_BUNDLE.deductions) {
+      const pairKey = [...ded.requiredFacts].sort().join('::');
+      expect(pairs.has(pairKey)).toBe(false);
+      pairs.add(pairKey);
+
+      if (/^S0[1-9]$/.test(ded.id)) {
+        expect(ded.foreshadows?.length ?? 0).toBeGreaterThanOrEqual(3);
+        for (const pre of ded.foreshadows ?? []) {
+          expect(factIds.has(pre)).toBe(true);
+          expect(pre).not.toBe(ded.resultFactId);
+        }
+      }
+    }
   });
 
   it('resolves all NPC schedules, dialogs, and deductions cleanly', () => {

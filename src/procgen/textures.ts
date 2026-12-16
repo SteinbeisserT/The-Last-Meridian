@@ -4,6 +4,7 @@ export interface ProceduralTexturePack {
   toonGradient: THREE.DataTexture;
   paperGrain: THREE.CanvasTexture;
   cobblestone: THREE.CanvasTexture;
+  terraceCobble: THREE.CanvasTexture;
   chronarchDial: THREE.CanvasTexture;
   contactShadow: THREE.CanvasTexture;
   dispose: () => void;
@@ -90,6 +91,12 @@ export function createProceduralTextures(maxAnisotropy = 4): ProceduralTexturePa
   cobblestone.repeat.set(8, 8);
   cobblestone.anisotropy = maxAnisotropy;
 
+  // World-space UV tile variant for ExtrudeGeometry sectors (1 UV unit = 1 meter -> ~6m per tile)
+  const terraceCobble = cobblestone.clone();
+  terraceCobble.needsUpdate = true;
+  terraceCobble.repeat.set(0.16, 0.16);
+  terraceCobble.anisotropy = maxAnisotropy;
+
   // 4. Giant Chronarch Watch-Dial Texture
   const dialCanvas = document.createElement('canvas');
   dialCanvas.width = 1024;
@@ -174,12 +181,14 @@ export function createProceduralTextures(maxAnisotropy = 4): ProceduralTexturePa
     toonGradient,
     paperGrain,
     cobblestone,
+    terraceCobble,
     chronarchDial,
     contactShadow,
     dispose: () => {
       toonGradient.dispose();
       paperGrain.dispose();
       cobblestone.dispose();
+      terraceCobble.dispose();
       chronarchDial.dispose();
       contactShadow.dispose();
     },

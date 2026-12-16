@@ -1,0 +1,1015 @@
+{
+  "quests": [
+    {
+      "id": "QH101",
+      "type": "main",
+      "act": 1,
+      "title": "Wiederholt sich derselbe Morgen?",
+      "summary": "Sammle Belege in den Zahnradgassen, dass dieser dritte Nebelmond nicht zum ersten Mal schlägt.",
+      "journalNote": "Ich prüfe meinen Werktisch, höre den Nachbarn zu und vergleiche das Festdatum mit meinen eigenen Gedanken.",
+      "locationId": "werkstatt",
+      "appearsWhen": { "facts": ["F001", "F002"] },
+      "solvedWhen": { "facts": ["F004", "F015"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_werktisch_notiz", "label": "Werkbank-Kürzel und Tick im Atelier prüfen", "locationId": "werkstatt", "grants": "F019" },
+        { "id": "o2", "verb": "examine", "target": "insp_anschlagbrett", "label": "Jubiläums-Anschlag am Marktplatz lesen", "locationId": "zahnradplatz", "grants": "F015" },
+        { "id": "o3", "verb": "observe", "target": "brun_delivery", "label": "Bruns Lieferzeit 09:40 in Erfahrung bringen", "locationId": "giesserei", "npcId": "brun", "window": ["09:30", "10:00"], "grants": "F004" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Sieh dich zuerst im Atelier und draußen auf dem Marktplatz um." },
+        { "level": 2, "text": "Lies den Anschlag am Uhrenbrunnen und sprich mit Schmiedin Brun über ihre morgendliche Lieferung.", "targetLocationId": "zahnradplatz" },
+        { "level": 3, "text": "Untersuche das Anschlagbrett auf Z06 und frage Brun in Schmiede Z03 nach ihrer Lieferzeit (09:40).", "targetLocationId": "giesserei", "targetNpcId": "brun", "suggestedTime": "09:35" }
+      ],
+      "diegeticHint": "Präzision: „Ein Zifferblatt trägt vier Stellen. Auch das Schloss an deiner Wand hat vier.“",
+      "alternatives": [
+        { "via": "listen:brun", "grants": "F004", "description": "Brun in Z03 belauschen verrät die 09:40-Lieferung ebenfalls." },
+        { "via": "event:ev_brun_lieferung", "grants": "F004", "description": "Um 09:40 draußen beobachten, wie Brun die Kiste rollt." }
+      ],
+      "links": { "unlocks": ["QH102", "QH103"], "relatedFacts": ["F004", "F015", "F019"], "people": ["brun", "mathilde"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH101"
+    },
+    {
+      "id": "QH102",
+      "type": "main",
+      "act": 1,
+      "title": "Warum ist das Siebte Glied so matt?",
+      "summary": "Das Kettenglied, das Brun um 09:40 liefert, glänzt verdächtig stumpf.",
+      "journalNote": "Zu matt für ehrliches Eisen. Zu schwer für guten Stahl. Ich will genau wissen, was in dieser Schmiede vergossen wird.",
+      "locationId": "giesserei",
+      "npcId": "brun",
+      "appearsWhen": { "facts": ["F004"] },
+      "hintedWhen": { "facts": ["F001"] },
+      "solvedWhen": { "deductions": ["S01"] },
+      "objectives": [
+        { "id": "o1", "verb": "observe", "target": "brun_delivery", "label": "Lieferzeit 09:40 festhalten", "locationId": "giesserei", "npcId": "brun", "grants": "F004" },
+        { "id": "o2", "verb": "examine", "target": "insp_gussform_12", "label": "Kühlbottich und Grauzinn-Späne in Z03 prüfen", "locationId": "giesserei", "grants": "F006" },
+        { "id": "o3", "verb": "deduce", "target": "S01", "label": "09:40 (F004) und Grauzinn (F006) im Gedankenpalast verknüpfen", "grants": "F094" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Du weißt, wann das Glied den Hof verlässt. Weißt du, woraus es besteht?" },
+        { "level": 2, "text": "Sieh dir in Bruns Schmiede „Die Glut“ den Kühlbottich genau an.", "targetLocationId": "giesserei" },
+        { "level": 3, "text": "Untersuche den Kühlbottich in Schmiede Z03 und verknüpfe F004 mit F006 zu Schluss S01.", "targetLocationId": "giesserei", "targetNpcId": "brun" }
+      ],
+      "diegeticHint": "Tick pickt zweimal gegen ein verworfenes Metallstück am Boden.",
+      "alternatives": [
+        { "via": "listen:brun", "grants": "F006", "description": "Brun beim Murmeln am Tiegel belauschen." },
+        { "via": "ask:brun:b_r_buch", "grants": "F006", "description": "Brun nach gerettetem Funkenbrand um ihr Lieferbuch bitten." }
+      ],
+      "rewards": [{ "unlock": "place:glasviertel" }],
+      "links": { "unlocks": ["QH105"], "relatedFacts": ["F004", "F006", "F094"], "people": ["brun"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH102"
+    },
+    {
+      "id": "QH103",
+      "type": "main",
+      "act": 1,
+      "title": "Welche vier Ziffern öffnen meinen Tresor?",
+      "summary": "Der Wandtresor im Atelier wartet auf eine vertraute vierstellige Uhrzeit.",
+      "journalNote": "Mein früheres Ich hat Zahlen gewählt, die im Alltag dieser Gassen wiederkehren. Hinter dem Messingtürchen liegt Seite 1.",
+      "locationId": "werkstatt",
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "facts": ["F005", "F003"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_gravur_lupe", "label": "Tick unter der Lupe im Atelier untersuchen", "locationId": "werkstatt", "grants": "F003" },
+        { "id": "o2", "verb": "examine", "target": "insp_atelier_tresor", "label": "Wandtresor im Atelier mit 0940 öffnen", "locationId": "werkstatt", "requires": { "facts": ["F004"] }, "grants": "F005" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Welches alltägliche Ereignis am Vormittag hat vier feste Ziffern?" },
+        { "level": 2, "text": "Bruns Lieferzeit 09:40 öffnet den Wandtresor im Atelier; schau dir auch Tick unter der Lupe an.", "targetLocationId": "werkstatt" },
+        { "level": 3, "text": "Hole F004 von Brun (09:40) und untersuche Wandtresor sowie Tick unter der Lupe im Atelier.", "targetLocationId": "werkstatt" }
+      ],
+      "diegeticHint": "Gedächtnis: „Vier Ziffern – keine fremde Zahl, sondern eine pünktliche Kiste auf dem Pflaster.“",
+      "alternatives": [
+        { "via": "listen:vesper", "grants": "F005", "description": "Vespers halblaute Bemerkung über Seite 1 verrät die Wortwahl." }
+      ],
+      "links": { "unlocks": ["QH405"], "relatedFacts": ["F003", "F004", "F005", "F058"], "people": ["brun"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH103"
+    },
+    {
+      "id": "QH104",
+      "type": "main",
+      "act": 1,
+      "title": "Wer hier unten fürchtet den Fall?",
+      "summary": "Auch andere in den Zahnradgassen spüren Risse im Tag: Pip, Mathilde, Doktor Fenn und Wachtmeister Grau.",
+      "journalNote": "Ich bin nicht allein mit meinem Unbehagen. Einige erinnern sich in Träumen, andere zählen Stempel, während der Boden darunter nachgibt.",
+      "locationId": "zahnradplatz",
+      "appearsWhen": { "facts": ["F001", "F002"] },
+      "solvedWhen": { "facts": ["F007", "F008", "F009", "F010"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "pip", "label": "Mit dem Straßenboten Pip sprechen", "locationId": "zahnradplatz", "npcId": "pip", "grants": "F007" },
+        { "id": "o2", "verb": "ask", "target": "mathilde", "label": "Bäckerin Mathilde nach Auswegen und Gerüchten fragen", "locationId": "zahnradplatz", "npcId": "mathilde", "grants": "F008" },
+        { "id": "o3", "verb": "ask", "target": "fenn", "label": "Apotheker Doktor Fenn aufsuchen", "locationId": "zahnradplatz", "npcId": "fenn", "grants": "F009" },
+        { "id": "o4", "verb": "ask", "target": "grau", "label": "Mit Wachtmeister Grau an der Seilbahn reden", "locationId": "zahnradplatz", "npcId": "grau", "grants": "F010" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Sprich mit den Menschen rund um den Marktplatz der Räder." },
+        { "level": 2, "text": "Pip, Mathilde, Fenn und Wachtmeister Grau tragen je ein Stück der morgendlichen Wahrheit.", "targetLocationId": "zahnradplatz" },
+        { "level": 3, "text": "Besuche auf dem Marktplatz Pip, Mathilde, Fenn und Grau und stelle ihnen ihre persönlichen Fragen.", "targetLocationId": "zahnradplatz" }
+      ],
+      "diegeticHint": "Mitgefühl: „Manche Stimmen hier klingen müder, als ein einzelner Morgen erlaubt.“",
+      "alternatives": [
+        { "via": "listen:pip", "grants": "F007", "description": "Pip beim Plappern am Brunnen belauschen." },
+        { "via": "listen:fenn", "grants": "F009", "description": "Doktor Fenn zwischen seinen Flaschen belauschen." }
+      ],
+      "links": { "unlocks": ["QH105"], "relatedFacts": ["F007", "F008", "F009", "F010"], "people": ["pip", "mathilde", "fenn", "grau"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH104"
+    },
+    {
+      "id": "QH105",
+      "type": "main",
+      "act": 1,
+      "title": "Wie komme ich ins Glasviertel hinauf?",
+      "summary": "Wachtmeister Grau sperrt die Seilbahn, solange kein amtlicher Beweis vorliegt – oder ein heimlicher Weg hilft.",
+      "journalNote": "Ohne den Stempel bleibt mir der obere Ring verschlossen. Entweder überzeuge ich Grau mit harten Fakten, oder Pip verrät mir seinen Schacht.",
+      "locationId": "zahnradplatz",
+      "npcId": "grau",
+      "appearsWhen": { "facts": ["F010"] },
+      "hintedWhen": { "facts": ["F002"] },
+      "solvedWhen": { "facts": ["F016", "F094"] },
+      "objectives": [
+        { "id": "o1", "verb": "deduce", "target": "S01", "label": "Schluss S01 über das Grauzinn im Siebten Glied lösen", "grants": "F094" },
+        { "id": "o2", "verb": "ask", "target": "grau", "label": "Grau mit S01 überzeugen oder Pips Vertrauen gewinnen", "locationId": "zahnradplatz", "npcId": "grau", "requires": { "facts": ["F094"] }, "grants": "F016" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein guter Grund oder ein vertrauter Junge öffnet die obere Terrasse." },
+        { "level": 2, "text": "Zeige Wachtmeister Grau Schluss S01 – oder gewinne Pips Vertrauen (Stufe 2).", "targetLocationId": "zahnradplatz", "targetNpcId": "grau" },
+        { "level": 3, "text": "Löse S01 im Gedankenpalast und übergebe Wachtmeister Grau auf dem Marktplatz den Beweis.", "targetLocationId": "zahnradplatz", "targetNpcId": "grau" }
+      ],
+      "diegeticHint": "Tick blickt hinauf zu den Seilbahnkabeln über Kettenhalle Z07.",
+      "alternatives": [
+        { "via": "ask:pip:p_schacht_frage", "needs": ["trust:pip:2"], "grants": "F016", "description": "Pip verrät ab Vertrauen 2 seinen Schmuggelpfad ins Glasviertel." }
+      ],
+      "rewards": [{ "unlock": "district:glasviertel" }],
+      "links": { "unlocks": ["QH201", "QH202", "QH203"], "relatedFacts": ["F094", "F016"], "people": ["grau", "pip"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH105"
+    },
+
+    {
+      "id": "QH201",
+      "type": "main",
+      "act": 2,
+      "title": "Wer bezahlt diese glänzende Feier?",
+      "summary": "Im Rathaus des Glasviertels klafft eine Lücke im Wartungsetat der Kielketten.",
+      "journalNote": "Wo Stahl gespart wird, glänzt oben das Kristall. Wenn die Sonne nach zwei Uhr durch das Südglas bricht, verrät die Tinte den Rest.",
+      "locationId": "glashalle",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F025", "F026"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_barken_manifest", "label": "Hauptbuch und Hafenbefehl in der Glashalle prüfen", "locationId": "glashalle", "grants": "F025" },
+        { "id": "o2", "verb": "examine", "target": "insp_prismen_licht", "label": "Nach 14:00 Uhr das Prismen-Licht am Südglas nutzen", "locationId": "glashalle", "window": ["14:00", "18:00"], "grants": "F026" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Antwort auf das fehlende Eisen liegt in den Büchern der Gräfin." },
+        { "level": 2, "text": "Prüfe das Hauptbuch in der Glashalle und warte auf das schräge Nachmittagslicht ab 14:00 Uhr.", "targetLocationId": "glashalle" },
+        { "level": 3, "text": "Untersuche Hauptbuch und ab 14:00 das Prismen-Licht am Südglas in Glashalle G01.", "targetLocationId": "glashalle", "suggestedTime": "14:20" }
+      ],
+      "diegeticHint": "Präzision: „Unsichtbare Tinte verrät sich nur, wenn das Südlicht schräg über das Pult fällt.“",
+      "alternatives": [
+        { "via": "listen:seraphine", "grants": "F025", "description": "Gräfin Seraphine verrät im Selbstgespräch die Lücke im Etat." },
+        { "via": "listen:casimir", "grants": "F026", "description": "Casimir plaudert leise über die Umbuchung ins Jubiläum." }
+      ],
+      "links": { "unlocks": ["QH202", "QH204"], "relatedFacts": ["F025", "F026", "F035", "F061"], "people": ["seraphine", "casimir"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH201"
+    },
+    {
+      "id": "QH202",
+      "type": "main",
+      "act": 2,
+      "title": "Was verbirgt Das Dritte Gesicht?",
+      "summary": "Hinter dem Maskenball im Aurel-Palais liegt ein geheimes Ratskabinett mit dem Protokoll des 17. Mondes.",
+      "journalNote": "Mit der richtigen Maske und der geflüsterten Losung öffnen sich samtbepolsterte Türen. Dahinter warte ich auf echte Unterschriften.",
+      "locationId": "salon_vermilion",
+      "npcId": "isolde",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "deductions": ["S02"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "isolde", "label": "Bei Isolde die Rabenfrau-Maske und die Losung erfragen", "locationId": "salon_vermilion", "npcId": "isolde", "grants": "F028" },
+        { "id": "o2", "verb": "examine", "target": "insp_maskenball_gefluester", "label": "Ab 14:00 Uhr das geheime Ratskabinett im Palais prüfen", "locationId": "salon_vermilion", "window": ["14:00", "18:00"], "requires": { "facts": ["F028", "F029"] }, "grants": "F030" },
+        { "id": "o3", "verb": "deduce", "target": "S02", "label": "17.-Mond-Protokoll (F030) und Prismen-Trick (F026) zu S02 verknüpfen", "grants": "F095" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ohne passende Maske bleibt das Kabinett des Ballsaals stumm." },
+        { "level": 2, "text": "Sprich mit Maskenmacherin Isolde über das innere Kabinett und besuche ab 14:00 Uhr das Palais.", "targetLocationId": "salon_vermilion", "targetNpcId": "isolde" },
+        { "level": 3, "text": "Hole Maske (F028) und Losung ‚Dritter Takt‘ (F029) von Isolde, prüfe ab 14:00 das Hinterzimmer und löse S02.", "targetLocationId": "salon_vermilion", "suggestedTime": "14:00" }
+      ],
+      "diegeticHint": "Tick sträubt kurz die kleinen Flügel vor den Samtvorhängen des Palais.",
+      "alternatives": [
+        { "via": "listen:isolde", "grants": "F028", "description": "Isolde halblaut im Maskenladen belauschen." },
+        { "via": "listen:roth", "grants": "F030", "description": "Bürgermeister Roth beim Murmeln über den 17. Mond belauschen." }
+      ],
+      "links": { "unlocks": ["QH204"], "relatedFacts": ["F028", "F029", "F030", "F033", "F095"], "people": ["isolde", "vesper"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH202"
+    },
+    {
+      "id": "QH203",
+      "type": "main",
+      "act": 2,
+      "title": "Woher kennt Cato Ticks Melodie?",
+      "summary": "Pianist Cato hört das Fis der Stadt jeden Tag sinken – und reagiert heftig auf Ticks vier Takte.",
+      "journalNote": "Wenn sogar die Saiten im Konservatorium die Spannung des Himmels spüren, dann steckt hinter der kleinen Spieluhr-Melodie ein Mensch.",
+      "locationId": "salon_vermilion",
+      "npcId": "cato",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F031", "F040", "F042"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "cato", "label": "Cato Lindqvist Ticks gepfiffene Takte vorspielen", "locationId": "salon_vermilion", "npcId": "cato", "grants": "F031" },
+        { "id": "o2", "verb": "ask", "target": "cato", "label": "Cato nach dem sinkenden Grundton und dem Gegenakkord fragen", "locationId": "salon_vermilion", "npcId": "cato", "grants": "F042" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein Musiker im Glasviertel hört mehr als nur Festmusik." },
+        { "level": 2, "text": "Sprich mit Pianist Cato über das sinkende Fis und Ticks Melodie.", "targetLocationId": "salon_vermilion", "targetNpcId": "cato" },
+        { "level": 3, "text": "Frage Cato im Aurel-Palais nach Ticks Melodie (F031) und seiner Gegenton-Partitur (F042).", "targetLocationId": "salon_vermilion", "targetNpcId": "cato" }
+      ],
+      "diegeticHint": "Tick pfeift seine vier Takte leise, als Cato über die Klaviertasten streicht.",
+      "alternatives": [
+        { "via": "listen:cato", "grants": "F031", "description": "Cato am Flügel belauschen." }
+      ],
+      "links": { "unlocks": ["PT07"], "relatedFacts": ["F031", "F040", "F042"], "people": ["cato", "lenore"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH203"
+    },
+    {
+      "id": "QH204",
+      "type": "main",
+      "act": 2,
+      "title": "Wozu dient Casimirs Schuldschein?",
+      "summary": "Mit Schluss S02 und Lord Casimirs gestempeltem Schuldschein öffnet sich die Seilbahn in die Tiefenkais.",
+      "journalNote": "Unten am Wasser liegt ein Pfandhaus für Verlorenes, und im Rathaus zittert der Bürgermeister. Beides öffnet den Weg nach Süden und ins Zentrum.",
+      "locationId": "salon_vermilion",
+      "npcId": "casimir",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "facts": ["F095", "F027"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "casimir", "label": "Lord Casimir im Glasviertel um seinen Schuldschein bitten", "locationId": "salon_vermilion", "npcId": "casimir", "grants": "F027" },
+        { "id": "o2", "verb": "deduce", "target": "S02", "label": "Schluss S02 über die Machenschaften des Zeitrats ziehen", "grants": "F095" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein Adliger schuldet einem Pfandleiher am Wasser mehr als nur Geld." },
+        { "level": 2, "text": "Besorge dir Casimirs Schuldschein und löse Schluss S02 für die Abfahrt zu den Kais.", "targetLocationId": "salon_vermilion", "targetNpcId": "casimir" },
+        { "level": 3, "text": "Sprich mit Lord Casimir im Palais (F027) und kombiniere F030 + F026 zu S02 (F095).", "targetLocationId": "salon_vermilion", "targetNpcId": "casimir" }
+      ],
+      "diegeticHint": "Gedächtnis: „Silber öffnet keine Tür am Kai, aber ein fremdes Ehrenwort auf Papier schon.“",
+      "alternatives": [
+        { "via": "listen:casimir", "grants": "F027", "description": "Casimir im Salon beim Gespräch über Pell belauschen." }
+      ],
+      "rewards": [{ "unlock": "district:tiefenkais" }],
+      "links": { "unlocks": ["QH301", "QH302", "QH303", "QH304"], "relatedFacts": ["F027", "F095"], "people": ["casimir", "pell"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH204"
+    },
+
+    {
+      "id": "QH301",
+      "type": "main",
+      "act": 3,
+      "title": "Welche Fracht liegt ohne Namen an Kai 3?",
+      "summary": "Zwölf Tonnen Glockenerz ruhen über dem geschwächten Ausleger, während in Kielkammer T09 bereits Risse klaffen.",
+      "journalNote": "Unten in den schmalen Schächten unter Kai 3 sieht man ohne Samt und Kerzen, wie nah die Stadt am Rand schaukelt.",
+      "locationId": "nebeldock",
+      "npcId": "mags",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "facts": ["F046", "F056"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_sprengladung", "label": "Verladeliste an Kai 3 untersuchen", "locationId": "nebeldock", "grants": "F046" },
+        { "id": "o2", "verb": "examine", "target": "insp_kielkammer_7", "label": "Kielkammer Glied 7 unter dem Kai begutachten", "locationId": "nebeldock", "grants": "F056" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Sieh nach, was an den Bohlen und unter dem Ausleger von Kai 3 knirscht." },
+        { "level": 2, "text": "Untersuche Verladeliste und Kielkammer T09 am Nebeldock.", "targetLocationId": "nebeldock" },
+        { "level": 3, "text": "Prüfe an Kai 3 die Verladeliste (F046) und die Haarrisse in Kielkammer Glied 7 (F056).", "targetLocationId": "nebeldock", "targetNpcId": "mags" }
+      ],
+      "diegeticHint": "Tick klammert sich fester an den Kragen, als unten der Wind aus T09 hochpfeift.",
+      "alternatives": [
+        { "via": "ask:mags:mg_ask_erz", "needs": ["F034"], "grants": "F046", "description": "Mags Strand direkt mit dem Hafenbefehl konfrontieren." },
+        { "via": "listen:mags", "grants": "F056", "description": "Kapitänin Mags am Oststeg belauschen." }
+      ],
+      "links": { "unlocks": ["PT04"], "relatedFacts": ["F046", "F056"], "people": ["mags"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH301"
+    },
+    {
+      "id": "QH302",
+      "type": "main",
+      "act": 3,
+      "title": "Wie viele passen auf das Boot?",
+      "summary": "Am Oststeg schaukelt die ‚Weiße Witwe‘, und Fährmann Barnabas kennt das genaue Fenster im Nebel.",
+      "journalNote": "Zwölf Laternen für zwanzig bekannte Namen. Wer an den Kais von Rettung spricht, zählt immer zu wenig Holz.",
+      "locationId": "nebeldock",
+      "npcId": "barnabas",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "facts": ["F050", "F047", "F055"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "mags", "label": "Kapitänin Mags nach den Plätzen der ‚Weißen Witwe‘ fragen", "locationId": "nebeldock", "npcId": "mags", "grants": "F050" },
+        { "id": "o2", "verb": "ask", "target": "barnabas", "label": "Lotse Barnabas zum 17:50-Nebelfenster und der Seekarte befragen", "locationId": "nebeldock", "npcId": "barnabas", "grants": "F047" },
+        { "id": "o3", "verb": "examine", "target": "insp_kielkammer_7", "label": "Die salzige Seekarte im Fährhaus prüfen", "locationId": "nebeldock", "grants": "F055" }
+      ],
+      "hints": [
+        { "level": 1, "text": "An Kai 3 wissen eine Schmugglerin und ein alter Lotse, was hinter der weißen Wand liegt." },
+        { "level": 2, "text": "Sprich mit Mags Strand und Lotse Barnabas am Nebeldock.", "targetLocationId": "nebeldock", "targetNpcId": "barnabas" },
+        { "level": 3, "text": "Frage Mags (F050) und Barnabas (F047, F055) an Kai 3 aus.", "targetLocationId": "nebeldock", "targetNpcId": "barnabas" }
+      ],
+      "diegeticHint": "Mitgefühl: „Zwölf Plätze auf zwanzig Gesichter – eine Rechnung, die keinen Schlaf erlaubt.“",
+      "alternatives": [
+        { "via": "listen:barnabas", "grants": "F047", "description": "Barnabas beim Abzählen der Nebelminuten belauschen." }
+      ],
+      "links": { "unlocks": ["QH303", "QE03"], "relatedFacts": ["F047", "F050", "F055"], "people": ["mags", "barnabas"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH302"
+    },
+    {
+      "id": "QH303",
+      "type": "main",
+      "act": 3,
+      "title": "Lässt sich die Ewigkeit genau messen?",
+      "summary": "Yara Selks dreizehn Quarzpendel zeigen exakt 43.200 Sekunden. Die Schleife ist ein Uhrwerk – genau wie das Tor zum Observatorium.",
+      "journalNote": "Keine göttliche Strafe und kein blindes Wetter halten diese Sekunden so starr. Mit Yaras Beweis führt die letzte Seilbahn bis zur Kuppel.",
+      "locationId": "untergrund_taverne",
+      "npcId": "yara",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "deductions": ["S03"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "yara", "label": "Yara Selks Quarzpendel-Messung im Wirtshaus einholen", "locationId": "untergrund_taverne", "npcId": "yara", "grants": "F048" },
+        { "id": "o2", "verb": "deduce", "target": "S03", "label": "Yaras Sekunden (F048) und Barnabas’ Gezeiten (F047) zu S03 verknüpfen", "grants": "F096" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Eine Physikerin in der Hafenkneipe misst jede Sekunde dieses Tages." },
+        { "level": 2, "text": "Hole Yaras Messung (F048) und kombiniere sie im Gedankenpalast mit Barnabas’ Gezeitenuhr (F047).", "targetLocationId": "untergrund_taverne", "targetNpcId": "yara" },
+        { "level": 3, "text": "Sprich mit Yara im ‚Ertrunkenen Mond‘ (oder prüfe ihr Quarzprotokoll) und löse Schluss S03.", "targetLocationId": "untergrund_taverne", "targetNpcId": "yara" }
+      ],
+      "diegeticHint": "Präzision: „43.200 Sekunden – nicht eine Zehntelsekunde Abweichung.“",
+      "alternatives": [
+        { "via": "examine:insp_krankenakte", "grants": "F048", "description": "Yaras Quarzprotokoll am Tisch im Wirtshaus direkt ablesen." },
+        { "via": "listen:yara", "grants": "F048", "description": "Yara beim Murmeln über ihre dreizehn Pendel belauschen." }
+      ],
+      "rewards": [{ "unlock": "district:observatorium" }],
+      "links": { "unlocks": ["QH401", "QH402", "QH404"], "relatedFacts": ["F047", "F048", "F096"], "people": ["yara", "barnabas"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH303"
+    },
+    {
+      "id": "QH304",
+      "type": "main",
+      "act": 3,
+      "title": "Wem gehören die verlorenen Erinnerungen?",
+      "summary": "Mordecai Pell handelt mit Erinnerungen in Glas – und zwischen falschen Ködern liegt meine eigene verpfändete Minute.",
+      "journalNote": "Jemand kauft vergessene Splitter aus meinem Kopf und streut Fälschungen aus. Casimirs Papier zwingt Pells echtes Fach ans Licht.",
+      "locationId": "untergrund_taverne",
+      "npcId": "pell",
+      "appearsWhen": { "facts": ["F027"] },
+      "solvedWhen": { "facts": ["F049", "F081"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_krankenakte", "label": "Pells Vitrinen auf gefälschte Etiketten prüfen", "locationId": "untergrund_taverne", "grants": "F049" },
+        { "id": "o2", "verb": "ask", "target": "pell", "label": "Pell mit Casimirs Schuldschein (F027) konfrontieren", "locationId": "untergrund_taverne", "npcId": "pell", "requires": { "facts": ["F027"] }, "grants": "F081" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Im Pfandhaus liegen Erinnerungssplitter – aber nicht jeder ist echt." },
+        { "level": 2, "text": "Lege Mordecai Pell im ‚Ertrunkenen Mond‘ Casimirs gestempelten Schuldschein vor.", "targetLocationId": "untergrund_taverne", "targetNpcId": "pell" },
+        { "level": 3, "text": "Zeige Pell (mit F027) den Schuldschein im ‚Ertrunkenen Mond‘, um deine echte Phiole (F081) zu erhalten.", "targetLocationId": "untergrund_taverne", "targetNpcId": "pell" }
+      ],
+      "diegeticHint": "Gedächtnis: „Unter dem falschen Glas schimmert Staub von meinem eigenen Abend.“",
+      "alternatives": [
+        { "via": "listen:pell", "grants": "F081", "description": "Pell über das unterste echte Glasfach murmeln hören." }
+      ],
+      "links": { "unlocks": ["QH405", "QM02"], "relatedFacts": ["F049", "F081", "F091"], "people": ["pell", "casimir"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH304"
+    },
+
+    {
+      "id": "QH401",
+      "type": "main",
+      "act": 4,
+      "title": "Wann klingt eine Glocke wie eine Kette?",
+      "summary": "Im Orrery-Saal berechnet Professorin Edda die Resonanz zwischen Jubiläumsglocke und Siebtem Glied.",
+      "journalNote": "Kein Fluch zerreißt Meridian um sechs Uhr, sondern schiere Schwingung. Durch dasselbe Okular sehe ich oben auf dem Chronarch mein eigenes Zeichen.",
+      "locationId": "kuppel",
+      "npcId": "edda",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "facts": ["F065", "F067"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "edda", "label": "Professorin Edda in der Großen Kuppel nach der Glocken-Resonanz fragen", "locationId": "kuppel", "npcId": "edda", "grants": "F065" },
+        { "id": "o2", "verb": "examine", "target": "insp_resonanz_tafel", "label": "Orrery-Tafel und Chronarch-Zifferblatt durch das Okular prüfen", "locationId": "kuppel", "grants": "F067" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Dreißig Meter über der Stadt berechnet jemand den Ton der neuen Glocke." },
+        { "level": 2, "text": "Sprich mit Edda im Observatorium und prüfe die Orrery-Schwingungstafel samt Okular.", "targetLocationId": "kuppel", "targetNpcId": "edda" },
+        { "level": 3, "text": "Untersuche insp_resonanz_tafel in der Großen Kuppel (F065, F067) und sprich mit Edda.", "targetLocationId": "kuppel", "targetNpcId": "edda" }
+      ],
+      "diegeticHint": "Tick richtet seinen Messingschnabel steil nach oben zum riesigen Zifferblatt.",
+      "alternatives": [
+        { "via": "listen:edda", "grants": "F065", "description": "Edda beim Schimpfen über die Eigenfrequenz belauschen." },
+        { "via": "listen:fenwick", "grants": "F067", "description": "Fenwick beim Flüstern über die Zifferblatt-Punze belauschen." }
+      ],
+      "links": { "unlocks": ["QH404", "PT07"], "relatedFacts": ["F065", "F067"], "people": ["edda"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH401"
+    },
+    {
+      "id": "QH402",
+      "type": "main",
+      "act": 4,
+      "title": "Wer schreibt heimlich für den Vorsitzenden?",
+      "summary": "Assistent Fenwick meldete Eddas Werte an Vesper – und verwahrt den Schlüssel zu den tiefsten Plänen.",
+      "journalNote": "Mit Zorn verschließe ich diesen Jungen nur weiter. Wenn ich ihm Halt gebe, öffnet sein Messingschlüssel den Schrank meines früheren Ichs.",
+      "locationId": "archivturm",
+      "npcId": "fenwick",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "deductions": ["S05"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "fenwick", "label": "Fenwick Aldous im Archiv behutsam nach seinen Abschriften fragen", "locationId": "archivturm", "npcId": "fenwick", "grants": "F090" },
+        { "id": "o2", "verb": "deduce", "target": "S05", "label": "Vespers Gegenstimme (F062) und Morgen-Zufälle (F045) zu S05 verknüpfen", "grants": "F098" },
+        { "id": "o3", "verb": "ask", "target": "roth", "label": "Zugang ins Uhrwerk durch Roths Siegel oder Pips Rohr sichern", "locationId": "glashalle", "grants": "F032" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Jemand im Observatorium reicht Zahlen nach unten durch – und dein Lehrmeister taucht jeden Morgen zu pünktlich auf." },
+        { "level": 2, "text": "Sprich freundlich mit Fenwick (F090), verknüpfe F062 + F045 zu S05 und sichere F032 (Roth oder Pip).", "targetLocationId": "archivturm", "targetNpcId": "fenwick" },
+        { "level": 3, "text": "Hole F090 von Fenwick, löse S05 im Gedankenpalast und hol dir das Turmsiegel bei Roth (mit S02) oder Pip (Vertrauen 3).", "targetLocationId": "archivturm", "targetNpcId": "fenwick" }
+      ],
+      "diegeticHint": "Mitgefühl: „Der junge Assistent zittert vor Angst, nicht vor Bosheit.“",
+      "alternatives": [
+        { "via": "listen:fenwick", "grants": "F090", "description": "Fenwick über seinen Archivschlüssel belauschen." },
+        { "via": "ask:pip:p_uhrwerk_pfad", "needs": ["trust:pip:3", "F017"], "grants": "F032", "description": "Pip kennt ab Vertrauen 3 auch einen Wartungsschacht bis ins Uhrwerk." }
+      ],
+      "rewards": [{ "unlock": "district:uhrwerk" }],
+      "links": { "unlocks": ["QH404", "QH501", "QH504"], "relatedFacts": ["F072", "F090", "F045", "F062", "F098", "F032"], "people": ["fenwick", "vesper", "roth", "pip"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH402"
+    },
+    {
+      "id": "QH403",
+      "type": "main",
+      "act": 4,
+      "title": "Was sehen die Schwestern in den Kerzen?",
+      "summary": "Schwester Marta spricht von tausend Morgenröten und dem wahren Motto des Ordens: ‚Die Stunde richtet nicht, sie erinnert.‘",
+      "journalNote": "Der Orden hält für Gnade, was vielleicht ein Ruf nach Wahrheit ist. Martas Visionen teilen dieselbe Quelle wie Pips und Fenns Träume.",
+      "locationId": "archivturm",
+      "npcId": "marta",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "facts": ["F077", "F078"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "marta", "label": "Schwester Marta in der Kapelle nach ihren Visionen fragen", "locationId": "archivturm", "npcId": "marta", "grants": "F077" },
+        { "id": "o2", "verb": "examine", "target": "insp_aschmeer_depesche", "label": "Die Inschrift an der Kapelle der Stunde prüfen", "locationId": "archivturm", "grants": "F078" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Neben den Messregalen brennen ruhige Gebetskerzen." },
+        { "level": 2, "text": "Sprich mit Schwester Marta bei der Kapelle O04 über die tausend Morgenröten.", "targetLocationId": "archivturm", "targetNpcId": "marta" },
+        { "level": 3, "text": "Befrage Marta (F077) und prüfe die Ordens-Inschrift (F078) im Archivturm.", "targetLocationId": "archivturm", "targetNpcId": "marta" }
+      ],
+      "diegeticHint": "Tick verstummt im warmen Wachslicht und lauscht dem tiefen Glockenklang.",
+      "alternatives": [
+        { "via": "listen:marta", "grants": "F077", "description": "Marta beim Gebet über tausend Morgenröten belauschen." }
+      ],
+      "links": { "unlocks": ["QE04"], "relatedFacts": ["F077", "F078"], "people": ["marta"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH403"
+    },
+    {
+      "id": "QH404",
+      "type": "main",
+      "act": 4,
+      "title": "Wessen Hand zeichnete den Chronarch?",
+      "summary": "Im Archiv der Messungen O03 ruhen die Baupläne der Herzfeder – neben meinem vertrauten Werkbank-Stichel.",
+      "journalNote": "Schwarzer Staub auf vergilbtem Blau, dieselben Schwünge, dieselben Kürzel. Ich stehe nicht vor fremder Arbeit, sondern vor meiner eigenen.",
+      "locationId": "archivturm",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "deductions": ["S04"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_aschmeer_depesche", "label": "Original-Baupläne des Chronarch im Archiv O03 öffnen", "locationId": "archivturm", "grants": "F066" },
+        { "id": "o2", "verb": "examine", "target": "insp_resonanz_tafel", "label": "Meisterpunze am Zifferblatt mit dem eigenen Stichel abgleichen", "locationId": "kuppel", "grants": "F067" },
+        { "id": "o3", "verb": "deduce", "target": "S04", "label": "Baupläne (F066) und Meisterpunze (F067) zu Schluss S04 verknüpfen", "grants": "F097" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Antwort über den Erbauer liegt nicht in den Namen der Bücher, sondern in der Handschrift." },
+        { "level": 2, "text": "Vergleiche die Baupläne im Archiv O03 (F066) mit der Punze am Zifferblatt in der Kuppel (F067).", "targetLocationId": "archivturm" },
+        { "level": 3, "text": "Untersuche insp_aschmeer_depesche (F066) und insp_resonanz_tafel (F067) und schließe S04 im Gedankenpalast.", "targetLocationId": "archivturm" }
+      ],
+      "diegeticHint": "Gedächtnis: „Diese steilen Schleifen am M. kenne ich von meiner eigenen linken Hand.“",
+      "alternatives": [
+        { "via": "listen:fenwick", "grants": "F066", "description": "Fenwick beim Flüstern über die Originalpläne in O03 belauschen." }
+      ],
+      "links": { "unlocks": ["QH504", "QE01", "QE05"], "relatedFacts": ["F066", "F067", "F097"], "people": ["fenwick"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH404"
+    },
+    {
+      "id": "QH405",
+      "type": "main",
+      "act": 4,
+      "title": "Wer fälschte Notizseite 1?",
+      "summary": "Radierspuren unterm Südglas und falsche Abkürzungen im Archiv verraten die Fälschung auf Seite 1.",
+      "journalNote": "Über ‚Kette‘ wurde ‚Feder‘ gemalt, mit genau meiner Tinte aus dem Atelier. Jemand wollte meinen Blick vom Hals einer Taschenuhr ablenken.",
+      "locationId": "archivturm",
+      "appearsWhen": { "facts": ["F005", "F061"] },
+      "hintedWhen": { "facts": ["F005"] },
+      "solvedWhen": { "deductions": ["S06"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_prismen_licht", "label": "Radierspur ‚Kette‘ unter dem Prismen-Licht sichern", "locationId": "glashalle", "grants": "F061" },
+        { "id": "o2", "verb": "examine", "target": "insp_aschmeer_depesche", "label": "Eigene Abkürzungen im Archiv mit Seite 1 vergleichen", "locationId": "archivturm", "grants": "F068" },
+        { "id": "o3", "verb": "deduce", "target": "S06", "label": "Radierspur (F061) und Kürzelvergleich (F068) zu S06 verknüpfen", "grants": "F099" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Vergleiche deinen eigenen knappen Schreibstil mit der steifen Schrift auf Seite 1." },
+        { "level": 2, "text": "Nutze das Prismen-Licht in der Glashalle (F061) und prüfe die echten Kürzel im Archiv O03 (F068).", "targetLocationId": "archivturm" },
+        { "level": 3, "text": "Kombiniere F061 und F068 im Gedankenpalast zur Schlussfolgerung S06.", "targetLocationId": "archivturm" }
+      ],
+      "diegeticHint": "Präzision: „‚Herzfeder‘ schreibst du im Dienst immer ‚HF‘ – niemals voll ausgeschrieben.“",
+      "alternatives": [
+        { "via": "listen:edda", "grants": "F068", "description": "Professorin Edda kennt Marrens knappe Arbeitskürzel aus gemeinsamen Protokollen." }
+      ],
+      "links": { "relatedFacts": ["F061", "F068", "F099"], "people": ["vesper"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH405"
+    },
+
+    {
+      "id": "QH501",
+      "type": "main",
+      "act": 5,
+      "title": "Welcher Takt trägt durch die Zahnradkathedrale?",
+      "summary": "Im Pendelturm schlagen die großen Messingräder im Drei-gegen-Vier-Takt nach oben zur Herzkammer.",
+      "journalNote": "Wer gegen die Räder kämpft, wird verfehlt. Wer ihren Rhythmus versteht – genau wie Ticks altes Lied –, steigt sicher über die Stege.",
+      "locationId": "vorhalle_uhrwerk",
+      "appearsWhen": { "facts": ["F098", "F032"] },
+      "solvedWhen": { "facts": ["F082"] },
+      "objectives": [
+        { "id": "o1", "verb": "examine", "target": "insp_aether_anker", "label": "Takt der Zahnradkathedrale im Zeitratssaal erfassen", "locationId": "vorhalle_uhrwerk", "grants": "F082" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Räder im Turm folgen keinem Chaos, sondern einer bekannten Melodie." },
+        { "level": 2, "text": "Betritt den Zeitratssaal im Uhrwerk und prüfe Werkbank und Gangwerk.", "targetLocationId": "vorhalle_uhrwerk" },
+        { "level": 3, "text": "Untersuche insp_aether_anker im Zeitratssaal des Uhrwerks (F082).", "targetLocationId": "vorhalle_uhrwerk" }
+      ],
+      "diegeticHint": "Tick klopft mit dem rechten Messingfuß genau drei Schläge gegen vier der Turmräder.",
+      "alternatives": [
+        { "via": "listen:cato", "grants": "F082", "description": "Cato summt den Drei-gegen-Vier-Takt bereits an seinem Flügel." }
+      ],
+      "links": { "unlocks": ["QH502", "QH503", "QH504"], "relatedFacts": ["F082"], "people": ["cato", "lenore"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH501"
+    },
+    {
+      "id": "QH502",
+      "type": "main",
+      "act": 5,
+      "title": "Wer wartet in der Stimme der Früheren?",
+      "summary": "Im Herzen des Turms wartet eine Maschine, die mit meiner eigenen Stimme spricht – und das wahre Zählwerk 1.213 birgt.",
+      "journalNote": "Ich selbst habe diese Worte für den nächsten vergessenden Morgen hinterlassen. Hinter der zwölften Rippe liegt die Zahl, vor der ich drei Jahre floh.",
+      "locationId": "herz_chronarch",
+      "npcId": "fruehere",
+      "appearsWhen": { "facts": ["F098", "F032"] },
+      "solvedWhen": { "facts": ["F080", "F063"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "fruehere", "label": "Mit der Früheren im Turm über alte Einträge sprechen", "locationId": "herz_chronarch", "npcId": "fruehere", "grants": "F080" },
+        { "id": "o2", "verb": "examine", "target": "insp_hemmungsrad", "label": "Ab 15:00 Uhr das Zählwerk hinter der zwölften Rippe ablesen", "locationId": "herz_chronarch", "window": ["15:00", "18:00"], "grants": "F063" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Eine Stimme im Turm kennt dich besser, als dir lieb ist." },
+        { "level": 2, "text": "Sprich mit der Früheren und prüfe ab 15:00 Uhr die zwölfte Rippe in der Herzkammer.", "targetLocationId": "herz_chronarch", "targetNpcId": "fruehere", "suggestedTime": "15:00" },
+        { "level": 3, "text": "Sprich in der Herzkammer (+65 m, ab 15:00 Uhr) mit der Früheren (F080) und untersuche das Hemmungsrad (F063).", "targetLocationId": "herz_chronarch", "targetNpcId": "fruehere", "suggestedTime": "15:00" }
+      ],
+      "diegeticHint": "Gedächtnis: „Dieselbe Stimme wie auf dem ersten Zettel auf Ticks Flügel.“",
+      "alternatives": [
+        { "via": "listen:fruehere", "grants": "F080", "description": "Die Bandnotizen der Früheren still anhören." },
+        { "via": "ask:fruehere:fr_tagebuch", "grants": "F088", "description": "Aus dem Echo-Tagebuch über die Menschen von Meridian erfahren." }
+      ],
+      "links": { "unlocks": ["QG05", "QH504"], "relatedFacts": ["F063", "F080", "F088"], "people": ["fruehere"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH502"
+    },
+    {
+      "id": "QH503",
+      "type": "main",
+      "act": 5,
+      "title": "Was verbirgt Lenores Werkbank?",
+      "summary": "Zwischen halbfertiger Dämpfer-Skizze, fehlendem Spiegelbild und dem doppelt gedeckten Tisch liegt die schmerzhafteste Wahrheit.",
+      "journalNote": "Auf meiner eigenen Werkbank liegt kein Fehler – aber im Messingspiegel hinter Lenore wirft die Kerze nur Luft zurück. Ich muss ihr Halt geben, bevor die Stunde zittert.",
+      "locationId": "vorhalle_uhrwerk",
+      "npcId": "lenore",
+      "appearsWhen": { "facts": ["F098", "F032"] },
+      "solvedWhen": { "facts": ["F069", "F070", "F071", "F051"] },
+      "objectives": [
+        { "id": "o1", "verb": "ask", "target": "lenore", "label": "Lenore an ihrer Werkbank um ihre Dämpfer-Skizze bitten", "locationId": "vorhalle_uhrwerk", "npcId": "lenore", "grants": "F069" },
+        { "id": "o2", "verb": "examine", "target": "insp_aether_anker", "label": "Messingspiegel und Vespers Teetisch im Zeitratssaal prüfen", "locationId": "vorhalle_uhrwerk", "grants": "F070" },
+        { "id": "o3", "verb": "deduce", "target": "S09", "label": "Fehlendes Spiegelbild (F070) und Teetisch für zwei (F071) zu S09 verknüpfen", "grants": "F051" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Warum arbeitet Lenore ungestört an einer Werkbank, während zwei Tassen immer voll bleiben?" },
+        { "level": 2, "text": "Sprich mit Lenore im Zeitratssaal, prüfe den Spiegel hinter ihr und verbinde F070 mit F071.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore" },
+        { "level": 3, "text": "Hole F069 von Lenore, untersuche insp_aether_anker (F070, F071) und schließe S09 im Gedankenpalast.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore" }
+      ],
+      "diegeticHint": "Tick senkt den Kopf und summt kaum hörbar jene sieben Noten von damals.",
+      "alternatives": [
+        { "via": "listen:lenore", "grants": "F069", "description": "Lenore an ihrer Werkbank beim Rechnen belauschen." },
+        { "via": "listen:marta", "grants": "F070", "description": "Marta flüstert in ihren Gebeten vom fehlenden Spiegelbild." }
+      ],
+      "rewards": [{ "grantFact": "F157" }],
+      "links": { "unlocks": ["QH504", "PT02", "PT07"], "relatedFacts": ["F069", "F070", "F071", "F051", "F157"], "people": ["lenore", "vesper"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH503"
+    },
+    {
+      "id": "QH504",
+      "type": "main",
+      "act": 5,
+      "title": "Was will der Mann mit der Kette?",
+      "summary": "Ab 15:00 Uhr steht Anselm Vesper in der Herzkammer neben Herzfeder und Splitterfeder – bereit für das letzte Wort.",
+      "journalNote": "Kein blinder Feind, sondern mein alter Lehrmeister vor dem einzigen Ort, an dem seine Tochter noch atmet. Jetzt entscheidet sich, ob Meridian weitergehen darf.",
+      "locationId": "herz_chronarch",
+      "npcId": "vesper",
+      "timeWindow": ["15:00", "18:00"],
+      "appearsWhen": { "facts": ["F098", "F032"] },
+      "solvedWhen": { "facts": ["F053", "F079"] },
+      "objectives": [
+        { "id": "o1", "verb": "be_at", "target": "herz_chronarch", "label": "Zwischen 15:00 und 18:00 die Herzkammer des Chronarchen betreten", "locationId": "herz_chronarch", "window": ["15:00", "18:00"] },
+        { "id": "o2", "verb": "examine", "target": "insp_hemmungsrad", "label": "Herzfeder, Splitterfeder und Glockenseil untersuchen", "locationId": "herz_chronarch", "window": ["15:00", "18:00"], "grants": "F079" },
+        { "id": "o3", "verb": "ask", "target": "vesper", "label": "Anselm Vesper in der Herzkammer stellen", "locationId": "herz_chronarch", "npcId": "vesper", "window": ["15:00", "18:00"], "grants": "F073" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ganz oben im Turm schlägt ab dem Nachmittag das wahre Werk." },
+        { "level": 2, "text": "Fahre ab 15:00 Uhr hinauf in die Herzkammer und sprich dort mit Anselm Vesper.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper", "suggestedTime": "15:10" },
+        { "level": 3, "text": "Betritt ab 15:00 die Herzkammer (+65 m), prüfe insp_hemmungsrad und sprich mit Vesper über Lenore und die Stadt.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper", "suggestedTime": "15:10" }
+      ],
+      "diegeticHint": "Das ganze Pendel unter deinen Stiefeln atmet langsam durch das Messing.",
+      "alternatives": [
+        { "via": "listen:vesper", "grants": "F073", "description": "Vespers stilles Eingeständnis über seine Tochter belauschen." }
+      ],
+      "links": { "unlocks": ["QH505", "QE01", "QE02", "QE05"], "relatedFacts": ["F052", "F053", "F073", "F079", "F087"], "people": ["vesper", "lenore"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QH504"
+    },
+    {
+      "id": "QH505",
+      "type": "main",
+      "act": 5,
+      "title": "Gelingt der Perfekte Tag bis 18:01?",
+      "summary": "Bruns Eisenbügel, Eddas Gleichung nach Lenores Skizze, Catos Gegenton und verlässliche Freunde halten Meridian um sechs Uhr zusammen.",
+      "journalNote": "Jede Hand muss an ihrem Ort greifen, bevor der große Zeiger die Zwölf erreicht. Dann schlägt zum ersten Mal seit drei Jahren wieder eine echte siebte Stunde.",
+      "locationId": "herz_chronarch",
+      "npcId": "vesper",
+      "appearsWhen": { "facts": ["F097", "F098"] },
+      "hintedWhen": { "facts": ["F054"] },
+      "solvedWhen": { "flags": ["flag_daempfer_bereit", "flag_gegenton_bereit"], "facts": ["F054", "F051"] },
+      "objectives": [
+        { "id": "o1", "verb": "give", "target": "flag_brun_gerettet", "label": "Brun vor dem Funkenbrand bewahren und ihren Eisenbügel sichern", "locationId": "giesserei", "npcId": "brun" },
+        { "id": "o2", "verb": "give", "target": "flag_daempfer_bereit", "label": "Mit Lenores Skizze (F069) und Eddas Hilfe (F065) den Dämpfer fertigstellen", "locationId": "kuppel", "npcId": "edda", "grants": "F085" },
+        { "id": "o3", "verb": "give", "target": "flag_gegenton_bereit", "label": "Cato zwischen 16:00 und 18:00 den fertigen Gegenakkord übergeben", "locationId": "vorhalle_uhrwerk", "npcId": "cato", "window": ["16:00", "18:00"] },
+        { "id": "o4", "verb": "deduce", "target": "S08", "label": "Rettungsweg im Gedankenpalast (S08) abschließen", "grants": "F054" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Allein hält niemand das Siebte Glied. Verbinde Schmiede, Observatorium und Turm." },
+        { "level": 2, "text": "Sichere Brun, bringe Lenores Skizze zu Edda und übergib die Formel ab 16:00 an Cato.", "targetLocationId": "kuppel" },
+        { "level": 3, "text": "Rette Brun (Z03), hole F069 von Lenore, löse F085 bei Edda, gib Cato ab 16:00 das Zeichen und sprich mit Vesper (min. 3 Freunde Vertrauen 3).", "targetLocationId": "herz_chronarch", "suggestedTime": "16:30" }
+      ],
+      "diegeticHint": "Tick stimmt ein – erst allein, dann als Echo auf das Summen aus dem Turm.",
+      "links": { "unlocks": ["QE05", "PT01", "PT02", "PT03", "PT04", "PT05", "PT06", "PT07"], "relatedFacts": ["F020", "F069", "F085", "F054", "F051"], "people": ["brun", "edda", "cato", "lenore", "vesper"] },
+      "repeatable": false,
+      "persistence": "run",
+      "i18nKey": "quest.QH505"
+    },
+
+    {
+      "id": "PT01",
+      "type": "lead",
+      "act": 5,
+      "title": "PT01 · Das falsche Glied abfangen (09:40)",
+      "summary": "Behalte Bruns Lieferung um 09:40 im Blick, damit kein Irrtum das Siebte Glied ungesichert lässt.",
+      "journalNote": "Punkt neun Uhr vierzig entscheidet sich am Gießereihof die Basis dieses Tages.",
+      "locationId": "giesserei",
+      "npcId": "brun",
+      "timeWindow": ["09:30", "09:50"],
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "facts": ["F004"] },
+      "objectives": [
+        { "id": "pt01_o", "verb": "be_at", "target": "giesserei", "label": "Um 09:40 die Lieferung des Siebten Glieds prüfen", "locationId": "giesserei", "window": ["09:30", "09:50"], "grants": "F004" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Morgens vor zehn verlässt das Siebte Glied den Hof." },
+        { "level": 2, "text": "Sei um 09:35 in Bruns Schmiede Z03.", "targetLocationId": "giesserei", "suggestedTime": "09:35" },
+        { "level": 3, "text": "Beobachte oder erfrage die Lieferung um 09:40 in Schmiede ‚Die Glut‘.", "targetLocationId": "giesserei", "targetNpcId": "brun", "suggestedTime": "09:35" }
+      ],
+      "diegeticHint": "Der große Zeiger rückt auf zehn vor zehn.",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT01"
+    },
+    {
+      "id": "PT02",
+      "type": "lead",
+      "act": 5,
+      "title": "PT02 · Mittel von der Gräfin & Casimir",
+      "summary": "Sichere aus dem Glasviertel Unterstützung und klare Papiere für die Rettung.",
+      "journalNote": "Die Gräfin fürchtet ihren Namen, doch ihr Haus schuldet Meridian das Eisen.",
+      "locationId": "glashalle",
+      "npcId": "seraphine",
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "facts": ["F026", "F027"] },
+      "objectives": [
+        { "id": "pt02_o", "verb": "examine", "target": "insp_prismen_licht", "label": "Seraphines Buchung per Prismen-Licht entlarven", "locationId": "glashalle", "window": ["14:00", "18:00"], "grants": "F026" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ohne die Wahrheit im Hauptbuch schweigt das Rathaus." },
+        { "level": 2, "text": "Nutze ab 14:00 Uhr das Südglas in der Glashalle.", "targetLocationId": "glashalle", "suggestedTime": "14:20" },
+        { "level": 3, "text": "Prüfe insp_prismen_licht ab 14:00 in G01.", "targetLocationId": "glashalle", "suggestedTime": "14:20" }
+      ],
+      "diegeticHint": "Kristall und Sonne zeichnen klare Linien auf das Papier.",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT02"
+    },
+    {
+      "id": "PT03",
+      "type": "lead",
+      "act": 5,
+      "title": "PT03 · Bruns heile Hände & Eisenbügel (11:15)",
+      "summary": "Verhindere den Funkenbrand um 11:15, damit Brun mit heilen Händen den Rein-Eisen-Bügel liefern kann.",
+      "journalNote": "Ohne rechtzeitige Warnung am Blasbalg verliert Brun wertvolle Zeit und Kraft für das Gegenlager.",
+      "locationId": "giesserei",
+      "npcId": "brun",
+      "timeWindow": ["06:00", "11:20"],
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "flags": ["flag_brun_gewarnt"] },
+      "objectives": [
+        { "id": "pt03_o", "verb": "examine", "target": "insp_blasbalg_z03", "label": "Vor 11:15 das Ventil in Z03 sichern und den Bügel bergen", "locationId": "giesserei", "window": ["06:00", "11:15"] }
+      ],
+      "hints": [
+        { "level": 1, "text": "Um Viertel nach elf brodelt der Blasbalg in Z03." },
+        { "level": 2, "text": "Gehe vor 11:15 zu Bruns Schmiede und sichere das Ventil.", "targetLocationId": "giesserei", "suggestedTime": "11:00" },
+        { "level": 3, "text": "Untersuche insp_blasbalg_z03 in Schmiede Z03 vor 11:15 Uhr.", "targetLocationId": "giesserei", "targetNpcId": "brun", "suggestedTime": "11:00" }
+      ],
+      "diegeticHint": "Heißer Dampf zischt unter dem Druckventil.",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT03"
+    },
+    {
+      "id": "PT04",
+      "type": "lead",
+      "act": 5,
+      "title": "PT04 · Die Überlast am Kai entladen (16:30)",
+      "summary": "Sorge bei Kapitänin Mags an Kai 3 dafür, dass die Ausleger-Last vor dem Abend geklärt ist.",
+      "journalNote": "Mags hat die zwölf Tonnen Bronze gegen ihren Willen gelöscht. Gemeinsam mit ihr entlasten wir den Südost-Sektor.",
+      "locationId": "nebeldock",
+      "npcId": "mags",
+      "timeWindow": ["14:00", "17:00"],
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "facts": ["F046"], "trust": { "mags": 2 } },
+      "objectives": [
+        { "id": "pt04_o", "verb": "ask", "target": "mags", "label": "Mit Mags Strand über die Fracht an Kai 3 sprechen", "locationId": "nebeldock", "npcId": "mags", "requires": { "facts": ["F034"] }, "grants": "F046" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Zwölf Tonnen Gewicht hängen unnötig über Kai 3." },
+        { "level": 2, "text": "Sprich mit Mags Strand am Nebeldock über den Hafenbefehl.", "targetLocationId": "nebeldock", "targetNpcId": "mags", "suggestedTime": "16:15" },
+        { "level": 3, "text": "Zeige Mags an Kai 3 den Rathausbefehl F034, um sie zu entlasten.", "targetLocationId": "nebeldock", "targetNpcId": "mags", "suggestedTime": "16:15" }
+      ],
+      "diegeticHint": "Die alten Dockbohlen ächzen unter dem roten Erzstaub.",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT04"
+    },
+    {
+      "id": "PT05",
+      "type": "lead",
+      "act": 5,
+      "title": "PT05 · Lenore hält das Aufziehen auf (17:00)",
+      "summary": "Mit Vertrauen Stufe 4 nimmt Lenore die Wahrheit ruhig an und hilft gegen Vaters Starre.",
+      "journalNote": "Kein Streit darf die letzte Stunde zerreißen. Erst wenn sie sich gehalten fühlt, spricht sie selbst zu ihrem Vater.",
+      "locationId": "vorhalle_uhrwerk",
+      "npcId": "lenore",
+      "timeWindow": ["15:00", "17:30"],
+      "appearsWhen": { "facts": ["F097", "F051"] },
+      "solvedWhen": { "flags": ["flag_lenore_bitte"] },
+      "objectives": [
+        { "id": "pt05_o", "verb": "ask", "target": "lenore", "label": "Lenore behutsam mit Vertrauen 4 die Wahrheit (S09) sagen", "locationId": "vorhalle_uhrwerk", "npcId": "lenore", "requires": { "facts": ["F051"], "trust": { "lenore": 4 } } }
+      ],
+      "hints": [
+        { "level": 1, "text": "Nur wenn Lenore dir tief vertraut, bricht ihre Stimme Vespers Trotz." },
+        { "level": 2, "text": "Schenke Lenore im Uhrwerk zuerst Vertrauen Stufe 4, dann wähle die behutsame Antwort.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore", "suggestedTime": "16:50" },
+        { "level": 3, "text": "Sprich im Zeitratssaal mit Lenore (mindestens Vertrauen 4 und F051 bekannt) behutsam über Tag Null.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore", "suggestedTime": "16:50" }
+      ],
+      "diegeticHint": "Mitgefühl: „Nicht mit Härte – nur mit offener Hand darf diese Wahrheit fallen.“",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT05"
+    },
+    {
+      "id": "PT06",
+      "type": "lead",
+      "act": 5,
+      "title": "PT06 · Bruns Eisenbügel im Lager sichern (17:20)",
+      "summary": "Mit geretteter Brun und berechnetem Dämpfer hält das Gegenlager in der Herzkammer.",
+      "journalNote": "Wenn das Eisen sitzt und die Zahlen stimmen, reißt die Resonanz das Siebte Glied nicht länger entzwei.",
+      "locationId": "herz_chronarch",
+      "timeWindow": ["15:00", "17:55"],
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "flags": ["flag_daempfer_bereit"], "facts": ["F020"] },
+      "objectives": [
+        { "id": "pt06_o", "verb": "be_at", "target": "herz_chronarch", "label": "Mit Eisenbügel (F020) und Eddas Dämpfer (flag_daempfer_bereit) bereitstehen", "locationId": "herz_chronarch", "requires": { "facts": ["F020"], "flags": ["flag_daempfer_bereit"] } }
+      ],
+      "hints": [
+        { "level": 1, "text": "Schmiedeeisen und Rechenkunst müssen im Turm zusammenfinden." },
+        { "level": 2, "text": "Hole F020 in Z03 und berechne F085 mit Lenores Skizze bei Edda.", "targetLocationId": "kuppel", "suggestedTime": "17:15" },
+        { "level": 3, "text": "Löse insp_blasbalg_z03 (F020) und lasse Edda im Observatorium anhand von F069 den Dämpfer fertigstellen.", "targetLocationId": "herz_chronarch", "suggestedTime": "17:15" }
+      ],
+      "diegeticHint": "Präzision: „Ein reiner Bügel fängt den Stoß ab, den die Formel halbiert.“",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT06"
+    },
+    {
+      "id": "PT07",
+      "type": "lead",
+      "act": 5,
+      "title": "PT07 · Edda und Cato dämpfen den Ton (17:30)",
+      "summary": "Übergib Cato im Zeitratssaal Eddas Dämpfer-Gleichung, damit ab 16:00 der reine Gegenton erklingt.",
+      "journalNote": "Drei geeichte Stimmgabeln gegen eine ganze Bronzeglocke. Punkt sechs entscheidet die Harmonie.",
+      "locationId": "vorhalle_uhrwerk",
+      "npcId": "cato",
+      "timeWindow": ["16:00", "17:58"],
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "flags": ["flag_gegenton_bereit"] },
+      "objectives": [
+        { "id": "pt07_o", "verb": "ask", "target": "cato", "label": "Cato ab 16:00 im Zeitratssaal das Zeichen für den Gegenton geben", "locationId": "vorhalle_uhrwerk", "npcId": "cato", "window": ["16:00", "17:58"], "requires": { "facts": ["F085", "F042"] } }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Musik braucht die Formel aus der Kuppel." },
+        { "level": 2, "text": "Suche Cato ab 16:00 Uhr im Zeitratssaal auf, sobald du Eddas Formel F085 besitzt.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "cato", "suggestedTime": "17:30" },
+        { "level": 3, "text": "Sprich zwischen 16:00 und 17:58 Uhr im Zeitratssaal mit Cato (F085 + F042) und aktiviere den Gegenakkord.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "cato", "suggestedTime": "17:30" }
+      ],
+      "diegeticHint": "Tick wartet auf das erste klare Fis der Stimmgabel.",
+      "repeatable": true,
+      "persistence": "run",
+      "i18nKey": "quest.PT07"
+    },
+
+    {
+      "id": "QS01",
+      "type": "lead",
+      "act": 1,
+      "title": "Spur · Warum kennt Doktor Fenn meine alten Rechnungen?",
+      "summary": "Apotheker Fenn erwähnt eine geheime ‚Uhr für die Ewigkeit‘ mit meinen Initialen.",
+      "journalNote": "Ich habe den Bau längst vergessen, doch der Arzt schwört auf meinen Namenszug.",
+      "locationId": "zahnradplatz",
+      "npcId": "fenn",
+      "appearsWhen": { "facts": ["F011"] },
+      "solvedWhen": { "deductions": ["S07"] },
+      "objectives": [
+        { "id": "qs01_o", "verb": "deduce", "target": "S07", "label": "Innere Kälte (F057) und Standuhr ‚Die Heimkehr‘ (F058) verknüpfen", "grants": "F052" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Achte darauf, warum deine Hände immer kühler werden." },
+        { "level": 2, "text": "Prüfe deinen Puls bei Fenn (F057) und den Wandtresor/Standuhr im Atelier (F058).", "targetLocationId": "werkstatt" },
+        { "level": 3, "text": "Verknüpfe F057 und F058 im Gedankenpalast zur Schlussfolgerung S07 (F052).", "targetLocationId": "werkstatt" }
+      ],
+      "diegeticHint": "Gedächtnis: „Jede verblasste Spur zieht mir Wärme aus den Fingern.“",
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QS01"
+    },
+    {
+      "id": "QS02",
+      "type": "lead",
+      "act": 1,
+      "title": "Spur · Wohin führte Pips Bote vor Morgengrauen?",
+      "summary": "Schon um halb sechs spazierten Vesper und ein grauer Bote über denselben Markt.",
+      "journalNote": "Kein Morgen dieser Stadt verläuft so zufällig, wie er beim Frühstück aussieht.",
+      "locationId": "zahnradplatz",
+      "appearsWhen": { "facts": ["F007", "F023"] },
+      "solvedWhen": { "deductions": ["S16"] },
+      "objectives": [
+        { "id": "qs02_o", "verb": "deduce", "target": "S16", "label": "Pips grauen Boten (F007) und Mathildes Beobachtung (F023) verbinden", "grants": "F106" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Vergleiche Mathildes und Pips Beobachtungen vor sechs Uhr." },
+        { "level": 2, "text": "Verbinde F007 und F023 im Gedankenpalast.", "targetLocationId": "werkstatt" },
+        { "level": 3, "text": "Schließe S16 im Gedankenpalast aus F007 und F023.", "targetLocationId": "werkstatt" }
+      ],
+      "diegeticHint": "Trotz: „Ein gut geübter Morgenspaziergang riecht nach Aufsicht.“",
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QS02"
+    },
+    {
+      "id": "QS03",
+      "type": "lead",
+      "act": 2,
+      "title": "Spur · Was lag hinter dem verhüllten Porträt?",
+      "summary": "Im Aurel-Palais hängen Anselm Vesper und mein eigenes jüngeres Gesicht nebeneinander.",
+      "journalNote": "Vor drei Jahren arbeiteten wir gemeinsam am Turm. Warum ging ich danach fort.",
+      "locationId": "salon_vermilion",
+      "appearsWhen": { "facts": ["F039", "F060"] },
+      "solvedWhen": { "deductions": ["S25"] },
+      "objectives": [
+        { "id": "qs03_o", "verb": "deduce", "target": "S25", "label": "Werkbild (F039) und Entlassung 211 (F060) im Gedankenpalast verbinden", "grants": "F115" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Das Porträt im Palais beantwortet eine Frage aus dem Prolog." },
+        { "level": 2, "text": "Verknüpfe das Werkbild (F039) mit der Entlassung (F060).", "targetLocationId": "salon_vermilion" },
+        { "level": 3, "text": "Kombiniere F039 und F060 im Gedankenpalast zu S25.", "targetLocationId": "salon_vermilion" }
+      ],
+      "diegeticHint": "Gedächtnis: „Endlich füllt sich die Lücke von damals ein Stück.“",
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QS03"
+    },
+    {
+      "id": "QS04",
+      "type": "lead",
+      "act": 3,
+      "title": "Spur · Wer schickt den feinen Mantel zu Pell?",
+      "summary": "Zwischen Isoldes Akten und Pells Vitrinen taucht derselbe Käufer aus dem Turm auf.",
+      "journalNote": "Er kauft verblasste Erinnerungsbilder an meiner Stelle ein, damit sie stumm im Glas bleiben.",
+      "locationId": "untergrund_taverne",
+      "appearsWhen": { "facts": ["F044", "F049"] },
+      "solvedWhen": { "deductions": ["S37"] },
+      "objectives": [
+        { "id": "qs04_o", "verb": "deduce", "target": "S37", "label": "Isoldes Hinweis (F044) und Pells Phiolen (F049) zu S37 verbinden", "grants": "F127" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Zwei Stimmen beschreiben denselben Unbekannten." },
+        { "level": 2, "text": "Verbinde Isoldes Vermerk zu Pell (F044) mit den gefälschten Phiolen (F049).", "targetLocationId": "untergrund_taverne" },
+        { "level": 3, "text": "Kombiniere F044 und F049 im Gedankenpalast zu Schluss S37.", "targetLocationId": "untergrund_taverne" }
+      ],
+      "diegeticHint": "Präzision: „Ein Mantel aus dem Pendelturm verliert an den Kais seinen Namen nicht.“",
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QS04"
+    },
+    {
+      "id": "QS05",
+      "type": "lead",
+      "act": 4,
+      "title": "Spur · Warum schütze ich Fenwicks Fehler?",
+      "summary": "Mit Verständnis statt Härte öffnet sich bei Eddas jungem Assistenten mehr als durch Zwang.",
+      "journalNote": "Der Junge stand zwischen Strenge und falscher Höflichkeit. Seine Entlastung öffnet das Nebenarchiv.",
+      "locationId": "archivturm",
+      "npcId": "fenwick",
+      "appearsWhen": { "facts": ["F072", "F090"] },
+      "solvedWhen": { "deductions": ["S40"] },
+      "objectives": [
+        { "id": "qs05_o", "verb": "deduce", "target": "S40", "label": "Fenwicks Meldungen (F072) und Schlüssel (F090) zu S40 verknüpfen", "grants": "F130" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Bedenke, warum Fenwick seine Tafeln abschrieb." },
+        { "level": 2, "text": "Verknüpfe F072 und F090 im Gedankenpalast.", "targetLocationId": "archivturm" },
+        { "level": 3, "text": "Bilde Schluss S40 aus F072 und F090 im Gedankenpalast.", "targetLocationId": "archivturm" }
+      ],
+      "diegeticHint": "Mitgefühl: „Nicht jedes Werkzeug wusste, was es maß.“",
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QS05"
+    },
+    {
+      "id": "QS06",
+      "type": "lead",
+      "act": 5,
+      "title": "Spur · Was verbindet die Frühere und mich?",
+      "summary": "Im Automat der Früheren lebt ein Tagebuch-Echo, das mich vor der Abstumpfung bewahren will.",
+      "journalNote": "‚Tag 412: Brun lachte um 11:14.‘ Wenn diese Menschen keine bloßen Schatten sind, hat jeder gerettete Moment volles Gewicht.",
+      "locationId": "herz_chronarch",
+      "npcId": "fruehere",
+      "appearsWhen": { "facts": ["F080", "F088"] },
+      "solvedWhen": { "deductions": ["S48"] },
+      "objectives": [
+        { "id": "qs06_o", "verb": "deduce", "target": "S48", "label": "Echo der Früheren (F080) und Ticks Gravur ‚M.‘ (F003) zu S48 verknüpfen", "grants": "F138" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Warum schnitzte jemand einen Vogel aus Messing für dich." },
+        { "level": 2, "text": "Verknüpfe das Tagebuch-Echo (F080) mit der Gravur in Tick (F003).", "targetLocationId": "herz_chronarch" },
+        { "level": 3, "text": "Schließe S48 im Gedankenpalast aus F080 und F003.", "targetLocationId": "herz_chronarch" }
+      ],
+      "diegeticHint": "Tick stupst sacht gegen deinen Daumen.",
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QS06"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import { gameStore, WORLD_INDEX } from '../core/store';
 import type { GameState } from '../core/types';
+import { QUEST_BUNDLE } from '../data/quests';
 import { WORLD_BUNDLE } from '../data/world';
 
 interface MindPalaceModalProps {
@@ -17,8 +18,17 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
   );
   const [showHints, setShowHints] = useState(false);
 
+  const focusedFactId = gameStore.getFocusedMindPalaceFactId();
   const knownEntries = Object.entries(state.meta.knownFacts);
   const anchorsLeft = state.run.anchorChargesMaxPerLoop - state.run.anchorChargesUsedToday;
+  const showGhostF060 = !state.meta.knownFacts['F060'];
+
+  const findLinkedQuestForFact = (factId: string) =>
+    QUEST_BUNDLE.find(
+      (q) =>
+        q.links?.relatedFacts?.includes(factId) ||
+        q.objectives.some((o) => o.grants === factId || o.requires?.facts?.includes(factId)),
+    );
 
   const toggleSelect = (factId: string) => {
     setSelectedIds((prev) => {
@@ -112,7 +122,7 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
               <button
                 type="button"
                 onClick={() => tryLink(selectedIds[0], selectedIds[1])}
-                class="min-h-[40px] rounded-lg bg-[#d4a84f] px-4 py-2 text-xs font-semibold text-[#111319] hover:bg-[#e5ba62]"
+                class="min-h-[48px] rounded-lg bg-[#d4a84f] px-4 py-2 text-xs font-semibold text-[#111319] hover:bg-[#e5ba62]"
               >
                 Ausgewählte verknüpfen
               </button>
@@ -120,14 +130,14 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
             <button
               type="button"
               onClick={() => setShowHints((v) => !v)}
-              class="min-h-[40px] rounded-lg border border-[var(--border-subtle)] bg-[#171c27] px-3.5 py-2 text-xs font-medium text-[#e8e2d5] hover:border-[#d4a84f]"
+              class="min-h-[48px] rounded-lg border border-[var(--border-subtle)] bg-[#171c27] px-3.5 py-2 text-xs font-medium text-[#e8e2d5] hover:border-[#d4a84f]"
             >
               {showHints ? 'Denkhilfen ausblenden' : 'Denkhilfen'}
             </button>
             <button
               type="button"
               onClick={() => gameStore.setModal(null)}
-              class="min-h-[40px] rounded-lg border border-[var(--border-subtle)] bg-[#171c27] px-3.5 py-2 text-xs font-medium text-[#b5ad9c] hover:text-[#f4ede0]"
+              class="min-h-[48px] rounded-lg border border-[var(--border-subtle)] bg-[#171c27] px-3.5 py-2 text-xs font-medium text-[#b5ad9c] hover:text-[#f4ede0]"
             >
               Schließen
             </button>
@@ -159,7 +169,12 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
           onPointerCancel={handlePointerUpBoard}
           class="relative flex-1 overflow-auto bg-[radial-gradient(#262d3d_1px,transparent_1px)] [background-size:24px_24px] p-4"
         >
-          <div class="relative min-h-[820px] min-w-[1260px]">
+          <div
+            class="relative min-w-[1260px]"
+            style={{
+              minHeight: `${Math.max(860, Math.ceil((knownEntries.length + 1) / 4) * 240 + 180)}px`,
+            }}
+          >
             {/* Connection lines for discovered deductions */}
             <svg class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
               {WORLD_BUNDLE.deductions
@@ -178,12 +193,39 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
                 })}
             </svg>
 
+            {/* Ghost card F060: The missing dismissal memory from Year 211 */}
+            {showGhostF060 && (
+              <article
+                style={{
+                  transform: 'translate3d(680px, 36px, 0)',
+                }}
+                class="absolute top-0 left-0 z-10 w-[280px] rounded-lg border border-dashed border-[#8a7d66] bg-[#12151f]/88 p-4 shadow-lg"
+                aria-label="Geisterkarte F060: Warum bin ich gegangen?"
+              >
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#b9a784]">
+                  Gedächtnislücke · Jahr 211
+                </div>
+                <h3 class="mt-1 text-base font-semibold text-[#e6dec9]">
+                  F060 · Warum bin ich gegangen?
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-[#a9a192]">
+                  Hier reißt die Erinnerung ab. Irgendetwas geschah nach der Warnung vor drei Jahren
+                  – ein Geheimnis in der Stadt hält die Antwort fest.
+                </p>
+                <div class="mt-3 border-t border-[var(--border-subtle)] pt-2 text-xs text-[#9c9485]">
+                  Lücke im Palast · Füllt sich durch Entdeckung
+                </div>
+              </article>
+            )}
+
             {knownEntries.map(([factId, known]) => {
               const fact = WORLD_INDEX.factsById[factId];
               if (!fact) return null;
               const pos = state.meta.boardPositions[factId] ?? { x: 40, y: 40 };
               const isSelected = selectedIds.includes(factId);
+              const isFocused = focusedFactId === factId;
               const isConclusion = Boolean(fact.isConclusion);
+              const linkedQuest = findLinkedQuestForFact(factId);
 
               return (
                 <article
@@ -194,7 +236,7 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
                     touchAction: 'none',
                   }}
                   class={`absolute top-0 left-0 w-[280px] cursor-grab select-none rounded-lg border p-4 shadow-lg transition-shadow active:cursor-grabbing ${
-                    isSelected
+                    isSelected || isFocused
                       ? 'z-20 border-[#f2c35e] bg-[#1e2536]'
                       : isConclusion
                         ? 'z-10 border-[#d4a84f]/70 bg-[#1a202e]'
@@ -207,6 +249,15 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
                     </h3>
                   </div>
                   <p class="mt-2 text-sm leading-relaxed text-[#dad2c3]">{fact.summary}</p>
+                  {linkedQuest && (
+                    <button
+                      type="button"
+                      onClick={() => gameStore.openJournal('spuren', linkedQuest.id)}
+                      class="mt-2 block w-full truncate rounded border border-[var(--border-subtle)] bg-[#10141e] px-2.5 py-1.5 text-left text-[11px] font-medium text-[#d4a84f] hover:border-[#d4a84f]"
+                    >
+                      Hängt an Quest: {linkedQuest.title}
+                    </button>
+                  )}
                   <div class="mt-3 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-2.5 text-xs text-[#b5ac9c]">
                     <span>
                       {known.anchored || fact.decayLoops === 0
@@ -218,7 +269,7 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
                         <button
                           type="button"
                           onClick={() => gameStore.anchorFact(factId)}
-                          class="min-h-[40px] rounded border border-[var(--border-brass)] px-3 py-1.5 text-xs font-medium text-[#f2d388] hover:bg-[#d4a84f]/20"
+                          class="min-h-[44px] rounded border border-[var(--border-brass)] px-3 py-1.5 text-xs font-medium text-[#f2d388] hover:bg-[#d4a84f]/20"
                         >
                           Ankern
                         </button>
@@ -226,7 +277,7 @@ export function MindPalaceModal({ state }: MindPalaceModalProps) {
                       <button
                         type="button"
                         onClick={() => toggleSelect(factId)}
-                        class={`min-h-[40px] rounded px-3 py-1.5 text-xs font-medium ${
+                        class={`min-h-[44px] rounded px-3 py-1.5 text-xs font-medium ${
                           isSelected
                             ? 'bg-[#d4a84f] text-[#111319]'
                             : 'border border-[var(--border-subtle)] text-[#e8e2d5] hover:border-[#d4a84f]'

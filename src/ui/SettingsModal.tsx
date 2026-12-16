@@ -192,8 +192,81 @@ export function SettingsModal({ state }: SettingsModalProps) {
             />
           </div>
 
+          {/* Führungsmodus (A / B / C) */}
+          <div>
+            <div class="font-medium text-[#f4ede0]">Führungsmodus</div>
+            <p class="text-xs text-[#a59d8d]">
+              Bestimmt, wie stark Tick und das Journal dich durch Meridian begleiten.
+            </p>
+            <div class="mt-2 grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: 'explorer', label: 'A · Entdecker', sub: 'Nur Journal' },
+                  { id: 'standard', label: 'B · Standard', sub: 'Karten-Zeiten & Tick' },
+                  { id: 'guided', label: 'C · Geführt', sub: 'Proaktive Impulse' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => gameStore.setGuidanceMode(opt.id)}
+                  class={`min-h-[48px] rounded-lg border px-2 py-1.5 text-center text-xs font-medium ${
+                    state.meta.guidanceMode === opt.id
+                      ? 'border-[#d4a84f] bg-[#d4a84f]/20 text-[#f4ede0]'
+                      : 'border-[var(--border-subtle)] bg-[#151922] text-[#b5ad9c]'
+                  }`}
+                >
+                  <div>{opt.label}</div>
+                  <div class="text-[10px] opacity-75">{opt.sub}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Toggles */}
           <div class="space-y-3 border-t border-[var(--border-subtle)] pt-4">
+            <label class="flex cursor-pointer items-center justify-between gap-4">
+              <span class="text-[#e8e2d5]">Morgenvorschlag um 06:00 („Heute vielleicht: …“)</span>
+              <input
+                type="checkbox"
+                checked={settings.showMorningSuggestion}
+                onChange={(e) =>
+                  gameStore.updateSettings({
+                    showMorningSuggestion: (e.target as HTMLInputElement).checked,
+                  })
+                }
+                class="h-5 w-5 accent-[#d4a84f]"
+              />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-4">
+              <span class="text-[#e8e2d5]">Dezentes Aufmerksamkeits-Glimmen & Karten-Zeiten</span>
+              <input
+                type="checkbox"
+                checked={settings.showWorldMarkers}
+                onChange={(e) =>
+                  gameStore.updateSettings({
+                    showWorldMarkers: (e.target as HTMLInputElement).checked,
+                  })
+                }
+                class="h-5 w-5 accent-[#d4a84f]"
+              />
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-4">
+              <span class="text-[#e8e2d5]">Kreide-Uhren der Früheren an Wänden</span>
+              <input
+                type="checkbox"
+                checked={settings.showChalkMarks}
+                onChange={(e) =>
+                  gameStore.updateSettings({
+                    showChalkMarks: (e.target as HTMLInputElement).checked,
+                  })
+                }
+                class="h-5 w-5 accent-[#d4a84f]"
+              />
+            </label>
+
             <label class="flex cursor-pointer items-center justify-between gap-4">
               <span class="text-[#e8e2d5]">Erhöhter Kontrast</span>
               <input

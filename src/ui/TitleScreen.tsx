@@ -4,13 +4,13 @@ import { listSaveSlots } from '../core/storage';
 import type { GenderOption } from '../core/types';
 
 export function TitleScreen() {
-  const [name, setName] = useState('Vesper');
+  const [name, setName] = useState('Elena');
   const [gender, setGender] = useState<GenderOption>('female');
   const hasAutosave = listSaveSlots().some((s) => s.slotId === 'autosave');
 
   const handleStart = (e: Event) => {
     e.preventDefault();
-    gameStore.startNewGame({ name: name.trim() || 'Vesper', gender });
+    gameStore.startNewGame({ name: name.trim() || 'Elena', gender });
   };
 
   const handleResume = () => {
@@ -29,7 +29,7 @@ export function TitleScreen() {
     >
       <div class="w-full max-w-2xl rounded-xl border border-[var(--border-brass)] bg-[#0d0f14]/92 p-6 shadow-2xl md:p-10">
         <p class="text-xs tracking-[0.18em] text-[#d4a84f] uppercase">
-          Zeitschleifen-Detektiv-Adventure
+          3. Nebelmond, Jahr 214 · Für Marren tickt die letzte Stunde
         </p>
         <h1 class="font-display mt-2 text-4xl font-bold tracking-tight text-[#f4ede0] md:text-5xl [text-wrap:balance]">
           Die Letzte Stunde von Meridian
@@ -37,8 +37,9 @@ export function TitleScreen() {
         <p class="mt-4 text-base leading-relaxed text-[#c6beae]">
           Die schwebende Stadt Meridian treibt auf einem endlosen Nebelozean. Jeden Tag um Punkt
           18:00 Uhr schlägt der gigantische Chronarch am Himmel – und die Stadt stürzt in den
-          Abgrund. Um 06:00 Uhr beginnst du denselben Tag von vorn. Niemand erinnert sich außer dir,
-          doch mit jeder Schleife verblasst ein Stück deines Gedächtnisses.
+          Abgrund. Um 06:00 Uhr erwachst du als ehemalige Uhrmacherin Marren im Atelier „Zur Letzten
+          Stunde“. Niemand sonst erinnert sich, doch jede Schleife kostet ein Stück deines eigenen
+          Gedächtnisses.
         </p>
 
         <form onSubmit={handleStart} class="mt-8 space-y-6">
@@ -50,7 +51,7 @@ export function TitleScreen() {
                 maxLength={28}
                 value={name}
                 onInput={(e) => setName((e.target as HTMLInputElement).value)}
-                placeholder="z. B. Vesper, Clara, Julian..."
+                placeholder="z. B. Elena, Tarin, Clara..."
                 class="mt-2 w-full rounded-lg border border-[var(--border-subtle)] bg-[#151922] px-4 py-2.5 text-base text-[#f4ede0] placeholder:text-[#7c7669] focus:border-[#d4a84f] focus:outline-none"
               />
             </label>

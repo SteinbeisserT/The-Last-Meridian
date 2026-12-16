@@ -11,7 +11,7 @@ export function DebugOverlay() {
   if (!isAllowed) return null;
 
   return (
-    <div class="fixed top-20 right-4 z-40">
+    <div class="fixed top-20 right-[11.5rem] z-40 sm:right-[12.5rem]">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -60,10 +60,13 @@ export function DebugOverlay() {
           </button>
           <button
             type="button"
-            onClick={() => gameStore.debugSetFlag('flag_tarek_gestoppt')}
+            onClick={() => {
+              gameStore.debugSetFlag('flag_daempfer_bereit');
+              gameStore.debugSetFlag('flag_gegenton_bereit');
+            }}
             class="w-full rounded border border-[var(--border-subtle)] bg-[#171c27] px-2.5 py-1.5 text-left text-[#e8e2d5]"
           >
-            Flag: Tarek gestoppt
+            Flags: Dämpfer & Gegenton bereit
           </button>
         </div>
       )}

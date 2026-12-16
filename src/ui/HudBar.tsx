@@ -16,6 +16,8 @@ export function HudBar({ state, activeModal, fullscreen }: HudBarProps) {
   const phaseLabel = getDayPhaseLabel(state.run.minutesOfDay);
   const dread = getDreadLevel(state.run.minutesOfDay);
   const anchorsLeft = state.run.anchorChargesMaxPerLoop - state.run.anchorChargesUsedToday;
+  const trueLoopKnown = Boolean(state.meta.knownFacts['F063']);
+  const displayLoop = trueLoopKnown ? 1213 + state.meta.loopCount - 1 : state.meta.loopCount;
 
   const toggleModal = (m: ActiveModal) => {
     gameStore.setModal(activeModal === m ? null : m);
@@ -47,10 +49,21 @@ export function HudBar({ state, activeModal, fullscreen }: HudBarProps) {
           <div class="font-display truncate text-lg font-bold text-[#f4ede0]">
             {location?.name ?? 'Meridian'}
           </div>
-          <div class="flex items-center gap-2 text-xs text-[#b5ad9c]">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[#b5ad9c]">
             <span class="truncate">{district?.name}</span>
             <span aria-hidden="true">·</span>
-            <span class="font-mono-tabular whitespace-nowrap">Schleife {state.meta.loopCount}</span>
+            <span class="whitespace-nowrap">3. Nebelmond, 214</span>
+            <span aria-hidden="true">·</span>
+            <span
+              class={`font-mono-tabular whitespace-nowrap ${trueLoopKnown ? 'text-[#e38664]' : ''}`}
+              title={
+                trueLoopKnown
+                  ? `Verborgenes Zählwerk: ${displayLoop} (Lauf ${state.meta.loopCount})`
+                  : undefined
+              }
+            >
+              Schleife {displayLoop}
+            </span>
             <span aria-hidden="true">·</span>
             <span class="font-mono-tabular whitespace-nowrap">Anker: {anchorsLeft}</span>
           </div>
@@ -103,6 +116,17 @@ export function HudBar({ state, activeModal, fullscreen }: HudBarProps) {
               {btn.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => gameStore.openJournal('heute')}
+            class={`min-h-[44px] sm:min-h-[40px] rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              activeModal === 'journal' && gameStore.getActiveJournalTab() === 'heute'
+                ? 'bg-[#d4a84f] text-[#111319]'
+                : 'border border-[var(--border-subtle)] bg-[#151922] text-[#e8e2d5] hover:border-[#d4a84f]/60'
+            }`}
+          >
+            Tagesplan
+          </button>
           <button
             type="button"
             onClick={() => void handleFullscreenClick()}

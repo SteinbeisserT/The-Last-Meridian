@@ -1,76 +1,172 @@
 {
   "dialogs": {
-    "dlg_martha": {
-      "id": "dlg_martha",
-      "npcId": "martha",
-      "entryNodes": ["martha_hilft", "martha_start"],
+    "dlg_brun": {
+      "id": "dlg_brun",
+      "npcId": "brun",
+      "entryNodes": ["brun_gerettet_rueckkehr", "brun_start"],
       "nodes": {
-        "martha_hilft": {
-          "id": "martha_hilft",
-          "speakerId": "martha",
-          "condition": { "requiresFlags": ["flag_martha_hilft"] },
-          "text": "Da bist du ja wieder, {name}. Mein Hammer liegt bereit. Wenn du da oben im Uhrwerk ein Zeichen gibst, nehm ich das Gegengewicht von der großen Welle – und wehe, dein Plan taugt nichts!",
-          "choices": [
-            { "id": "m_h_1", "text": "Verlass dich drauf, Martha. Bis gleich.", "nextNodeId": null }
-          ]
-        },
-        "martha_start": {
-          "id": "martha_start",
-          "speakerId": "martha",
-          "text": "Hände weg vom Tiegel, {titel}! Es sei denn, du bringst kaltes Bier oder ein besseres Leben. Was sucht ein Uhrmacherauge in meinem Ruß?",
+        "brun_gerettet_rueckkehr": {
+          "id": "brun_gerettet_rueckkehr",
+          "speakerId": "brun",
+          "condition": { "requiresFlags": ["flag_brun_gerettet"] },
+          "tickCue": "lang",
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "Ihre Schultern zittern nicht vor Wut, sondern weil sie erstmals jemandem die Wahrheit anvertraut hat."
+          },
+          "text": "Du bist wieder da, {name}. Mein Rein-Eisen-Bügel liegt fertig eingewickelt bereit – und das Geständnis über das Grauzinn gebe ich Wachtmeister Grau schwarz auf weiß.",
           "choices": [
             {
-              "id": "m_ask_bolzen",
-              "text": "Auf meiner Werkbank stand dein Name – und etwas von einem Bolzen ohne Namen.",
-              "condition": { "requiresFacts": ["fakt_spur_giesserei"] },
-              "lockedHint": "Finde zuerst einen Hinweis auf Martha in deiner Werkstatt.",
-              "effects": { "grantFacts": ["fakt_bolzen_auftrag"], "deltaTrust": { "martha": 1 } },
-              "nextNodeId": "martha_gestaendnis"
+              "id": "b_r_buch",
+              "text": "Zeig mir dein geheimes Lieferbuch und den Bügel noch einmal genau.",
+              "effects": {
+                "grantFacts": ["F014", "F020", "F006"],
+                "deltaTrust": { "brun": 1 }
+              },
+              "nextNodeId": "brun_buegel_rat"
             },
             {
-              "id": "m_ask_sabotage",
-              "text": "Der Bote mit dem weißen Siegel aus dem Glasviertel – genau für ihn hast du geschmiedet, nicht wahr?",
-              "condition": { "requiresFacts": ["fakt_sabotage_netzwerk"] },
-              "effects": { "deltaTrust": { "martha": 1 }, "setFlags": ["flag_martha_hilft"] },
-              "nextNodeId": "martha_buendnis"
+              "id": "b_r_ahnung",
+              "text": "Wie geht es deinen Händen nach dem Rauch, Brun?",
+              "condition": { "minTrust": { "brun": 2 } },
+              "nextNodeId": "brun_ahnung"
             },
             {
-              "id": "m_smalltalk",
-              "text": "Nur ein kurzer Gruß, Meisterin. Geht die Uhr heute schwer?",
-              "nextNodeId": "martha_klage"
-            },
-            { "id": "m_leave", "text": "Ich komme später wieder.", "nextNodeId": null }
-          ]
-        },
-        "martha_gestaendnis": {
-          "id": "martha_gestaendnis",
-          "speakerId": "martha",
-          "text": "Verdammt... woher weißt du das? Ja, letzte Nacht kam ein Auftrag auf feinstem Papier. Weißes Wachssiegel. Ich sollte einen schweren Messingbolzen für ein zwölftes Zahnrad gießen – und ihn ohne Rechnung durch die Klappe schieben. Mein Magen dreht sich seit dem ersten Glockenschlag.",
-          "choices": [
-            {
-              "id": "m_g_1",
-              "text": "Du trägst keine Schuld, Martha. Aber ich muss wissen, wer dieses Siegel führt.",
-              "effects": { "deltaTrust": { "martha": 1 } },
+              "id": "b_r_bye",
+              "text": "Halte das Eisen bereit. Ich brauche es vielleicht vor sechs Uhr.",
               "nextNodeId": null
             }
           ]
         },
-        "martha_buendnis": {
-          "id": "martha_buendnis",
-          "speakerId": "martha",
-          "text": "Also doch der Rat... Diese seidigen Blutegel! Hör zu, {name}: Wenn das Ding heute um sechs wirklich losgeht, steh ich dir bei. Ich hab deine Arbeit immer geschätzt – schon bevor du so blass um die Nase wurdest.",
+        "brun_start": {
+          "id": "brun_start",
+          "speakerId": "brun",
+          "tickCue": "kurz",
+          "text": "Kein Platz für müde Augen am Tiegel, {titel}. Eisen vergisst Unachtsamkeit nicht. Was suchst du hier im Ruß?",
           "choices": [
-            { "id": "m_b_1", "text": "Danke, Martha. Ich zähle auf dich.", "nextNodeId": null }
+            {
+              "id": "b_ask_grauzinn",
+              "text": "In deiner Mulde glänzt mattes Grauzinn. Das Siebte Glied bricht unter Kälte und Glockenschlag!",
+              "condition": { "requiresFacts": ["F006"] },
+              "lockedHint": "Untersuche zuerst den Kühlbottich in Schmiede Z03.",
+              "effects": {
+                "grantFacts": ["F022"],
+                "deltaTrust": { "brun": 1 }
+              },
+              "nextNodeId": "brun_grauzinn"
+            },
+            {
+              "id": "b_ask_lieferung",
+              "text": "Wann verlässt die Kiste für den Aufzug den Hof? Die Zeit auf dem Schein sah seltsam bestimmt aus.",
+              "effects": {
+                "grantFacts": ["F004", "F024"],
+                "deltaTrust": { "brun": 1 }
+              },
+              "nextNodeId": "brun_lieferzeit"
+            },
+            {
+              "id": "b_warn_balg",
+              "text": "Dein Blasbalg-Ventil zischt gefährlich – um elf Uhr fünfzehn droht ein Funkenbrand.",
+              "condition": { "requiresFacts": ["F013"] },
+              "lockedHint": "Prüfe zuerst das Blasbalg-Ventil in der Schmiede.",
+              "effects": {
+                "setFlags": ["flag_brun_gewarnt"],
+                "grantFacts": ["F014"],
+                "deltaTrust": { "brun": 2 }
+              },
+              "nextNodeId": "brun_gerettet_dialog"
+            },
+            {
+              "id": "b_ahnung_trigger",
+              "text": "Wir müssen nicht fechten, Brun. Unsere Werkbänke kennen dieselbe Hitze.",
+              "condition": { "minTrust": { "brun": 1 } },
+              "nextNodeId": "brun_ahnung"
+            },
+            {
+              "id": "b_leave",
+              "text": "Ich lasse dich an den Amboss zurück, Meisterin.",
+              "nextNodeId": null
+            }
           ]
         },
-        "martha_klage": {
-          "id": "martha_klage",
-          "speakerId": "martha",
-          "text": "Schwer wie Blei. Als ob der Himmel heute tiefer hängt als gestern. Aber vielleicht werd ich einfach alt.",
-          "choices": [{ "id": "m_k_1", "text": "Halte die Augen offen.", "nextNodeId": null }]
+        "brun_grauzinn": {
+          "id": "brun_grauzinn",
+          "speakerId": "brun",
+          "innerVoice": {
+            "voice": "Präzision",
+            "text": "Sie leugnet die Legierung nicht mehr; sie schämt sich bloß bis ins Mark."
+          },
+          "text": "Grauzinn? Wer hat dir das geflüstert – die Glut selbst? Der Zeitrat strich mir den Etat für reines Eisen. Gräfin Aurel verlangte Glanz für das Jubiläum, und ich durfte zwischen Bankrott und Zinn wählen.",
+          "choices": [
+            {
+              "id": "b_g_buegel",
+              "text": "Trotzdem liegt dort drüben eine verrußte Kiste. Hast du nicht noch reines Eisen versteckt?",
+              "effects": {
+                "grantFacts": ["F014", "F020"],
+                "deltaTrust": { "brun": 1 }
+              },
+              "nextNodeId": "brun_buegel_rat"
+            },
+            {
+              "id": "b_g_end",
+              "text": "Ich glaube dir, Brun. Noch ist der Tag nicht vorbei.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "brun_lieferzeit": {
+          "id": "brun_lieferzeit",
+          "speakerId": "brun",
+          "text": "Um Punkt neun Uhr vierzig rollt die Kiste aus dem Hof. Kein Gramm zu spät – das hat mir das Wachssiegel der Abgesandten vom Haus Aurel befohlen.",
+          "choices": [
+            {
+              "id": "b_l_back",
+              "text": "Neun Uhr vierzig. Ich behalte mir diese vier Ziffern gut im Kopf.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "brun_gerettet_dialog": {
+          "id": "brun_gerettet_dialog",
+          "speakerId": "brun",
+          "tickCue": "lang",
+          "text": "Zahnrad noch mal… das Manometer steht ja wirklich fest auf Anschlag! Danke, {name}. Nimm mein Wissen über die Grauzinn-Kürzung und meinen heimlichen Eisenbügel.",
+          "choices": [
+            {
+              "id": "b_ger_next",
+              "text": "Du sollst nicht allein tragen, was der Zeitrat erzwungen hat.",
+              "effects": {
+                "grantFacts": ["F020", "F024"],
+                "setFlags": ["flag_brun_gerettet"]
+              },
+              "nextNodeId": "brun_buegel_rat"
+            }
+          ]
+        },
+        "brun_buegel_rat": {
+          "id": "brun_buegel_rat",
+          "speakerId": "brun",
+          "text": "Alleine tauscht dieser Bügel kein ganzes Kettenglied mehr vor sechs Uhr. Aber als Gegenlager oben in der Herzkammer hält mein reines Eisen, selbst wenn das Grauzinn stöhnt.",
+          "choices": [
+            {
+              "id": "b_br_end",
+              "text": "Das könnte uns heute das Leben retten.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "brun_ahnung": {
+          "id": "brun_ahnung",
+          "speakerId": "brun",
+          "tickCue": "lang",
+          "text": "Komisch… wenn ich deine Hände sehe, zuckt mir die Schulter – als hätte ich mich schon einmal im Rauch auf dich gestützt. Falls die Kette bricht, {name}: Meine Hand bleibt in deiner, bis der Schlag verklingt.",
+          "choices": [
+            { "id": "b_a_end", "text": "Wir halten das zusammen durch.", "nextNodeId": null }
+          ]
         }
       }
     },
+
     "dlg_pip": {
       "id": "dlg_pip",
       "npcId": "pip",
@@ -79,217 +175,517 @@
         "pip_start": {
           "id": "pip_start",
           "speakerId": "pip",
-          "text": "Morgen, {titel} {name}! Wollt Ihr einen Schluck Zitronentee? Der wärmt besser als die kalte Werkstattluft – und man sieht von hier aus alles, was durch die Gassen huscht!",
+          "tickCue": "kurz",
+          "text": "Morgen {titel} dein Vogel klackert schon wieder so hell hast du vielleicht ein Stück Zucker für echte Nachrichten",
           "choices": [
             {
-              "id": "p_ask_morgen",
-              "text": "Hast du vor Morgengrauen jemanden bei der Gießerei gesehen?",
-              "effects": { "grantFacts": ["fakt_bote_glasviertel"], "deltaTrust": { "pip": 1 } },
-              "nextNodeId": "pip_bote"
-            },
-            {
-              "id": "p_ask_tiefenkais",
-              "text": "Weißt du einen Schleichweg hinunter zu den Tiefenkais?",
-              "condition": { "requiresFacts": ["fakt_sabotage_netzwerk"] },
-              "lockedHint": "Verknüpfe zuerst die Spuren aus Gießerei und Gasse im Gedankenpalast.",
-              "effects": { "grantFacts": ["fakt_tiefenkais_weg"], "deltaTrust": { "pip": 1 } },
-              "nextNodeId": "pip_weg"
-            },
-            {
-              "id": "p_ask_uhr",
-              "text": "Wie geht es der Stadt heute deiner Meinung nach?",
-              "nextNodeId": "pip_stimmung"
-            },
-            { "id": "p_leave", "text": "Bis später, Pip.", "nextNodeId": null }
-          ]
-        },
-        "pip_bote": {
-          "id": "pip_bote",
-          "speakerId": "pip",
-          "text": "Und ob! Punkt halb sechs schlich ein Kerl in feiner Livree aus der Gießerei – weißes Wachssiegel am Gürtel, linkes Bein hinkte ein bisschen. Der roch nach teurem Lavendelwasser, völlig fehl am Platz zwischen den Schlacken!",
-          "choices": [
-            {
-              "id": "p_b_1",
-              "text": "Goldwert, Pip! Behalte das vorerst für dich.",
-              "nextNodeId": null
-            }
-          ]
-        },
-        "pip_weg": {
-          "id": "pip_weg",
-          "speakerId": "pip",
-          "text": "Klar doch! Hinter dem Dampfbrunnen gibt’s einen alten Lastenaufzug für Kohlensäcke. Wenn man die Kurbel zweimal rechts dreht, landet man direkt an Nebeldock 7. Aber passt auf die Piratin Nadia auf!",
-          "choices": [{ "id": "p_w_1", "text": "Ich danke dir, mein Junge.", "nextNodeId": null }]
-        },
-        "pip_stimmung": {
-          "id": "pip_stimmung",
-          "speakerId": "pip",
-          "text": "Komisch still, ehrlich gesagt. Selbst die Möwen schreien nicht mehr unter den Brücken. Und habt Ihr gemerkt, wie oft die Leute heute Wörter vergessen?",
-          "choices": [{ "id": "p_s_1", "text": "Das ist kein Zufall, Pip.", "nextNodeId": null }]
-        }
-      }
-    },
-    "dlg_jelena": {
-      "id": "dlg_jelena",
-      "npcId": "jelena",
-      "entryNodes": ["jelena_start"],
-      "nodes": {
-        "jelena_start": {
-          "id": "jelena_start",
-          "speakerId": "jelena",
-          "text": "Post geht raus, Post geht rein, und dazwischen fragen alle nach Verspätungen. Wenn’s um deine gesprungene Uhr geht, {name}: Ich reparier keine Federn, ich trag nur Papier.",
-          "choices": [
-            {
-              "id": "j_glasviertel",
-              "text": "Ich muss ins Glasviertel. Kannst du mir einen Kurier-Passierschein ausstellen?",
-              "condition": { "requiresFacts": ["fakt_sabotage_netzwerk"] },
-              "lockedHint": "Finde zuerst im Gedankenpalast heraus, warum du ins Glasviertel musst.",
+              "id": "p_zucker_bote",
+              "text": "Hier, nimm Mathildes Kümmelgebäck. Was hast du vor Morgengrauen gesehen?",
               "effects": {
-                "grantFacts": ["fakt_passierschein_glasviertel"],
-                "deltaTrust": { "jelena": 1 }
+                "grantFacts": ["F007", "F012"],
+                "deltaTrust": { "pip": 2 }
               },
-              "nextNodeId": "jelena_pass"
+              "nextNodeId": "pip_graue_livree"
             },
             {
-              "id": "j_observatorium",
-              "text": "Jelena, ich kenne nun das Geheimnis des Rates. Hilfst du mir auch hinauf zum Observatorium?",
-              "condition": { "requiresFacts": ["fakt_evakuierung_rat"] },
+              "id": "p_schacht_frage",
+              "text": "Wenn mich die Wachen nicht rauf lassen – kennst du nicht einen Weg ins Glasviertel oder ins Rohrwerk?",
+              "condition": { "minTrust": { "pip": 2 } },
+              "lockedHint": "Höre Pip zuerst freundlich zu und schenk ihm Vertrauen.",
               "effects": {
-                "grantFacts": ["fakt_observatorium_einladung"],
-                "deltaTrust": { "jelena": 1 }
+                "grantFacts": ["F016", "F017"]
               },
-              "nextNodeId": "jelena_obs"
+              "nextNodeId": "pip_schmuggelpfad"
             },
             {
-              "id": "j_tiefenkais",
-              "text": "Kennst du einen sicheren Abstieg zu Nebeldock 7?",
-              "effects": { "grantFacts": ["fakt_tiefenkais_weg"] },
-              "nextNodeId": "jelena_dock"
+              "id": "p_uhrwerk_pfad",
+              "text": "Ich muss heute unbedingt weiter hinauf bis ins Uhrwerk, Pip. Führt dein Rohr so hoch?",
+              "condition": { "requiresFacts": ["F017"], "minTrust": { "pip": 3 } },
+              "lockedHint": "Kenne zuerst Pips Schmuggelrohr und vertraue dem Jungen (Stufe 3).",
+              "effects": {
+                "grantFacts": ["F032"],
+                "deltaTrust": { "pip": 1 }
+              },
+              "nextNodeId": "pip_uhrwerk_schacht"
             },
-            { "id": "j_leave", "text": "Gute Schicht noch, Jelena.", "nextNodeId": null }
+            {
+              "id": "p_ahnung_call",
+              "text": "Du ziehst dir gar keine Angst ein, Kleiner. Aber mir kommt es auch seltsam bekannt vor.",
+              "condition": { "minTrust": { "pip": 1 } },
+              "nextNodeId": "pip_ahnung"
+            },
+            {
+              "id": "p_leave",
+              "text": "Pass gut auf dich auf auf den Steinen, Pip.",
+              "nextNodeId": null
+            }
           ]
         },
-        "jelena_pass": {
-          "id": "jelena_pass",
-          "speakerId": "jelena",
-          "text": "Weißes Wachssiegel, hm? Die feinen Herren schicken also Nachtboten in unsere Gassen. Na schön – hier ist ein gestempelter Ersatz-Passierschein. Stell mich bloß nicht vor Gericht, falls dich jemand fragt.",
+        "pip_graue_livree": {
+          "id": "pip_graue_livree",
+          "speakerId": "pip",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "Seine Worte fallen ohne Punkt und Komma, doch die Erinnerung an die graue Livree stimmt genau."
+          },
+          "text": "Heute früh um halb sechs lief einer in grauer Livree mit rotem Siegel hinterm Brunnen durch direkt zur Kettenhalle und übrigens du ziehst die Schultern genau wie die Frau die früher manchmal allein am Pendelturm stand",
           "choices": [
-            { "id": "j_p_1", "text": "Du hörst kein Wort von mir. Danke!", "nextNodeId": null }
+            {
+              "id": "p_gl_more",
+              "text": "Welche Frau am Pendelturm meinst du, Pip?",
+              "effects": { "deltaTrust": { "pip": 1 } },
+              "nextNodeId": "pip_frau_im_turm"
+            },
+            { "id": "p_gl_bye", "text": "Danke für die scharfen Augen, Pip.", "nextNodeId": null }
           ]
         },
-        "jelena_obs": {
-          "id": "jelena_obs",
-          "speakerId": "jelena",
-          "text": "Eine private Luftbarke um 17:50? Typisch für diese Bande! Nimm meine gestempelte Kurier-Einladung für die Astrolabium-Kuppel. Prof. Voss nimmt Post immer ohne Fragen an.",
-          "choices": [{ "id": "j_o_1", "text": "Perfekt, danke dir.", "nextNodeId": null }]
+        "pip_frau_im_turm": {
+          "id": "pip_frau_im_turm",
+          "speakerId": "pip",
+          "text": "Weiß nicht ich vergesse immer die Hälfte von gestern obwohl doch erst heute Morgen war aber wenn die Glocke läutet halt ich die Ohren zu und sing so laut ich kann",
+          "choices": [
+            {
+              "id": "p_ft_end",
+              "text": "Sing weiter, wenn du willst. Ich hör dich auch oben noch.",
+              "nextNodeId": null
+            }
+          ]
         },
-        "jelena_dock": {
-          "id": "jelena_dock",
-          "speakerId": "jelena",
-          "text": "Nimm die alte Wartungsleiter hinter dem Kesselhaus. Wenn unten jemand brüllt, ruf einfach ‚Schmugglerpost‘ – dann lassen dich Nadias Leute leben.",
-          "choices": [{ "id": "j_d_1", "text": "Gut zu wissen.", "nextNodeId": null }]
+        "pip_schmuggelpfad": {
+          "id": "pip_schmuggelpfad",
+          "speakerId": "pip",
+          "text": "Wenn du bei Grau nicht durchkommst sag es mir ich kenne jedes Dampfrohr neben der Rampe damit schlüpfst du ungesehen hinauf ins Glasviertel",
+          "choices": [
+            {
+              "id": "p_sp_end",
+              "text": "Das merke ich mir. Bleib aus den heißen Schächten heraus.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "pip_uhrwerk_schacht": {
+          "id": "pip_uhrwerk_schacht",
+          "speakerId": "pip",
+          "text": "Klar für dich zeig ich dir sogar die alte Wartungsklappe bis hoch in die Vorhalle vom Uhrwerk die feinen Leute riechen nur nach Zimt und altem Angstschweiß die merken mich nie",
+          "choices": [
+            {
+              "id": "p_up_end",
+              "text": "Du bist ein besserer Späher als die halbe Stadtwache, Pip.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "pip_ahnung": {
+          "id": "pip_ahnung",
+          "speakerId": "pip",
+          "text": "Manchmal träum ich dass wir beide schon tausendmal am selben Brunnen standen wenn du rufst renn ich los noch bevor du ausgesprochen hast",
+          "choices": [{ "id": "p_ah_end", "text": "Gut zu wissen, Kleiner.", "nextNodeId": null }]
         }
       }
     },
-    "dlg_bramm": {
-      "id": "dlg_bramm",
-      "npcId": "bramm",
-      "entryNodes": ["bramm_start"],
+
+    "dlg_mathilde": {
+      "id": "dlg_mathilde",
+      "npcId": "mathilde",
+      "entryNodes": ["mathilde_start"],
       "nodes": {
-        "bramm_start": {
-          "id": "bramm_start",
-          "speakerId": "bramm",
-          "text": "Oh! Verzeihung, ich habe Sie durch die obere Linse für einen Messingpfosten gehalten. Guten Tag, {titel}! Suchen Sie alte Pläne oder suchen die Pläne etwa Sie?",
+        "mathilde_start": {
+          "id": "mathilde_start",
+          "speakerId": "mathilde",
+          "tickCue": "lang",
+          "text": "Setz dich, Kind, du siehst aus wie Teig, der nicht aufgegangen ist. Nimm ein Kümmelbrötchen – das Gespräch geht mit leerem Magen nur halb so gut.",
           "choices": [
             {
-              "id": "b_skizze",
-              "text": "Archivar, kennt Ihr Entwürfe eines zwölften Zahns am Chronarchen?",
-              "condition": { "requiresFacts": ["fakt_zwoelfter_zahn"] },
-              "lockedHint": "Untersuche zuerst deine Taschenuhr unter der Lupe.",
-              "effects": { "grantFacts": ["fakt_alte_skizze"], "deltaTrust": { "bramm": 1 } },
-              "nextNodeId": "bramm_enthuellung"
+              "id": "m_ask_hintergang",
+              "text": "Wenn bei Brun in Z03 die Luft brennt – kommst du dann von hinten heran?",
+              "effects": {
+                "grantFacts": ["F008"],
+                "deltaTrust": { "mathilde": 1 }
+              },
+              "nextNodeId": "mathilde_hintergang"
             },
             {
-              "id": "b_talk",
-              "text": "Warum hütet Ihr diese verstaubten Rollen eigentlich so eisern?",
-              "nextNodeId": "bramm_philosophie"
+              "id": "m_ask_vesper",
+              "text": "Ist dir heute früh schon jemand Ungewöhnliches vor dem Laden aufgefallen?",
+              "effects": {
+                "grantFacts": ["F023"],
+                "deltaTrust": { "mathilde": 1 }
+              },
+              "nextNodeId": "mathilde_geruecht"
             },
-            { "id": "b_leave", "text": "Ich lasse Euch weiterforschen.", "nextNodeId": null }
+            {
+              "id": "m_ask_ruhe",
+              "text": "Manchmal möchte man am liebsten einfach unter der Decke bleiben und nicht aufstehen.",
+              "effects": {
+                "grantFacts": ["F093"]
+              },
+              "nextNodeId": "mathilde_ruhe"
+            },
+            {
+              "id": "m_ahnung_call",
+              "text": "Dein Tee schmeckt genauso wie an dem Tag, an dem alles angefangen hat.",
+              "condition": { "minTrust": { "mathilde": 2 } },
+              "nextNodeId": "mathilde_ahnung"
+            },
+            { "id": "m_bye", "text": "Danke für die Wärme, Mathilde.", "nextNodeId": null }
           ]
         },
-        "bramm_enthuellung": {
-          "id": "bramm_enthuellung",
-          "speakerId": "bramm",
-          "text": "Das zwölfte Zahnrad! Sehen Sie hier – diese vergilbte Ur-Skizze trug schon immer dieselbe feine Ziffernschrift wie Ihre heutigen Werkstattnotizen! Merkwürdig, nicht wahr? Als hätten Sie den Chronarchen selbst gezeichnet, lange bevor wir alle geboren wurden...",
+        "mathilde_hintergang": {
+          "id": "mathilde_hintergang",
+          "speakerId": "mathilde",
+          "text": "Mein versteckter Hintergang unter dem Dampfrohr bleibt heute entriegelt, falls die Luft im Schacht dick wird. Niemand soll in meiner Nachbarschaft im Rauch bleiben.",
           "choices": [
             {
-              "id": "b_e_1",
-              "text": "Meine eigene Handschrift... Wie ist das möglich?",
+              "id": "m_h_end",
+              "text": "Damit rettest du mehr Menschen, als du ahnst.",
               "nextNodeId": null
             }
           ]
         },
-        "bramm_philosophie": {
-          "id": "bramm_philosophie",
-          "speakerId": "bramm",
-          "text": "Weil Papier manchmal treuer ist als das menschliche Gehirn, mein Freund. Heutzutage vergisst man ja schon bis zum Abend, was man zum Frühstück gegessen hat.",
-          "choices": [{ "id": "b_p_1", "text": "Wie wahr, Herr Archivar.", "nextNodeId": null }]
+        "mathilde_geruecht": {
+          "id": "mathilde_geruecht",
+          "speakerId": "mathilde",
+          "innerVoice": {
+            "voice": "Trotz",
+            "text": "Kein Zufall, dass ausgerechnet Anselm Vesper um halb sechs morgens vor deiner Haustür steht."
+          },
+          "text": "Die Gräfin kauft für drei Paläste Marzipan, während an Bruns Ofen der Ruß fällt. Und Herr Vesper war heute früh schon um halb sechs an deiner Ecke – freundlich wie ein Feiertag. Das macht mich immer misstrauisch.",
+          "choices": [
+            { "id": "m_g_end", "text": "Mir macht das inzwischen auch Sorge.", "nextNodeId": null }
+          ]
+        },
+        "mathilde_ruhe": {
+          "id": "mathilde_ruhe",
+          "speakerId": "mathilde",
+          "text": "Dann zieh dir ruhig einmal die Decke über die Ohren, {name}. Manchmal lernt selbst der lauteste Tag Geduld, wenn jemand in seinem Bett liegen bleibt und ‚morgen‘ sagt.",
+          "choices": [{ "id": "m_r_end", "text": "Ein tröstlicher Gedanke.", "nextNodeId": null }]
+        },
+        "mathilde_ahnung": {
+          "id": "mathilde_ahnung",
+          "speakerId": "mathilde",
+          "text": "Ich hab dir instinktiv ein zweites Brot zurückgelegt, frag mich nicht warum. Wenn der Ofen auskühlt, bleibst du mir als einzige Gewissheit, Kind.",
+          "choices": [{ "id": "m_a_end", "text": "Bis heute Abend, Mathilde.", "nextNodeId": null }]
         }
       }
     },
-    "dlg_dorn": {
-      "id": "dlg_dorn",
-      "npcId": "dorn",
-      "entryNodes": ["dorn_start"],
+
+    "dlg_fenn": {
+      "id": "dlg_fenn",
+      "npcId": "fenn",
+      "entryNodes": ["fenn_start"],
       "nodes": {
-        "dorn_start": {
-          "id": "dorn_start",
-          "speakerId": "dorn",
-          "text": "Ein Handwerker aus den Gassen im Glasviertel? Nun, solange Sie nicht an die Kristallscheiben klopfen, sei Ihnen ein kurzer Blick gestattet.",
+        "fenn_start": {
+          "id": "fenn_start",
+          "speakerId": "fenn",
+          "tickCue": "kurz",
+          "text": "Ah, {fullname}… Bitte erschrecken Sie mich nicht so zwischen den Fläschchen. Nur Weißmeer-Salz und Kamille, ganz gewöhnliche Beruhigungsmittel, keine Hirngespinste!",
           "choices": [
             {
-              "id": "d_barke",
-              "text": "Ratsherr, ich weiß von der ‚Albatros‘ um 17:50 – und vom weißen Wachssiegel.",
-              "condition": { "requiresFacts": ["fakt_evakuierung_rat", "fakt_sabotage_netzwerk"] },
-              "effects": { "deltaTrust": { "dorn": -1 }, "setFlags": ["flag_dorn_konfrontiert"] },
-              "nextNodeId": "dorn_ausrede"
+              "id": "f_ask_traum",
+              "text": "Ihre Hände zittern, Doktor. Träumen Sie nachts auch vom Fallen ins Weißmeer?",
+              "effects": {
+                "grantFacts": ["F009", "F018"],
+                "deltaTrust": { "fenn": 1 }
+              },
+              "nextNodeId": "fenn_ankerwasser"
             },
             {
-              "id": "d_lukas",
-              "text": "Warum zwingen Sie Lukas Winter im Observatorium, seine Zahlen zu schönen?",
-              "condition": { "requiresFlags": ["flag_lukas_gestanden"] },
-              "effects": { "setFlags": ["flag_dorn_erpresser_enttarnt"] },
-              "nextNodeId": "dorn_kalt"
+              "id": "f_ask_puls",
+              "text": "Messen Sie meinen Puls, Fenn. Irgendetwas verändert sich in mir mit jedem Tag.",
+              "effects": {
+                "grantFacts": ["F057", "F011"],
+                "deltaTrust": { "fenn": 1 }
+              },
+              "nextNodeId": "fenn_waerme"
             },
             {
-              "id": "d_leave",
-              "text": "Guten Tag, Ratsherr.",
+              "id": "f_ahnung_call",
+              "text": "Wir müssen nicht vor unseren eigenen Erinnerungen fliehen.",
+              "condition": { "minTrust": { "fenn": 1 } },
+              "nextNodeId": "fenn_ahnung"
+            },
+            { "id": "f_bye", "text": "Entschuldigen Sie die Störung.", "nextNodeId": null }
+          ]
+        },
+        "fenn_ankerwasser": {
+          "id": "fenn_ankerwasser",
+          "speakerId": "fenn",
+          "text": "Leise… bitte! Jeder Tag fühlt sich an wie eine schlecht geölte Wiederholung, und um sechs Uhr morgens brennen mir die Schläfen vom Sturz. Mein Ankerwasser aus Weißmeer-Salz bindet zumindest flüchtige Gedanken fest.",
+          "choices": [
+            {
+              "id": "f_aw_probe",
+              "text": "Geben Sie mir eine kleine Phiole davon für den Abend.",
+              "condition": { "requiresFacts": ["F004"] },
+              "effects": {
+                "anchorFacts": ["F004"],
+                "deltaTrust": { "fenn": 1 }
+              },
+              "nextNodeId": null
+            },
+            {
+              "id": "f_aw_end",
+              "text": "Das Rezept bewahre ich gut im Gedächtnis.",
               "nextNodeId": null
             }
           ]
         },
-        "dorn_ausrede": {
-          "id": "dorn_ausrede",
-          "speakerId": "dorn",
-          "text": "Vorsichtsmaßnahmen für die Kontinuität der Regierung sind kein Verbrechen! Sollte die Stadt jemals sinken – rein hypothetisch, versteht sich – braucht Meridian Führung. Und was dieses Siegel angeht: Vielleicht sollte man sich nicht in Dinge mischen, die über Zahnräder hinausgehen.",
+        "fenn_waerme": {
+          "id": "fenn_waerme",
+          "speakerId": "fenn",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "Dein Ruhepuls sinkt – jede verblasste Erinnerung nimmt ein Stück eigene Körperwärme mit."
+          },
+          "text": "Seltsam… Ihr Puls schlägt kälter als neulich. Etwas Warmes verlässt Sie jede Nacht, {name}, als würden Sie innerlich ausbrennen. Und dabei erinnere ich mich vage, wie Sie einst im Geheimen eine ‚Uhr für die Ewigkeit‘ berechneten…",
           "choices": [
             {
-              "id": "d_a_1",
-              "text": "Die Bürger werden das nicht ewig schlucken.",
+              "id": "f_w_end",
+              "text": "Eine Uhr für die Ewigkeit? Das wird mir noch wichtig werden.",
               "nextNodeId": null
             }
           ]
         },
-        "dorn_kalt": {
-          "id": "dorn_kalt",
-          "speakerId": "dorn",
-          "text": "Der junge Winter hat Nerven aus Seide. Wenn Panik ausbricht, brennt das Glasviertel bis zum Mittag. Ich bewahre Ordnung – egal, was ein paar Uhrmacher flüstern.",
+        "fenn_ahnung": {
+          "id": "fenn_ahnung",
+          "speakerId": "fenn",
+          "text": "Manchmal sehe ich Sie im Laden stehen und bin sicher, ich hätte Ihnen genau dieses Rezeptbuch schon tausendmal hingehalten.",
           "choices": [
-            { "id": "d_k_1", "text": "Ordnung auf Kosten aller anderen.", "nextNodeId": null }
+            { "id": "f_ah_end", "text": "Passen Sie auf sich auf, Doktor.", "nextNodeId": null }
           ]
         }
       }
     },
+
+    "dlg_grau": {
+      "id": "dlg_grau",
+      "npcId": "grau",
+      "entryNodes": ["grau_start"],
+      "nodes": {
+        "grau_start": {
+          "id": "grau_start",
+          "speakerId": "grau",
+          "tickCue": "kurz",
+          "text": "Halt, {titel}. Zugang zur Seilbahn ins Glasviertel nur mit gestempeltem Passierschein. Dienstvorschrift ist Dienstvorschrift.",
+          "choices": [
+            {
+              "id": "g_ask_befehl",
+              "text": "Auf Ihrem eigenen Marschbefehl fehlt das rote Entlastungssiegel, Wachtmeister.",
+              "effects": {
+                "grantFacts": ["F010", "F021"],
+                "deltaTrust": { "grau": 1 }
+              },
+              "nextNodeId": "grau_vorschrift"
+            },
+            {
+              "id": "g_show_s01",
+              "text": "Die Kielkette ist in akuter Gefahr: Bruns Siebtes Glied enthält sprödes Grauzinn (S01).",
+              "condition": { "requiresFacts": ["F094"] },
+              "lockedHint": "Verknüpfe im Gedankenpalast zuerst 09:40 und Grauzinn zu Schluss S01.",
+              "effects": {
+                "grantFacts": ["F016", "F092"],
+                "deltaTrust": { "grau": 2 }
+              },
+              "nextNodeId": "grau_passierschein"
+            },
+            {
+              "id": "g_ahnung_call",
+              "text": "Sie tun Ihre Pflicht, Grau. Aber tief drin wissen Sie, dass oben etwas nicht stimmt.",
+              "condition": { "minTrust": { "grau": 1 } },
+              "nextNodeId": "grau_ahnung"
+            },
+            { "id": "g_bye", "text": "Ich kehre mit harten Beweisen zurück.", "nextNodeId": null }
+          ]
+        },
+        "grau_vorschrift": {
+          "id": "grau_vorschrift",
+          "speakerId": "grau",
+          "innerVoice": {
+            "voice": "Präzision",
+            "text": "Kein schlechter Mensch – nur ein Beamter, der ohne Gegenzeichnung den Boden unter den Füßen verliert."
+          },
+          "text": "Ich verwalte das hier nur. Aber zwölf Tonnen Glockenerz an Kai 3 ohne jeden Wiegezettel des Zollamts… Das stinkt bis in mein Wachbuch. Ohne stichhaltigen Beweis darf ich dennoch niemanden hinauf lassen.",
+          "choices": [
+            {
+              "id": "g_v_end",
+              "text": "Bald liefere ich Ihnen einen Grund für Ihre Akte.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "grau_passierschein": {
+          "id": "grau_passierschein",
+          "speakerId": "grau",
+          "tickCue": "lang",
+          "text": "Grauzinn im Siebten Glied… dann liegt das Blut bald auf unseren Straßen, während oben Champagner fließt! Hier ist der Wartungspass ins Glasviertel – und ich vermerke Bruns Unschuld amtlich in meinem Buch.",
+          "choices": [
+            {
+              "id": "g_p_end",
+              "text": "Danke, Wachtmeister. Bleiben Sie im Dienst wachsam.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "grau_ahnung": {
+          "id": "grau_ahnung",
+          "speakerId": "grau",
+          "text": "Seltsam… mein Federhalter zieht manchmal schon Ihren Namen auf den Passierschein, bevor ich Sie überhaupt gesehen habe.",
+          "choices": [{ "id": "g_a_end", "text": "Bis bald, Wachtmeister.", "nextNodeId": null }]
+        }
+      }
+    },
+
+    "dlg_seraphine": {
+      "id": "dlg_seraphine",
+      "npcId": "seraphine",
+      "entryNodes": ["seraphine_start"],
+      "nodes": {
+        "seraphine_start": {
+          "id": "seraphine_start",
+          "speakerId": "seraphine",
+          "tickCue": "kurz",
+          "text": "Eine ehemalige Uhrmacherin aus den unteren Gassen auf unserem Fest? Halten Sie Abstand vom Kristall, {fullname}. Man hat Sie vor drei Jahren aus gutem Grund entlassen.",
+          "choices": [
+            {
+              "id": "s_ask_etat",
+              "text": "Im Hauptbuch der Glashalle fehlen viertausend Goldkronen für die Wartung der Kielketten.",
+              "condition": { "requiresFacts": ["F025"] },
+              "lockedHint": "Prüfe zuerst das Hauptbuch in der Glashalle (G01).",
+              "effects": {
+                "grantFacts": ["F035", "F036"],
+                "deltaTrust": { "seraphine": 1 }
+              },
+              "nextNodeId": "seraphine_stolz"
+            },
+            {
+              "id": "s_confront_prisma",
+              "text": "Das Südglas hat Ihre farblose Tinte enthüllt: Alles Geld floss in das Jubiläum und an Kai 3.",
+              "condition": { "requiresFacts": ["F026"] },
+              "lockedHint": "Führe zuerst den Prismen-Trick nach 14:00 Uhr in der Glashalle durch.",
+              "effects": {
+                "deltaTrust": { "seraphine": 1 }
+              },
+              "nextNodeId": "seraphine_bruch"
+            },
+            {
+              "id": "s_ahnung_call",
+              "text": "Sie fürchten den Verlust Ihres Namens mehr als das Meer darunter, Gräfin.",
+              "condition": { "minTrust": { "seraphine": 1 } },
+              "nextNodeId": "seraphine_ahnung"
+            },
+            { "id": "s_bye", "text": "Ich lasse Sie Ihren Kandelabern.", "nextNodeId": null }
+          ]
+        },
+        "seraphine_stolz": {
+          "id": "seraphine_stolz",
+          "speakerId": "seraphine",
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "Hinter dem kalten Samt zittert die Angst vor einem verpfändeten Wappen."
+          },
+          "text": "Sie verstehen nichts von Staatsschuld! Ohne dieses Jubiläum platzen heute Abend sämtliche Kredite des Hauses Aurel. Und auf der Spiegelbrücke flüstert man schon laut genug, man dürfe den alten Uhrmacher nicht zu nah an das Zifferblatt lassen.",
+          "choices": [
+            {
+              "id": "s_st_end",
+              "text": "Eitelkeit ersetzt keine tragenden Ketten, Gräfin.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "seraphine_bruch": {
+          "id": "seraphine_bruch",
+          "speakerId": "seraphine",
+          "text": "Senken Sie die Stimme! Vesper selbst versicherte mir, bis sechs Uhr halte jede Kette. Wenn Sie fallen, fallen wir beide – also wagen Sie keinen Skandal vor dem Ball.",
+          "choices": [
+            {
+              "id": "s_br_end",
+              "text": "Ich decke die Wahrheit nicht mit Samt zu.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "seraphine_ahnung": {
+          "id": "seraphine_ahnung",
+          "speakerId": "seraphine",
+          "text": "Eigenartig… ich habe das Gefühl, genau dieser kalte Blick von Ihnen hätte mich schon öfter vor dem Spiegel beschämt.",
+          "choices": [{ "id": "s_a_end", "text": "Guten Abend, Gräfin.", "nextNodeId": null }]
+        }
+      }
+    },
+
+    "dlg_casimir": {
+      "id": "dlg_casimir",
+      "npcId": "casimir",
+      "entryNodes": ["casimir_start"],
+      "nodes": {
+        "casimir_start": {
+          "id": "casimir_start",
+          "speakerId": "casimir",
+          "text": "Auf eine gute Aussicht vom Abgrund, {titel}! Mein Glas ist halbleer, meine liebe Tante zählt goldene Löffel, und mein Kredit im Pfandhaus steht bei dreihundert Kronen. Was führt Vernunft an einen Spieltisch?",
+          "choices": [
+            {
+              "id": "ca_ask_schuldschein",
+              "text": "Pell unten an den Kais hortet Erinnerungen statt Münzen. Könnte mir dein Stempel dort helfen?",
+              "effects": {
+                "grantFacts": ["F027"],
+                "deltaTrust": { "casimir": 1 }
+              },
+              "nextNodeId": "casimir_schuldschein"
+            },
+            {
+              "id": "ca_listen_heart",
+              "text": "Warum trinkst du gegen deine eigene Familie an, Casimir? Du wirkst nicht so oberflächlich.",
+              "effects": {
+                "deltaTrust": { "casimir": 2 },
+                "grantFacts": ["F037"]
+              },
+              "nextNodeId": "casimir_ehrlich"
+            },
+            {
+              "id": "ca_ahnung_call",
+              "text": "Du lachst laut, damit niemand sieht, wie kalt dir unter der Maske ist.",
+              "condition": { "minTrust": { "casimir": 1 } },
+              "nextNodeId": "casimir_ahnung"
+            },
+            { "id": "ca_bye", "text": "Bis später auf dem Ball, Lord Casimir.", "nextNodeId": null }
+          ]
+        },
+        "casimir_schuldschein": {
+          "id": "casimir_schuldschein",
+          "speakerId": "casimir",
+          "text": "Hier, nimm meinen gestempelten Schuldschein für Pell. Vielleicht löst dieses Papier bei dem alten Geizhals endlich eine ehrliche Schublade.",
+          "choices": [
+            {
+              "id": "ca_sc_end",
+              "text": "Damit öffnest du mir an den Kais manche Tür. Danke.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "casimir_ehrlich": {
+          "id": "casimir_ehrlich",
+          "speakerId": "casimir",
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "Wenn er den Spott fallen lässt, bleibt ein Mann, der sich nach echter Würde sehnt."
+          },
+          "text": "Weißt du… wenn heute Abend tatsächlich ein Boot ablegt, will ich keinem Kind und keiner Bäckerin den Platz stehlen. Ich bleibe lieber stehen, wenn es darauf ankommt.",
+          "choices": [
+            {
+              "id": "ca_eh_end",
+              "text": "Das vergesse ich dir nicht, Casimir.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "casimir_ahnung": {
+          "id": "casimir_ahnung",
+          "speakerId": "casimir",
+          "text": "Seltsam… ich habe plötzlich das Gefühl, du wärst der einzige Mensch im Viertel, bei dem ich meinen Witz nicht als Rüstung brauche.",
+          "choices": [{ "id": "ca_ah_end", "text": "Dann leg ihn ruhig ab.", "nextNodeId": null }]
+        }
+      }
+    },
+
     "dlg_isolde": {
       "id": "dlg_isolde",
       "npcId": "isolde",
@@ -298,114 +694,279 @@
         "isolde_start": {
           "id": "isolde_start",
           "speakerId": "isolde",
-          "text": "Bleiben Sie einen Moment im Licht stehen... Verzeihen Sie. Ihr Profil erinnert mich auf eine schmerzhafte Weise an jemanden, der vor langer Zeit einen Himmel aus Messing gebaut hat.",
+          "tickCue": "kurz",
+          "text": "Eine Maske wählt man nicht nach der Farbe, {name} – sondern danach, wen man heute Abend hinter sich lassen will.",
           "choices": [
             {
-              "id": "i_portraet",
-              "text": "Gräfin, ich habe das verhüllte Porträt gesehen. Wer war Ihr ‚Erster Konstrukteur‘?",
-              "condition": { "requiresFacts": ["fakt_portraet_glasviertel"] },
-              "lockedHint": "Sieh dich zuerst genau im Salon der Gräfin um.",
+              "id": "is_ask_rabenfrau",
+              "text": "Man sagt, nur eine deiner Masken öffnet nach zwei Uhr das innere Ratskabinett.",
               "effects": {
-                "grantFacts": ["fakt_isolde_brief", "fakt_observatorium_einladung"],
-                "deltaTrust": { "isolde": 2 }
+                "grantFacts": ["F028", "F029", "F038"],
+                "deltaTrust": { "isolde": 1 }
               },
-              "nextNodeId": "isolde_brief_szene"
+              "nextNodeId": "isolde_maske"
             },
             {
-              "id": "i_selbst",
-              "text": "Isolde – ich bin es. Ich habe den Chronarchen gebaut und mich selbst vergessen.",
-              "condition": { "requiresFacts": ["fakt_selbst_konstrukteur"] },
-              "effects": { "deltaTrust": { "isolde": 2 }, "setFlags": ["flag_isolde_verbuendet"] },
-              "nextNodeId": "isolde_wiedererkennen"
+              "id": "is_ask_kais",
+              "text": "Wohin verschwinden deine Akten über abgezapfte Erinnerungen?",
+              "condition": { "minTrust": { "isolde": 1 } },
+              "effects": {
+                "grantFacts": ["F044"],
+                "deltaTrust": { "isolde": 1 }
+              },
+              "nextNodeId": "isolde_pell"
             },
-            { "id": "i_leave", "text": "Auf bald, Gräfin.", "nextNodeId": null }
+            {
+              "id": "is_ahnung_call",
+              "text": "Deine Schubladen schützen mich seit Langem ohne Auftrag, Isolde.",
+              "condition": { "minTrust": { "isolde": 1 } },
+              "nextNodeId": "isolde_ahnung"
+            },
+            { "id": "is_bye", "text": "Wir sehen uns zwischen den Vorhängen.", "nextNodeId": null }
           ]
         },
-        "isolde_brief_szene": {
-          "id": "isolde_brief_szene",
+        "isolde_maske": {
+          "id": "isolde_maske",
           "speakerId": "isolde",
-          "text": "Jemand, der sagte: ‚Wenn wir fallen, Isolde, dann wenigstens gemeinsam.‘ Nehmen Sie diesen ungesiegelten Brief – und meine Empfehlung für das Observatorium. Vielleicht finden Sie dort oben das Stück Erinnerung, das auch mir fehlt.",
-          "choices": [{ "id": "i_bs_1", "text": "Ich danke Euch von Herzen.", "nextNodeId": null }]
-        },
-        "isolde_wiedererkennen": {
-          "id": "isolde_wiedererkennen",
-          "speakerId": "isolde",
-          "text": "Also waren meine Träume kein Fieber... {name}! Wenn Sie einen Weg finden, das Werk zu öffnen, ohne dass Meridian stürzt, stehe ich mit meinem ganzen Haus hinter Ihnen.",
+          "text": "Nimm die schwarze Rabenfrau-Maske. Am Hinterzimmer des Ballsaals flüsterst du genau zwei Worte: ‚Dritter Takt‘. Über dich liegt übrigens kein Steckbrief bei mir – nur drei unfertige Skizzen ohne Namen.",
           "choices": [
-            { "id": "i_w_1", "text": "Diesmal halte ich mein Versprechen.", "nextNodeId": null }
+            {
+              "id": "is_m_end",
+              "text": "Rabenfrau und ‚Dritter Takt‘ ab 14:00 Uhr. Verstanden.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "isolde_pell": {
+          "id": "isolde_pell",
+          "speakerId": "isolde",
+          "text": "Unten in den Tiefenkais kauft Mordecai Pell sogar abgelaufene Erinnerungen in Glas. Als Auftraggeber steht in seinen Schattenbüchern immer derselbe ‚feine Mantel aus dem Turm‘.",
+          "choices": [
+            {
+              "id": "is_p_end",
+              "text": "Diesen Mantel werde ich genau mustern.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "isolde_ahnung": {
+          "id": "isolde_ahnung",
+          "speakerId": "isolde",
+          "text": "Ich verkaufe Geheimnisse an jeden – nur bei dir weiß mein Herz seltsamerweise schon vorher, dass ich schweigen muss.",
+          "choices": [
+            {
+              "id": "is_ah_end",
+              "text": "Manche Schulden bezahlt man nicht mit Gold.",
+              "nextNodeId": null
+            }
           ]
         }
       }
     },
-    "dlg_cassian": {
-      "id": "dlg_cassian",
-      "npcId": "cassian",
-      "entryNodes": ["cassian_start"],
+
+    "dlg_cato": {
+      "id": "dlg_cato",
+      "npcId": "cato",
+      "entryNodes": ["cato_vorhalle", "cato_start"],
       "nodes": {
-        "cassian_start": {
-          "id": "cassian_start",
-          "speakerId": "cassian",
-          "text": "Eine Bühne ohne Publikum ist eine Tragödie – und ein Maskenball ohne Spione wäre geradezu unhöflich! Was darf ich für unsere {alte_r} Uhrmacherseele einfädeln?",
+        "cato_vorhalle": {
+          "id": "cato_vorhalle",
+          "speakerId": "cato",
+          "condition": { "timeRange": [960, 1080] },
+          "tickCue": "melodie",
+          "text": "Ich stehe hier oben mit drei geeichten Stimmgabeln bereit, {name}. Mein Flügel reicht bis in die Kathedrale – gib mir nur Prof. Eddas Zahlen.",
           "choices": [
             {
-              "id": "c_password",
-              "text": "Welches Losungswort flüstern Dorns Vertraute hinter ihren Masken?",
-              "condition": { "timeRange": [840, 1080] },
-              "lockedHint": "Komm wieder, sobald ab 14:00 der Maskenball begonnen hat.",
+              "id": "ct_prepare_gegenton",
+              "text": "Eddas Resonanz-Gleichung ist fertig. Bereite deinen Gegenakkord für exakt sechs Uhr vor!",
+              "condition": { "requiresFacts": ["F085", "F042"] },
+              "lockedHint": "Hole zuerst Eddas fertige Dämpfer-Gleichung (F085) und Catos Partitur (F042).",
               "effects": {
-                "grantFacts": ["fakt_maskenball_gefluester"],
-                "deltaTrust": { "cassian": 1 }
+                "setFlags": ["flag_gegenton_bereit"],
+                "deltaTrust": { "cato": 2 },
+                "journalNote": "Cato Lindqvist stimmt die drei Stimmgabeln auf den exakten Gegenakkord zur Jubiläumsglocke."
               },
-              "nextNodeId": "cassian_losung"
+              "nextNodeId": "cato_bereit"
             },
             {
-              "id": "c_flucht",
-              "text": "Wohin will der Rat um 17:50 eigentlich fliehen?",
-              "effects": { "grantFacts": ["fakt_evakuierung_rat"], "deltaTrust": { "cassian": 1 } },
-              "nextNodeId": "cassian_barke"
+              "id": "ct_vh_talk",
+              "text": "Wie klingt der Turm heute Abend?",
+              "effects": {
+                "grantFacts": ["F040", "F042"]
+              },
+              "nextNodeId": "cato_grundton"
             },
-            { "id": "c_leave", "text": "Viel Erfolg beim Lauschen, Cassian.", "nextNodeId": null }
+            { "id": "ct_vh_bye", "text": "Halte die Gabeln griffbereit, Cato.", "nextNodeId": null }
           ]
         },
-        "cassian_losung": {
-          "id": "cassian_losung",
-          "speakerId": "cassian",
-          "text": "Ach, die Herren denken, unter Goldpapier höre man schlechter: ‚AUREA-XII‘. Damit öffnen sie die großen Aufzugsbrücken hinauf ins Uhrwerk. Spielen Sie Ihre Rolle gut, {name}!",
-          "choices": [{ "id": "c_l_1", "text": "Vorhang auf, Cassian.", "nextNodeId": null }]
+        "cato_start": {
+          "id": "cato_start",
+          "speakerId": "cato",
+          "tickCue": "melodie",
+          "text": "Hör doch auf dieses verdammte Fis… hörst du es auch, {name}? Jemand verstimmt die ganze Stadt um ein Achtelkomma.",
+          "choices": [
+            {
+              "id": "ct_tick_lied",
+              "text": "Mein Messing-Spatz Tick pfeift immer dieselben vier Takte. Kennst du diese Melodie?",
+              "effects": {
+                "grantFacts": ["F031", "F042"],
+                "deltaTrust": { "cato": 2 }
+              },
+              "nextNodeId": "cato_melodie"
+            },
+            {
+              "id": "ct_grundton_ask",
+              "text": "Warum sinkt der Grundton des Chronarchen jeden Tag weiter?",
+              "effects": {
+                "grantFacts": ["F040"],
+                "deltaTrust": { "cato": 1 }
+              },
+              "nextNodeId": "cato_grundton"
+            },
+            {
+              "id": "ct_ahnung_call",
+              "text": "Deine Ohren lügen dich nicht an, Cato. Du hörst mehr als ein gewöhnliches Lied.",
+              "condition": { "minTrust": { "cato": 1 } },
+              "nextNodeId": "cato_ahnung"
+            },
+            { "id": "ct_bye", "text": "Wir treffen uns vor sechs Uhr am Turm.", "nextNodeId": null }
+          ]
         },
-        "cassian_barke": {
-          "id": "cassian_barke",
-          "speakerId": "cassian",
-          "text": "Die gute alte ‚Albatros‘ am Westbalkon der Glashalle. Betankt bis zum Kragen – Platz für acht feine Herren und null Platz für Sie oder mich.",
-          "choices": [{ "id": "c_b_1", "text": "Das werden wir noch sehen.", "nextNodeId": null }]
+        "cato_melodie": {
+          "id": "cato_melodie",
+          "speakerId": "cato",
+          "tickCue": "melodie",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "Catos Finger frieren über den Tasten – diese vier Takte gehören einem einzigen Mädchen."
+          },
+          "text": "Dieses Fis… woher kennt dein kleiner Blechspatz Lenores Lied? Das hat sie dir doch damals an ihrer Werkbank nachgesungen! Und hier: meine dreistimmige Gegenton-Partitur könnte heute Abend eine ganze Glockenwelle brechen.",
+          "choices": [
+            {
+              "id": "ct_m_end",
+              "text": "Bewahre diese Partitur sicher bis heute Abend auf!",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "cato_grundton": {
+          "id": "cato_grundton",
+          "speakerId": "cato",
+          "text": "Jede große Feder wird schlaff oder überdehnt, wenn man sie ohne Pause zurückschlägt. Der Grundton sinkt ein Achtelkomma – bald hält das Material nicht mehr still.",
+          "choices": [
+            {
+              "id": "ct_g_end",
+              "text": "Dann dürfen wir heute keinen Takt verschenken.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "cato_bereit": {
+          "id": "cato_bereit",
+          "speakerId": "cato",
+          "tickCue": "melodie",
+          "text": "Reiner Akkord steht bereit. Wenn oben Eddas Dämpfer greift und Bruns Eisen hält, schlage ich genau gegen die Glocke an – diesmal wird Meridian stimmen!",
+          "choices": [
+            { "id": "ct_ber_end", "text": "Auf sechs Uhr, mein Freund.", "nextNodeId": null }
+          ]
+        },
+        "cato_ahnung": {
+          "id": "cato_ahnung",
+          "speakerId": "cato",
+          "text": "Ich hab den Takt von gestern immer noch in meinen Fingerspitzen, als hätte ich diesen Abend schon hundertmal gespielt.",
+          "choices": [
+            {
+              "id": "ct_a_end",
+              "text": "Heute Abend wird es das letzte Mal sein.",
+              "nextNodeId": null
+            }
+          ]
         }
       }
     },
-    "dlg_greta": {
-      "id": "dlg_greta",
-      "npcId": "greta",
-      "entryNodes": ["greta_start"],
+
+    "dlg_roth": {
+      "id": "dlg_roth",
+      "npcId": "roth",
+      "entryNodes": ["roth_start"],
       "nodes": {
-        "greta_start": {
-          "id": "greta_start",
-          "speakerId": "greta",
-          "text": "Pst, nicht auf den frischen Marmor treten. Dienstboten und Uhrmacher müssen zusammenhalten – was willst du wissen, Kind?",
+        "roth_start": {
+          "id": "roth_start",
+          "speakerId": "roth",
+          "tickCue": "kurz",
+          "text": "Ah, {fullname}… Bitte sehr geordnet bleiben! Das ist im Übrigen nicht meine Zuständigkeit; jedes Amt prüft nach eigenen Akten.",
           "choices": [
             {
-              "id": "g_rat",
-              "text": "Wer geht bei Ratsherr Dorn heimlich ein und aus?",
-              "effects": { "grantFacts": ["fakt_bote_glasviertel"], "deltaTrust": { "greta": 1 } },
-              "nextNodeId": "greta_beobachtung"
+              "id": "r_ask_schrank",
+              "text": "Sie halten das Notstandssiegel für den Zentralturm im zweiten Fach verschlossen, Herr Bürgermeister.",
+              "effects": {
+                "grantFacts": ["F041"],
+                "deltaTrust": { "roth": 1 }
+              },
+              "nextNodeId": "roth_ausrede"
             },
-            { "id": "g_leave", "text": "Danke, Greta.", "nextNodeId": null }
+            {
+              "id": "r_force_siegel",
+              "text": "Hier ist das 17.-Mond-Protokoll des Zeitrats (S02). Unterschreiben Sie den Zugang zum Uhrwerk!",
+              "condition": { "requiresFacts": ["F095"] },
+              "lockedHint": "Löse zuerst Schluss S02 über das Dritte Gesicht des Zeitrats.",
+              "effects": {
+                "grantFacts": ["F032"],
+                "deltaTrust": { "roth": 1 }
+              },
+              "nextNodeId": "roth_siegel"
+            },
+            {
+              "id": "r_ahnung_call",
+              "text": "Sie schieben keine echte Schuld fort, Roth – sie wandert nur bis sechs Uhr im Kreis.",
+              "condition": { "minTrust": { "roth": 1 } },
+              "nextNodeId": "roth_ahnung"
+            },
+            {
+              "id": "r_bye",
+              "text": "Wir sprechen uns wieder, wenn Ihre Stempel nicht mehr helfen.",
+              "nextNodeId": null
+            }
           ]
         },
-        "greta_beobachtung": {
-          "id": "greta_beobachtung",
-          "speakerId": "greta",
-          "text": "Heute früh um fünf hinkte sein Kurier mit weißen Wachssiegeln durch den Dienstbotengang – kam direkt aus den Zahnradgassen. Und jedes Mal nach dem Mittagessen steigt ein blasser Junge aus dem Observatorium durch die Hintertür.",
+        "roth_ausrede": {
+          "id": "roth_ausrede",
+          "speakerId": "roth",
+          "text": "Ich trage doch nur die Verantwortung für Formulare! Geben Sie mir Beweise über das Protokoll und die Umleitungen – vorher rührt kein Stempel das Turmsiegel an.",
           "choices": [
-            { "id": "g_b_1", "text": "Lukas Winter... Danke, Greta.", "nextNodeId": null }
+            {
+              "id": "r_a_end",
+              "text": "Beweise werden Sie reichlich bekommen.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "roth_siegel": {
+          "id": "roth_siegel",
+          "speakerId": "roth",
+          "innerVoice": {
+            "voice": "Trotz",
+            "text": "Sein Stempel schlägt zwar zitternd aufs Papier, aber das Tor zum Uhrwerk steht offen."
+          },
+          "text": "Das… das Geheimsiegel aus dem Hinterzimmer! Wenn das publik wird… Hier! Mein Amtssiegel für das Uhrwerk – und sagen Sie bitte zu Protokoll, dass ich niemals freiwillig weggesehen habe!",
+          "choices": [
+            {
+              "id": "r_s_end",
+              "text": "Ihr Siegel öffnet mir den Weg. Alles Weitere klären wir später.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "roth_ahnung": {
+          "id": "roth_ahnung",
+          "speakerId": "roth",
+          "text": "Wissen Sie, mir ist jeden Nachmittag so, als hätte ich exakt diese zitternde Hand schon vor Ihnen versteckt.",
+          "choices": [
+            {
+              "id": "r_ah_end",
+              "text": "Halten Sie heute durch, Herr Bürgermeister.",
+              "nextNodeId": null
+            }
           ]
         }
       }

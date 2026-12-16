@@ -1,487 +1,587 @@
 import * as THREE from 'three';
+import {
+  WorldLayoutSchema,
+  type LayoutBuildingConfig,
+  type LayoutDistrictConfig,
+  type WorldLayoutConfig,
+} from '../core/schemas';
+import rawLayout from '../data/world/layout.json';
 
-export interface BuildingBlueprint {
+export type { WorldLayoutConfig, LayoutDistrictConfig, LayoutBuildingConfig };
+export type DistrictDioramaLayout = LayoutDistrictConfig;
+
+export interface SecondaryBuildingSpec {
   id: string;
-  label: string;
-  locationId: string;
   x: number;
   z: number;
   width: number;
-  height: number;
   depth: number;
+  height: number;
   wallColor: string;
   roofColor: string;
-  style: 'workshop' | 'glass' | 'dock' | 'observatory' | 'clockwork';
+  style: LayoutBuildingConfig['style'];
 }
 
-export interface LocationZoneBlueprint {
-  locationId: string;
-  center: [number, number];
-  radius: number;
-  npcSpots: Array<{
-    pos: [number, number];
-    pose: 'idle' | 'work' | 'sit' | 'talk';
-    lookYaw: number;
-  }>;
-}
+export type StreetPropKind =
+  'stall' | 'tree' | 'crystal' | 'steam' | 'cargo' | 'crane' | 'celestial';
 
-export interface InspectableSpotBlueprint {
-  inspectableId: string;
-  pos: [number, number];
-}
-
-export interface DistrictGateBlueprint {
-  targetLocationId: string;
-  label: string;
-  pos: [number, number];
+export interface StreetPropSpec {
+  id: string;
+  kind: StreetPropKind;
+  x: number;
+  z: number;
   yaw: number;
+  radius: number;
+  color: string;
 }
 
-export interface DistrictDioramaLayout {
-  districtId: string;
-  halfSize: number;
-  spawnPos: [number, number];
-  floorColor: string;
-  accentColor: string;
-  buildings: BuildingBlueprint[];
-  zones: LocationZoneBlueprint[];
-  inspectableSpots: InspectableSpotBlueprint[];
-  benches: Array<{ pos: [number, number]; yaw: number }>;
-  lanterns: Array<[number, number]>;
-  gates: DistrictGateBlueprint[];
+export interface RoadSegmentSpec {
+  ax: number;
+  az: number;
+  bx: number;
+  bz: number;
+  width: number;
 }
 
-export const DISTRICT_LAYOUTS: Record<string, DistrictDioramaLayout> = {
-  zahnradgassen: {
-    districtId: 'zahnradgassen',
-    halfSize: 21,
-    spawnPos: [-10, 4],
-    floorColor: '#35312c',
-    accentColor: '#d4a84f',
-    buildings: [
-      {
-        id: 'b_werkstatt',
-        label: 'Uhrmacherei',
-        locationId: 'werkstatt',
-        x: -11,
-        z: -6,
-        width: 7,
-        height: 4.5,
-        depth: 5.5,
-        wallColor: '#4c4033',
-        roofColor: '#25211d',
-        style: 'workshop',
-      },
-      {
-        id: 'b_kontor',
-        label: 'Kontor & Archiv',
-        locationId: 'zahnradplatz',
-        x: 0,
-        z: -10,
-        width: 6.5,
-        height: 5.2,
-        depth: 5.5,
-        wallColor: '#3f3d38',
-        roofColor: '#1f232c',
-        style: 'workshop',
-      },
-      {
-        id: 'b_giesserei',
-        label: 'Kesselschmiede',
-        locationId: 'giesserei',
-        x: 11,
-        z: -5,
-        width: 8,
-        height: 5.4,
-        depth: 6,
-        wallColor: '#543528',
-        roofColor: '#221b18',
-        style: 'workshop',
-      },
-    ],
-    zones: [
-      {
-        locationId: 'werkstatt',
-        center: [-11, 2],
-        radius: 6.8,
-        npcSpots: [
-          { pos: [-9.2, 0.2], pose: 'work', lookYaw: 0.2 },
-          { pos: [-13.2, 2.5], pose: 'idle', lookYaw: 0.8 },
-        ],
-      },
-      {
-        locationId: 'zahnradplatz',
-        center: [0, 3],
-        radius: 7.5,
-        npcSpots: [
-          { pos: [-2.2, 2.0], pose: 'idle', lookYaw: 0.4 },
-          { pos: [2.4, 1.5], pose: 'sit', lookYaw: -0.5 },
-          { pos: [0.2, 5.2], pose: 'idle', lookYaw: 3.0 },
-          { pos: [-3.5, 4.5], pose: 'work', lookYaw: 1.2 },
-        ],
-      },
-      {
-        locationId: 'giesserei',
-        center: [11, 3],
-        radius: 7.2,
-        npcSpots: [
-          { pos: [10.4, 0.5], pose: 'work', lookYaw: -0.3 },
-          { pos: [13.5, 3.2], pose: 'idle', lookYaw: -1.1 },
-        ],
-      },
-    ],
-    inspectableSpots: [
-      { inspectableId: 'insp_werktisch_notiz', pos: [-12.8, -1.5] },
-      { inspectableId: 'insp_gravur_lupe', pos: [-8.5, -1.4] },
-      { inspectableId: 'insp_anschlagbrett', pos: [-0.8, -5.2] },
-      { inspectableId: 'insp_gussform_12', pos: [12.5, -0.5] },
-    ],
-    benches: [
-      { pos: [2.4, 1.8], yaw: Math.PI },
-      { pos: [-3.2, 7.6], yaw: 0 },
-    ],
-    lanterns: [
-      [-6.5, -1.5],
-      [5.8, -1.5],
-      [-5.5, 8.5],
-      [6.5, 8.5],
-      [14.5, 7.0],
-    ],
-    gates: [
-      {
-        targetLocationId: 'glashalle',
-        label: 'Aufzug ins Glasviertel',
-        pos: [0, 17.5],
-        yaw: Math.PI,
-      },
-      {
-        targetLocationId: 'nebeldock',
-        label: 'Lastenaufzug Tiefenkais',
-        pos: [16.5, 11],
-        yaw: -Math.PI / 2,
-      },
-    ],
-  },
+export interface DistrictDressing {
+  secondaryBuildings: SecondaryBuildingSpec[];
+  props: StreetPropSpec[];
+  roads: RoadSegmentSpec[];
+  promenadeLanterns: Array<[number, number]>;
+}
 
-  glasviertel: {
-    districtId: 'glasviertel',
-    halfSize: 21,
-    spawnPos: [0, 12],
-    floorColor: '#293542',
-    accentColor: '#7fb3c8',
-    buildings: [
-      {
-        id: 'b_glashalle',
-        label: 'Glashalle des Rates',
-        locationId: 'glashalle',
-        x: -9,
-        z: -6,
-        width: 8.5,
-        height: 6.4,
-        depth: 6.5,
-        wallColor: '#3b4e63',
-        roofColor: '#1d2836',
-        style: 'glass',
-      },
-      {
-        id: 'b_salon',
-        label: 'Salon der Gräfin',
-        locationId: 'salon_vermilion',
-        x: 9,
-        z: -5,
-        width: 8.5,
-        height: 5.8,
-        depth: 6.5,
-        wallColor: '#4f2c3f',
-        roofColor: '#231622',
-        style: 'glass',
-      },
-    ],
-    zones: [
-      {
-        locationId: 'glashalle',
-        center: [-8.5, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [-9.5, 0.5], pose: 'idle', lookYaw: 0.2 },
-          { pos: [-5.5, 2.8], pose: 'work', lookYaw: -0.6 },
-          { pos: [-11.5, 4.5], pose: 'idle', lookYaw: 0.9 },
-        ],
-      },
-      {
-        locationId: 'salon_vermilion',
-        center: [8.5, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [8.0, 0.6], pose: 'idle', lookYaw: -0.2 },
-          { pos: [11.4, 2.5], pose: 'talk', lookYaw: -0.8 },
-          { pos: [6.0, 4.8], pose: 'sit', lookYaw: 0.5 },
-        ],
-      },
-    ],
-    inspectableSpots: [
-      { inspectableId: 'insp_barken_manifest', pos: [-11.5, -0.5] },
-      { inspectableId: 'insp_sternenglas', pos: [7.2, -0.4] },
-      { inspectableId: 'insp_maskenball_gefluester', pos: [12.5, 5.2] },
-    ],
-    benches: [
-      { pos: [6.0, 4.8], yaw: 0 },
-      { pos: [0, 3.0], yaw: Math.PI },
-    ],
-    lanterns: [
-      [-4.2, -1.0],
-      [4.2, -1.0],
-      [-12.5, 8.5],
-      [12.5, 8.5],
-    ],
-    gates: [
-      {
-        targetLocationId: 'zahnradplatz',
-        label: 'Abstieg Zahnradgassen',
-        pos: [0, 17.5],
-        yaw: Math.PI,
-      },
-      { targetLocationId: 'kuppel', label: 'Turmbahn Observatorium', pos: [0, -17.0], yaw: 0 },
-    ],
-  },
+export const WORLD_LAYOUT: WorldLayoutConfig = WorldLayoutSchema.parse(rawLayout);
 
-  tiefenkais: {
-    districtId: 'tiefenkais',
-    halfSize: 21,
-    spawnPos: [0, 12],
-    floorColor: '#222d2a',
-    accentColor: '#63a388',
-    buildings: [
-      {
-        id: 'b_dock',
-        label: 'Lagerhaus Dock 7',
-        locationId: 'nebeldock',
-        x: -10,
-        z: -6,
-        width: 8,
-        height: 4.4,
-        depth: 6,
-        wallColor: '#33453f',
-        roofColor: '#19221f',
-        style: 'dock',
-      },
-      {
-        id: 'b_taverne',
-        label: 'Zur Gesunkenen Boje',
-        locationId: 'untergrund_taverne',
-        x: 9,
-        z: -5,
-        width: 8,
-        height: 4.8,
-        depth: 6,
-        wallColor: '#453b2f',
-        roofColor: '#1f1c18',
-        style: 'dock',
-      },
-    ],
-    zones: [
-      {
-        locationId: 'nebeldock',
-        center: [-9, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [-11.0, 1.5], pose: 'work', lookYaw: 0.4 },
-          { pos: [-6.5, 4.5], pose: 'idle', lookYaw: -0.6 },
-        ],
-      },
-      {
-        locationId: 'untergrund_taverne',
-        center: [9, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [7.5, 1.5], pose: 'work', lookYaw: -0.2 },
-          { pos: [11.5, 3.0], pose: 'sit', lookYaw: -0.9 },
-        ],
-      },
-    ],
-    inspectableSpots: [
-      { inspectableId: 'insp_sprengladung', pos: [-12.5, 0.2] },
-      { inspectableId: 'insp_krankenakte', pos: [10.8, -0.5] },
-    ],
-    benches: [
-      { pos: [11.5, 3.0], yaw: 0 },
-      { pos: [-2.0, 6.0], yaw: Math.PI },
-    ],
-    lanterns: [
-      [-5.0, 0],
-      [4.5, 0],
-      [-13.0, 9.0],
-      [13.0, 9.0],
-    ],
-    gates: [
-      {
-        targetLocationId: 'zahnradplatz',
-        label: 'Aufzug Zahnradgassen',
-        pos: [0, 17.5],
-        yaw: Math.PI,
-      },
-    ],
-  },
+export const DISTRICT_LAYOUTS: Record<string, LayoutDistrictConfig> = Object.fromEntries(
+  WORLD_LAYOUT.districts.map((d) => [d.districtId, d]),
+);
 
-  observatorium: {
-    districtId: 'observatorium',
-    halfSize: 21,
-    spawnPos: [0, 12],
-    floorColor: '#272438',
-    accentColor: '#9d8cd6',
-    buildings: [
-      {
-        id: 'b_kuppel',
-        label: 'Astrolabium-Kuppel',
-        locationId: 'kuppel',
-        x: -9,
-        z: -6,
-        width: 8,
-        height: 5.8,
-        depth: 7,
-        wallColor: '#3c3657',
-        roofColor: '#1d1a2d',
-        style: 'observatory',
-      },
-      {
-        id: 'b_archivturm',
-        label: 'Turm der Berechnungen',
-        locationId: 'archivturm',
-        x: 9,
-        z: -6,
-        width: 7.5,
-        height: 6.8,
-        depth: 6.5,
-        wallColor: '#363a52',
-        roofColor: '#1a1d2b',
-        style: 'observatory',
-      },
-    ],
-    zones: [
-      {
-        locationId: 'kuppel',
-        center: [-8.5, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [-10.0, 1.0], pose: 'work', lookYaw: 0.4 },
-          { pos: [-6.0, 4.0], pose: 'idle', lookYaw: -0.7 },
-        ],
-      },
-      {
-        locationId: 'archivturm',
-        center: [8.5, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [9.2, 0.8], pose: 'idle', lookYaw: -0.2 },
-          { pos: [6.4, 3.5], pose: 'work', lookYaw: 0.8 },
-        ],
-      },
-    ],
-    inspectableSpots: [
-      { inspectableId: 'insp_resonanz_tafel', pos: [-11.5, 0.5] },
-      { inspectableId: 'insp_aschmeer_depesche', pos: [11.5, 0.5] },
-    ],
-    benches: [{ pos: [0, 5], yaw: Math.PI }],
-    lanterns: [
-      [-4.5, 0.5],
-      [4.5, 0.5],
-      [-11.5, 8.5],
-      [11.5, 8.5],
-    ],
-    gates: [
-      { targetLocationId: 'glashalle', label: 'Abstieg Glasviertel', pos: [0, 17.5], yaw: Math.PI },
-      {
-        targetLocationId: 'vorhalle_uhrwerk',
-        label: 'Brücke ins Uhrwerk',
-        pos: [0, -17.0],
-        yaw: 0,
-      },
-    ],
-  },
+const dressingCache = new Map<string, DistrictDressing>();
 
-  uhrwerk: {
-    districtId: 'uhrwerk',
-    halfSize: 21,
-    spawnPos: [0, 13],
-    floorColor: '#2d1c19',
-    accentColor: '#d96b43',
-    buildings: [
-      {
-        id: 'b_vorhalle',
-        label: 'Aufzugspylon',
-        locationId: 'vorhalle_uhrwerk',
-        x: -10,
-        z: -6,
-        width: 7,
-        height: 6.8,
-        depth: 6,
-        wallColor: '#4d2b22',
-        roofColor: '#241411',
-        style: 'clockwork',
-      },
-      {
-        id: 'b_herz',
-        label: 'Hemmungskammer',
-        locationId: 'herz_chronarch',
-        x: 9,
-        z: -6,
-        width: 8,
-        height: 7.4,
-        depth: 7,
-        wallColor: '#5c3124',
-        roofColor: '#28140e',
-        style: 'clockwork',
-      },
-    ],
-    zones: [
-      {
-        locationId: 'vorhalle_uhrwerk',
-        center: [-8.5, 3],
-        radius: 8.5,
-        npcSpots: [
-          { pos: [-9.5, 1.5], pose: 'work', lookYaw: 0.4 },
-          { pos: [-6.0, 4.5], pose: 'idle', lookYaw: -0.5 },
-        ],
-      },
-      {
-        locationId: 'herz_chronarch',
-        center: [8.5, 3],
-        radius: 9.0,
-        npcSpots: [
-          { pos: [9.0, 0.8], pose: 'idle', lookYaw: -0.2 },
-          { pos: [6.0, 3.8], pose: 'idle', lookYaw: 0.7 },
-        ],
-      },
-    ],
-    inspectableSpots: [
-      { inspectableId: 'insp_aether_anker', pos: [-11.5, 1.0] },
-      { inspectableId: 'insp_hemmungsrad', pos: [9.0, 3.2] },
-    ],
-    benches: [],
-    lanterns: [
-      [-4.5, 1.0],
-      [4.5, 1.0],
-      [0, -10.5],
-      [0, 10.5],
-    ],
-    gates: [
-      { targetLocationId: 'kuppel', label: 'Rückweg Observatorium', pos: [0, 17.5], yaw: Math.PI },
-    ],
-  },
-};
+function seededRand(seed: number): () => number {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
 
-export function getLayoutForDistrict(districtId: string): DistrictDioramaLayout {
-  return DISTRICT_LAYOUTS[districtId] ?? DISTRICT_LAYOUTS.zahnradgassen;
+function hashStr(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function isBoxClear(
+  layout: LayoutDistrictConfig,
+  placedBoxes: Array<{ x: number; z: number; hw: number; hd: number }>,
+  x: number,
+  z: number,
+  hw: number,
+  hd: number,
+  excludeZones: boolean,
+): boolean {
+  const r = Math.hypot(x, z);
+  if (r - Math.max(hw, hd) < layout.innerRadius + 8) return false;
+  if (r + Math.max(hw, hd) > layout.outerRadius - 9) return false;
+
+  // Keep setback from cliff axis dividers X=0 and Z=0
+  const axisSetback = Math.max(hw, hd) + 5;
+  if (Math.abs(x) < axisSetback || Math.abs(z) < axisSetback) return false;
+
+  // Keep Glasviertel Kandelaber-Allee corridor clear
+  if (layout.districtId === 'glasviertel') {
+    if (x + hw > -99 && x - hw < -81 && z + hd > -92 && z - hd < -10) {
+      return false;
+    }
+  }
+
+  for (const b of layout.buildings) {
+    if (Math.abs(x - b.x) < hw + b.width / 2 + 4.5 && Math.abs(z - b.z) < hd + b.depth / 2 + 4.5) {
+      return false;
+    }
+    if (b.annex) {
+      if (
+        Math.abs(x - (b.x + b.annex.dx)) < hw + b.annex.width / 2 + 4 &&
+        Math.abs(z - (b.z + b.annex.dz)) < hd + b.annex.depth / 2 + 4
+      ) {
+        return false;
+      }
+    }
+  }
+
+  for (const p of layout.plazas) {
+    if (Math.hypot(x - p.x, z - p.z) < p.radius + Math.max(hw, hd) + 3.5) {
+      return false;
+    }
+  }
+
+  if (excludeZones) {
+    for (const zObj of layout.zones) {
+      if (Math.hypot(x - zObj.center[0], z - zObj.center[1]) < zObj.radius + Math.max(hw, hd) + 2) {
+        return false;
+      }
+    }
+  }
+
+  // Always stay clear of spawn, NPC spots, inspectables, benches, lanterns, and gates
+  if (Math.hypot(x - layout.spawnPos[0], z - layout.spawnPos[1]) < Math.max(hw, hd) + 5.5) {
+    return false;
+  }
+  for (const zObj of layout.zones) {
+    for (const spot of zObj.npcSpots) {
+      if (Math.hypot(x - spot.pos[0], z - spot.pos[1]) < Math.max(hw, hd) + 4.2) return false;
+    }
+  }
+  for (const insp of layout.inspectableSpots) {
+    if (Math.hypot(x - insp.pos[0], z - insp.pos[1]) < Math.max(hw, hd) + 4.2) return false;
+  }
+  for (const gate of layout.gates) {
+    if (Math.hypot(x - gate.pos[0], z - gate.pos[1]) < Math.max(hw, hd) + 5.0) return false;
+  }
+  for (const bench of layout.benches) {
+    if (Math.hypot(x - bench.pos[0], z - bench.pos[1]) < Math.max(hw, hd) + 3.5) return false;
+  }
+
+  for (const prev of placedBoxes) {
+    if (Math.abs(x - prev.x) < hw + prev.hw + 3.0 && Math.abs(z - prev.z) < hd + prev.hd + 3.0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Generates deterministic secondary neighborhood townhouses, inlaid promenade roads,
+ * perimeter lanterns, and street props for a district without altering layout.json.
+ */
+export function getDistrictDressing(layout: LayoutDistrictConfig): DistrictDressing {
+  const cached = dressingCache.get(layout.districtId);
+  if (cached) return cached;
+
+  const secondaryBuildings: SecondaryBuildingSpec[] = [];
+  const props: StreetPropSpec[] = [];
+  const roads: RoadSegmentSpec[] = [];
+  const promenadeLanterns: Array<[number, number]> = [];
+  const placedBoxes: Array<{ x: number; z: number; hw: number; hd: number }> = [];
+
+  if (layout.sector === 'CENTER') {
+    const dressing: DistrictDressing = {
+      secondaryBuildings,
+      props,
+      roads,
+      promenadeLanterns,
+    };
+    dressingCache.set(layout.districtId, dressing);
+    return dressing;
+  }
+
+  const rand = seededRand(hashStr(layout.districtId));
+  const startRad = ((layout.startAngleDeg ?? 0) * Math.PI) / 180;
+  const endRad = ((layout.endAngleDeg ?? 90) * Math.PI) / 180;
+
+  // 1. Connecting promenade roads between zones, station gates, and central lift
+  const hubZone = layout.zones[0];
+  if (hubZone) {
+    for (let i = 1; i < layout.zones.length; i++) {
+      roads.push({
+        ax: hubZone.center[0],
+        az: hubZone.center[1],
+        bx: layout.zones[i].center[0],
+        bz: layout.zones[i].center[1],
+        width: 4.4,
+      });
+    }
+    for (const gate of layout.gates) {
+      roads.push({
+        ax: hubZone.center[0],
+        az: hubZone.center[1],
+        bx: gate.pos[0],
+        bz: gate.pos[1],
+        width: 3.8,
+      });
+    }
+  }
+  if (layout.districtId === 'tiefenkais') {
+    roads.push({ ax: 114, az: 114, bx: 151, bz: 110, width: 3.8 });
+    roads.push({ ax: 135, az: 84, bx: 158, bz: 70, width: 3.4 });
+  }
+
+  // 2. Perimeter promenade lanterns along inner (r=49) & outer (r=184) rims
+  for (const [radius, count] of [
+    [50, 5],
+    [183, 8],
+  ] as const) {
+    for (let i = 1; i <= count; i++) {
+      const phi = THREE.MathUtils.lerp(startRad, endRad, i / (count + 1));
+      const lx = Math.cos(phi) * radius;
+      const lz = Math.sin(phi) * radius;
+      if (
+        !layout.gates.some((g) => Math.hypot(lx - g.pos[0], lz - g.pos[1]) < 4.5) &&
+        !layout.buildings.some(
+          (b) => Math.abs(lx - b.x) < b.width / 2 + 2 && Math.abs(lz - b.z) < b.depth / 2 + 2,
+        )
+      ) {
+        promenadeLanterns.push([lx, lz]);
+      }
+    }
+  }
+
+  // 3. Secondary neighborhood townhouses (dense Clockwork-Diorama silhouette fill)
+  const paletteByDistrict: Record<
+    string,
+    { walls: string[]; roofs: string[]; style: LayoutBuildingConfig['style']; propColor: string }
+  > = {
+    zahnradgassen: {
+      walls: ['#4a3d31', '#534132', '#3f3b36'],
+      roofs: ['#241e1a', '#1d2026'],
+      style: 'workshop',
+      propColor: '#b87333',
+    },
+    glasviertel: {
+      walls: ['#36485a', '#433852', '#324e58'],
+      roofs: ['#1a2430', '#201829'],
+      style: 'glass',
+      propColor: '#3FA7A0',
+    },
+    observatorium: {
+      walls: ['#373252', '#3b3c58', '#443a5e'],
+      roofs: ['#191729', '#1e1b2d'],
+      style: 'observatory',
+      propColor: '#9d8cd6',
+    },
+    tiefenkais: {
+      walls: ['#32413c', '#42392e', '#354045'],
+      roofs: ['#171f1d', '#1c1a17'],
+      style: 'dock',
+      propColor: '#63a388',
+    },
+  };
+  const pal = paletteByDistrict[layout.districtId] ?? paletteByDistrict.zahnradgassen;
+
+  for (let attempt = 0; attempt < 90 && secondaryBuildings.length < 11; attempt++) {
+    const phi = THREE.MathUtils.lerp(startRad + 0.08, endRad - 0.08, rand());
+    const radius = 58 + rand() * 116;
+    const x = Math.round(Math.cos(phi) * radius);
+    const z = Math.round(Math.sin(phi) * radius);
+    const width = 8 + Math.floor(rand() * 5);
+    const depth = 7 + Math.floor(rand() * 4);
+    const height = 7 + Math.floor(rand() * 8);
+
+    if (!isBoxClear(layout, placedBoxes, x, z, width / 2, depth / 2, true)) continue;
+
+    // Avoid overlapping connecting road lines
+    const onRoad = roads.some(
+      (rd) => pointToSegDist(x, z, rd.ax, rd.az, rd.bx, rd.bz) < Math.max(width, depth) / 2 + 2.6,
+    );
+    if (onRoad) continue;
+
+    placedBoxes.push({ x, z, hw: width / 2, hd: depth / 2 });
+    secondaryBuildings.push({
+      id: `sec_${layout.districtId}_${secondaryBuildings.length}`,
+      x,
+      z,
+      width,
+      depth,
+      height,
+      wallColor: pal.walls[secondaryBuildings.length % pal.walls.length],
+      roofColor: pal.roofs[secondaryBuildings.length % pal.roofs.length],
+      style: pal.style,
+    });
+  }
+
+  // 4. Curated + scattered street props (market stalls, trees, steam machinery, cargo, cranes, armillary)
+  const curatedCandidates: Array<{ kind: StreetPropKind; x: number; z: number; yaw: number }> = [];
+  if (layout.districtId === 'zahnradgassen') {
+    curatedCandidates.push(
+      { kind: 'stall', x: -83, z: 75, yaw: -0.7 },
+      { kind: 'stall', x: -107, z: 82, yaw: 1.2 },
+      { kind: 'steam', x: -129, z: 102, yaw: 0.4 },
+      { kind: 'steam', x: -57, z: 71, yaw: -0.5 },
+      { kind: 'cargo', x: -72, z: 68, yaw: 0.3 },
+      { kind: 'tree', x: -79, z: 98, yaw: 0 },
+      { kind: 'tree', x: -102, z: 66, yaw: 0.8 },
+    );
+  } else if (layout.districtId === 'glasviertel') {
+    curatedCandidates.push(
+      { kind: 'crystal', x: -78, z: -48, yaw: 0.2 },
+      { kind: 'crystal', x: -102, z: -48, yaw: 0.8 },
+      { kind: 'crystal', x: -78, z: -72, yaw: 1.2 },
+      { kind: 'crystal', x: -102, z: -72, yaw: 2.0 },
+      { kind: 'tree', x: -53, z: -56, yaw: 0 },
+      { kind: 'tree', x: -108, z: -98, yaw: 0.5 },
+      { kind: 'stall', x: -72, z: -54, yaw: 0.4 },
+    );
+  } else if (layout.districtId === 'observatorium') {
+    curatedCandidates.push(
+      { kind: 'celestial', x: 82, z: -64, yaw: 0.3 },
+      { kind: 'celestial', x: 112, z: -72, yaw: -0.4 },
+      { kind: 'tree', x: 76, z: -84, yaw: 0 },
+      { kind: 'tree', x: 120, z: -48, yaw: 0.7 },
+      { kind: 'steam', x: 126, z: -76, yaw: 0.2 },
+      { kind: 'cargo', x: 147, z: -50, yaw: -0.5 },
+    );
+  } else if (layout.districtId === 'tiefenkais') {
+    curatedCandidates.push(
+      { kind: 'crane', x: 148, z: 114, yaw: -1.3 },
+      { kind: 'crane', x: 152, z: 76, yaw: -1.1 },
+      { kind: 'cargo', x: 128, z: 116, yaw: 0.3 },
+      { kind: 'cargo', x: 102, z: 110, yaw: -0.6 },
+      { kind: 'cargo', x: 92, z: 96, yaw: 0.9 },
+      { kind: 'steam', x: 72, z: 105, yaw: 0.1 },
+      { kind: 'stall', x: 95, z: 124, yaw: 2.2 },
+    );
+  }
+
+  const radiusForKind: Record<StreetPropKind, number> = {
+    stall: 1.9,
+    tree: 1.35,
+    crystal: 1.25,
+    steam: 1.5,
+    cargo: 1.35,
+    crane: 1.75,
+    celestial: 1.4,
+  };
+
+  for (const cand of curatedCandidates) {
+    const rad = radiusForKind[cand.kind];
+    if (!isBoxClear(layout, placedBoxes, cand.x, cand.z, rad, rad, false)) continue;
+    placedBoxes.push({ x: cand.x, z: cand.z, hw: rad, hd: rad });
+    props.push({
+      id: `prop_cur_${layout.districtId}_${props.length}`,
+      kind: cand.kind,
+      x: cand.x,
+      z: cand.z,
+      yaw: cand.yaw,
+      radius: rad,
+      color:
+        cand.kind === 'tree'
+          ? layout.districtId === 'glasviertel'
+            ? '#3e736e'
+            : '#466144'
+          : pal.propColor,
+    });
+  }
+
+  const scatterKindsByDistrict: Record<string, StreetPropKind[]> = {
+    zahnradgassen: ['tree', 'cargo', 'steam', 'stall'],
+    glasviertel: ['crystal', 'tree', 'stall'],
+    observatorium: ['tree', 'celestial', 'cargo'],
+    tiefenkais: ['cargo', 'steam', 'tree'],
+  };
+  const kinds = scatterKindsByDistrict[layout.districtId] ?? ['tree', 'cargo'];
+
+  for (let attempt = 0; attempt < 95 && props.length < 22; attempt++) {
+    const phi = THREE.MathUtils.lerp(startRad + 0.05, endRad - 0.05, rand());
+    const r = 52 + rand() * 128;
+    const x = Math.round(Math.cos(phi) * r);
+    const z = Math.round(Math.sin(phi) * r);
+    const kind = kinds[props.length % kinds.length];
+    const rad = radiusForKind[kind];
+
+    if (!isBoxClear(layout, placedBoxes, x, z, rad, rad, false)) continue;
+    if (roads.some((rd) => pointToSegDist(x, z, rd.ax, rd.az, rd.bx, rd.bz) < rad + 2.2)) {
+      continue;
+    }
+
+    placedBoxes.push({ x, z, hw: rad, hd: rad });
+    props.push({
+      id: `prop_sct_${layout.districtId}_${props.length}`,
+      kind,
+      x,
+      z,
+      yaw: rand() * Math.PI * 2,
+      radius: rad,
+      color:
+        kind === 'tree'
+          ? layout.districtId === 'glasviertel'
+            ? '#3b6d68'
+            : '#496345'
+          : pal.propColor,
+    });
+  }
+
+  const dressing: DistrictDressing = {
+    secondaryBuildings,
+    props,
+    roads,
+    promenadeLanterns,
+  };
+  dressingCache.set(layout.districtId, dressing);
+  return dressing;
+}
+
+function pointToSegDist(
+  px: number,
+  pz: number,
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+): number {
+  const vx = bx - ax;
+  const vz = bz - az;
+  const lenSq = vx * vx + vz * vz;
+  if (lenSq < 0.001) return Math.hypot(px - ax, pz - az);
+  const t = Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / lenSq));
+  return Math.hypot(px - (ax + t * vx), pz - (az + t * vz));
+}
+
+export function getLayoutForDistrict(districtId: string): LayoutDistrictConfig {
+  return DISTRICT_LAYOUTS[districtId] ?? WORLD_LAYOUT.districts[0];
+}
+
+export function getActiveDeckY(layout: LayoutDistrictConfig, locationId?: string): number {
+  if (locationId) {
+    const zone = layout.zones.find((z) => z.locationId === locationId);
+    if (zone && zone.deckY !== undefined) {
+      return zone.deckY;
+    }
+  }
+  return layout.deckY;
+}
+
+export function getSpawnPositionForLocation(
+  layout: LayoutDistrictConfig,
+  locationId?: string,
+): { x: number; y: number; z: number } {
+  const deckY = getActiveDeckY(layout, locationId);
+  if (locationId) {
+    const zone = layout.zones.find((z) => z.locationId === locationId);
+    if (zone) {
+      const spot = zone.npcSpots[0];
+      if (spot) {
+        return { x: zone.center[0], y: deckY, z: zone.center[1] + 1.6 };
+      }
+      return { x: zone.center[0], y: deckY, z: zone.center[1] };
+    }
+  }
+  return { x: layout.spawnPos[0], y: deckY, z: layout.spawnPos[1] };
+}
+
+export function isPointInDistrictWalkableArea(
+  layout: LayoutDistrictConfig,
+  x: number,
+  z: number,
+  activeLocationId?: string,
+  margin = 1.4,
+): boolean {
+  const r = Math.hypot(x, z);
+
+  if (layout.sector === 'CENTER') {
+    const deckY = getActiveDeckY(layout, activeLocationId);
+    if (deckY >= 60) {
+      return r >= 12 && r <= 38;
+    }
+    return r >= 30.8 && r <= 44.0;
+  }
+
+  for (const pier of layout.piers) {
+    if (
+      x >= pier.x - pier.width / 2 + 0.4 &&
+      x <= pier.x + pier.width / 2 - 0.4 &&
+      z >= pier.z - pier.depth / 2 + 0.4 &&
+      z <= pier.z + pier.depth / 2 - 0.4
+    ) {
+      return true;
+    }
+  }
+
+  if (r < layout.innerRadius + margin || r > layout.outerRadius - margin) {
+    return false;
+  }
+
+  const axisMargin = 1.6;
+  switch (layout.sector) {
+    case 'SW':
+      return x <= -axisMargin && z >= axisMargin;
+    case 'NW':
+      return x <= -axisMargin && z <= -axisMargin;
+    case 'NO':
+      return x >= axisMargin && z <= -axisMargin;
+    case 'SO':
+      return x >= axisMargin && z >= axisMargin;
+    default:
+      return false;
+  }
+}
+
+export function isPointBlockedByBuilding(
+  layout: LayoutDistrictConfig,
+  cx: number,
+  cz: number,
+  margin = 0.85,
+): boolean {
+  for (const b of layout.buildings) {
+    if (
+      cx >= b.x - b.width / 2 - margin &&
+      cx <= b.x + b.width / 2 + margin &&
+      cz >= b.z - b.depth / 2 - margin &&
+      cz <= b.z + b.depth / 2 + margin
+    ) {
+      return true;
+    }
+    if (b.annex) {
+      const ax = b.x + b.annex.dx;
+      const az = b.z + b.annex.dz;
+      if (
+        cx >= ax - b.annex.width / 2 - margin &&
+        cx <= ax + b.annex.width / 2 + margin &&
+        cz >= az - b.annex.depth / 2 - margin &&
+        cz <= az + b.annex.depth / 2 + margin
+      ) {
+        return true;
+      }
+    }
+  }
+
+  for (const plaza of layout.plazas) {
+    if (plaza.fountain) {
+      const dist = Math.hypot(cx - plaza.x, cz - plaza.z);
+      if (dist <= plaza.fountain.radius + margin) {
+        return true;
+      }
+    }
+  }
+
+  const dressing = getDistrictDressing(layout);
+  for (const sb of dressing.secondaryBuildings) {
+    if (
+      cx >= sb.x - sb.width / 2 - margin &&
+      cx <= sb.x + sb.width / 2 + margin &&
+      cz >= sb.z - sb.depth / 2 - margin &&
+      cz <= sb.z + sb.depth / 2 + margin
+    ) {
+      return true;
+    }
+  }
+
+  for (const prop of dressing.props) {
+    if (Math.hypot(cx - prop.x, cz - prop.z) <= prop.radius + margin * 0.5) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 export function resolveZoneAtPoint(
-  layout: DistrictDioramaLayout,
+  layout: LayoutDistrictConfig,
   x: number,
   z: number,
+  activeDeckY?: number,
 ): string | null {
   let closestId: string | null = null;
   let closestDist = Infinity;
   for (const zone of layout.zones) {
+    const zoneY = zone.deckY ?? layout.deckY;
+    if (activeDeckY !== undefined && Math.abs(zoneY - activeDeckY) > 2) {
+      continue;
+    }
     const dx = x - zone.center[0];
     const dz = z - zone.center[1];
     const dist = Math.hypot(dx, dz);
@@ -493,43 +593,73 @@ export function resolveZoneAtPoint(
   return closestId;
 }
 
-/**
- * Generates a clean walkable NavMesh BufferGeometry for three-pathfinding
- * by subdividing the district floor into a grid and omitting cells covered by buildings.
- */
-export function buildDistrictNavGeometry(layout: DistrictDioramaLayout): THREE.BufferGeometry {
-  const half = layout.halfSize - 1.2;
-  const step = 2.0;
+export function buildDistrictNavGeometry(
+  layout: LayoutDistrictConfig,
+  activeLocationId?: string,
+): THREE.BufferGeometry {
+  const deckY = getActiveDeckY(layout, activeLocationId);
+  const step = layout.sector === 'CENTER' ? 2.2 : 4.0;
   const positions: number[] = [];
 
-  const isBlocked = (cx: number, cz: number): boolean => {
-    for (const b of layout.buildings) {
-      const margin = 0.65;
-      if (
-        cx >= b.x - b.width / 2 - margin &&
-        cx <= b.x + b.width / 2 + margin &&
-        cz >= b.z - b.depth / 2 - margin &&
-        cz <= b.z + b.depth / 2 + margin
-      ) {
-        return true;
-      }
-    }
-    return false;
-  };
+  let minX = -layout.outerRadius;
+  let maxX = layout.outerRadius;
+  let minZ = -layout.outerRadius;
+  let maxZ = layout.outerRadius;
 
-  for (let x = -half; x < half; x += step) {
-    for (let z = -half; z < half; z += step) {
+  if (layout.sector === 'SW') {
+    minX = -layout.outerRadius;
+    maxX = 0;
+    minZ = 0;
+    maxZ = layout.outerRadius;
+  } else if (layout.sector === 'NW') {
+    minX = -layout.outerRadius;
+    maxX = 0;
+    minZ = -layout.outerRadius;
+    maxZ = 0;
+  } else if (layout.sector === 'NO') {
+    minX = 0;
+    maxX = layout.outerRadius;
+    minZ = -layout.outerRadius;
+    maxZ = 0;
+  } else if (layout.sector === 'SO') {
+    minX = 0;
+    maxX = layout.outerRadius + 46;
+    minZ = 0;
+    maxZ = layout.outerRadius;
+  }
+
+  for (let x = minX; x < maxX; x += step) {
+    for (let z = minZ; z < maxZ; z += step) {
       const cx = x + step * 0.5;
       const cz = z + step * 0.5;
-      if (isBlocked(cx, cz)) continue;
+      if (!isPointInDistrictWalkableArea(layout, cx, cz, activeLocationId, 1.4)) continue;
+      if (isPointBlockedByBuilding(layout, cx, cz, 0.9)) continue;
 
-      // Two triangles per walkable cell at y = 0
       const x0 = x;
-      const x1 = Math.min(half, x + step);
+      const x1 = x + step;
       const z0 = z;
-      const z1 = Math.min(half, z + step);
+      const z1 = z + step;
 
-      positions.push(x0, 0, z0, x0, 0, z1, x1, 0, z1, x0, 0, z0, x1, 0, z1, x1, 0, z0);
+      positions.push(
+        x0,
+        deckY,
+        z0,
+        x0,
+        deckY,
+        z1,
+        x1,
+        deckY,
+        z1,
+        x0,
+        deckY,
+        z0,
+        x1,
+        deckY,
+        z1,
+        x1,
+        deckY,
+        z0,
+      );
     }
   }
 

@@ -1,362 +1,2172 @@
 {
   "facts": [
     {
-      "id": "fakt_taschenuhr",
-      "title": "Die gesprungene Taschenuhr",
+      "id": "F001",
+      "title": "Atelier „Zur Letzten Stunde“ & Der Wandtresor",
       "category": "spur",
-      "summary": "Deine eigene Messinguhr trägt die Gravur ‚Vergiss den 12. Zahn nicht‘.",
-      "detail": "Als du um 06:00 erwacht bist, lag sie warm in deiner Handfläche. Das Glas ist gesprungen, doch das Werk schlägt exakt synchron zum Chronarchen über der Stadt.",
+      "summary": "Du erwachst am 3. Nebelmond, Jahr 214 im Atelier. Ein vierstelliger Wandtresor verschließt alte Notizen.",
+      "detail": "Deine Dachkammer riecht nach Leinöl, kaltem Tee und feuchtem Nebel. Neben der Werkbank wartet ein verriegelter Messingtresor auf vier Ziffern.",
       "districtId": "zahnradgassen",
       "decayLoops": 0,
       "anchorable": false
     },
     {
-      "id": "fakt_absturz_1800",
-      "title": "Der Sturz um 18:00",
+      "id": "F002",
+      "title": "Der 18:00-Schlag des Chronarchen",
       "category": "mechanik",
-      "summary": "Jeden Tag um Punkt 18:00 schlägt der Chronarch zwölfmal und Meridian stürzt ab.",
-      "detail": "Niemand in der Stadt behält die Katastrophe im Gedächtnis – außer dir. Mit jedem Reset bröckeln jedoch ungesicherte Erinnerungen.",
+      "summary": "Punkt 18:00 Uhr schlägt die Himmelsuhr. Meridian bricht ins Weißmeer – und du wachst um 06:00 erneut auf.",
+      "detail": "Niemand sonst behält den gestrigen Tag im Gedächtnis. Mit jedem Atemzug der Maschine drohen ungesicherte Erinnerungen zu verblassen.",
       "districtId": "zahnradgassen",
       "decayLoops": 0,
       "anchorable": false
     },
     {
-      "id": "fakt_spur_giesserei",
-      "title": "Notiz zur Kesselschmiede",
+      "id": "F003",
+      "title": "Tick trägt die Gravur „M.“",
       "category": "spur",
-      "summary": "Deine alte Handschrift verweist auf Meisterin Martha Blei in der Gießerei.",
-      "detail": "Eine frühere Version deiner selbst hat diese Kreidezeile für den Morgen aufbewahrt.",
+      "summary": "Im Messingbauch deines Uhrwerk-Spatzes steht fein ein „M.“ – gestochen mit deinem eigenen Stichel.",
+      "detail": "Du erkennst die leichte Neigung des Bogens wieder. Du selbst hast Tick gefertigt und etwas Kostbares in seinem Federwerk versteckt.",
       "districtId": "zahnradgassen",
-      "decayLoops": 2,
-      "anchorable": true
+      "decayLoops": 0,
+      "anchorable": false
     },
     {
-      "id": "fakt_zwoelfter_zahn",
-      "title": "Der abgefeilte zwölfte Zahn",
-      "category": "mechanik",
-      "summary": "In deiner Taschenuhr fehlt exakt der zwölfte Zahn des Hemmungsrads.",
-      "detail": "Kein Produktionsfehler – jemand hat ihn mit einer Präzisionsfeile entfernt, als sollte genau dieser Schlag nie vollständig greifen.",
-      "districtId": "zahnradgassen",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_maskenball_termin",
-      "title": "Maskenball ab 14:00",
+      "id": "F004",
+      "title": "Bruns Lieferzeit: Punkt 09:40",
       "category": "spur",
-      "summary": "Ab 14:00 Uhr versammelt sich der Adel im Salon der Gräfin.",
-      "detail": "Unter den goldenen Masken fallen die Zungen leichter als in den Sitzungssälen des Rates.",
+      "summary": "Schmiedin Brun Kessel liefert um genau 09:40 Uhr ein schweres Kettenglied an den Aufzug (Code 0940).",
+      "detail": "Der Lieferschein der Schmiede „Die Glut“ vermerkt Uhrzeit 09:40. Genau diese Ziffern öffnen dein eigenes altes Atelier-Schloss.",
       "districtId": "zahnradgassen",
       "decayLoops": 2,
       "anchorable": true
     },
     {
-      "id": "fakt_bolzen_auftrag",
-      "title": "Der heimliche Gegengewichts-Bolzen",
-      "category": "spur",
-      "summary": "Meisterin Martha goss heimlich einen schweren Sonderbolzen für den Chronarchen.",
-      "detail": "Der Auftraggeber zahlte in altem Gold und siegelte den Brief mit weißem Wachs aus dem Glasviertel.",
-      "districtId": "zahnradgassen",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_bote_glasviertel",
-      "title": "Der Bote vor Morgengrauen",
-      "category": "person",
-      "summary": "Lehrling Pip sah um 05:30 einen Boten mit weißem Wachssiegel an der Gießerei.",
-      "detail": "Der Bote trug die Livree des Rates und humpelte leicht am linken Bein.",
-      "districtId": "zahnradgassen",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_alte_skizze",
-      "title": "Vergilbte Chronarch-Skizze",
+      "id": "F005",
+      "title": "Notizseite 1 aus dem Tresor",
       "category": "geheimnis",
-      "summary": "Archivar Bramm besitzt Ur-Entwürfe des Chronarchen – mit deinen Initialen.",
-      "detail": "Das Papier ist brüchig, doch die Federführung der Zahlen gleicht deiner heutigen Handschrift bis ins Detail.",
-      "districtId": "zahnradgassen",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_passierschein_glasviertel",
-      "title": "Passierschein ins Glasviertel",
-      "category": "spur",
-      "summary": "Kurierin Jelena öffnet dir den Übergang ins Glasviertel.",
-      "detail": "Ein gestempelter Kurier-Ausweis erlaubt jederzeit den Aufstieg über die Kristalltreppen.",
+      "summary": "Im Tresor liegt eine Warnung vor einer brechenden „Feder“ im Turm – doch die Handschrift wirkt ungewohnt steif.",
+      "detail": "Der Satz lautet: ‚Hüte die gebrochene Feder im Uhrwerk.‘ Etwas an den Oberlängen der Buchstaben fühlt sich fremd an, wie abgepaust.",
       "districtId": "zahnradgassen",
       "decayLoops": 3,
       "anchorable": true
     },
     {
-      "id": "fakt_tiefenkais_weg",
-      "title": "Schmuggelweg in die Tiefenkais",
+      "id": "F006",
+      "title": "Grauzinn-Späne im Siebten Glied",
+      "category": "mechanik",
+      "summary": "In Bruns Kühlbottich glänzt sprödes Grauzinn statt zähem Schmiedeeisen – genau aus der Charge des Siebten Glieds.",
+      "detail": "Grauzinn zerfällt bei Kälte und starker Schwingung wie mürber Zucker. Für eine tragende Kielkette ist dieses Metall ein Todesurteil.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F007",
+      "title": "Pips Bote in grauer Livree",
       "category": "spur",
-      "summary": "Ein verborgener Lastenaufzug führt hinab zu Nebeldock 7.",
-      "detail": "Pip oder Jelena verraten dir den sicheren Einstieg in die Unterstadt.",
+      "summary": "Der junge Bote Pip sah vor Morgengrauen einen Mann in grauer Livree mit Zeitrat-Siegel über den Markt eilen.",
+      "detail": "Der Unbekannte steckte ein Päckchen bei der Kettenhalle durch und sprach kein Wort. Am Kragen trug er die graue Borte des Vorsitzenden.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F008",
+      "title": "Mathildes versteckter Hintergang",
+      "category": "spur",
+      "summary": "Bäckerin Mathilde hält hinter Backstube Z02 einen rauchfreien Durchgang unter den Dampfrohren unverschlossen.",
+      "detail": "Falls im Gießereihof die Luft brennt oder Rauch steht, führt ihr schmaler Gewölbegang alle Lehrlinge sicher auf den Marktplatz.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F009",
+      "title": "Dr. Fenns Traum vom Fallen",
+      "category": "person",
+      "summary": "Apotheker Ignaz Fenn erwacht schweißgebadet vom selben Sturz ins Weißmeer – und mischt dagegen Ankerwasser.",
+      "detail": "Er leugnet seine Visionen vor Kunden, doch sein Rezeptbuch ist voll mit Notizen über ‚seltsame Gleichzeitigkeit der Träume‘.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F010",
+      "title": "Wachtmeister Graus leerer Dienstbefehl",
+      "category": "person",
+      "summary": "Grau sperrt die Seilbahn auf Anordnung, doch auf seinem Marschbefehl fehlt das rote Entlastungssiegel.",
+      "detail": "Er flüchtet sich in Vorschriften, weil er ahnt, dass oben im Zeitrat jemand schmutzige Hände sauber halten will.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F011",
+      "title": "Fenn erwähnt eine „Uhr für die Ewigkeit“",
+      "category": "spur",
+      "summary": "Dr. Fenn erinnert sich vage, dass du vor Jahren im Geheimen an einer „Uhr für die Ewigkeit“ gerechnet hast.",
+      "detail": "Du selbst weißt nichts mehr davon, doch der alte Apotheker schwört, damals deine Berechnungen mit deinen Initialen gesehen zu haben.",
       "districtId": "zahnradgassen",
       "decayLoops": 3,
       "anchorable": true
     },
     {
-      "id": "fakt_evakuierung_rat",
-      "title": "Geheime Fluchtbarke des Rates",
-      "category": "geheimnis",
-      "summary": "Ratsherr Dorn lässt für 17:50 eine Luftbarke nur für den inneren Kreis betanken.",
-      "detail": "Während die Bevölkerung in der Schleife gefangen bleibt, will der Rat notfalls allein über den Nebel entkommen.",
-      "districtId": "glasviertel",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_portraet_glasviertel",
-      "title": "Das verhüllte Porträt",
+      "id": "F012",
+      "title": "Pips Vergleich mit der Frau im Turm",
       "category": "person",
-      "summary": "Gräfin Isolde bewahrt ein Porträt von dir als ‚Erster Konstrukteur‘ auf.",
-      "detail": "Gemalt vor Jahren – doch deine Erinnerungen an jene Zeit sind wie abgeschnitten.",
-      "districtId": "glasviertel",
-      "decayLoops": 2,
+      "summary": "Pip stutzt: „Du ziehst die Schultern genau wie die Frau, die früher manchmal allein am Pendelturm stand.“",
+      "detail": "Wenn er dich im Profil sieht, blitzt in dem Jungen eine vage Ähnlichkeit auf, die er selbst keinem bestimmten Tag zuordnen kann.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
       "anchorable": true
     },
     {
-      "id": "fakt_isolde_brief",
-      "title": "Isoldes ungesiegelter Brief",
-      "category": "geheimnis",
-      "summary": "‚Wenn die Stadt je zu brennen droht, halte die zwölf Stunden fest – bis ich zurückkehre.‘",
-      "detail": "Isolde übergibt dir den Schlüssel zu deiner eigenen Vergangenheit im Observatorium.",
-      "districtId": "glasviertel",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_maskenball_gefluester",
-      "title": "Passwort ‚AUREA-XII‘",
+      "id": "F013",
+      "title": "Überhitzter Blasbalg in Bruns Schmiede",
       "category": "mechanik",
-      "summary": "Beim Maskenball flüstern Eingeweihte das heutige Losungswort zum Uhrwerk.",
-      "detail": "Ohne dieses Wort bleiben die Aufzugsbrücken des Chronarchen blockiert.",
+      "summary": "Über der Zinnschmelze in Z03 klemmt ein morsches Ventil. Gegen 11:15 Uhr droht ein verheerender Funkenbrand.",
+      "detail": "Brun arbeitet übermüdet seit drei Uhr früh und übersieht das zitternde Manometer am Hauptbalg.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F014",
+      "title": "Bruns Geständnis nach dem Funkenbrand",
+      "category": "person",
+      "summary": "Aus dem Rauch um 11:15 gerettet, gesteht Brun: Der Zeitrat strich ihr den Etat für reines Eisen.",
+      "detail": "„Aurel verlangte Glanz für das Jubiläum“, flüstert sie. „Ich durfte zwischen Bankrott und Grauzinn wählen.“",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F015",
+      "title": "Jubiläum der Kielweihe (214 Jahre)",
+      "category": "spur",
+      "summary": "Meridian feiert 214 Jahre Kielweihe mit Maskenball um 14:00 und dem Erstschlag der neuen Jubiläumsglocke um 18:00.",
+      "detail": "Goldene Bänder schmücken den Marktplatz, während direkt darunter die alten Ketten knarren.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F016",
+      "title": "Zugang ins Glasviertel (Passierschein oder Schacht)",
+      "category": "spur",
+      "summary": "Entweder Graus gestempelter Wartungsschein oder Pips geheimer Dampfschacht öffnet dir den Weg ins Glasviertel.",
+      "detail": "Die Seilbahn von Kettenhalle Z07 trägt dich um zwölf Minuten nach oben auf die +14-Meter-Terrasse.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": false
+    },
+    {
+      "id": "F017",
+      "title": "Pips Schmuggelrohr unter der Rampe",
+      "category": "spur",
+      "summary": "Pip kennt ein Wartungsrohr neben Wache Nr. 4, durch das sogar kleine Lasten unbemerkt ins Uhrwerk passen.",
+      "detail": "Nur wer dem Straßenjungen wirklich zuhört und ihn nicht abspeist, erfährt von diesem versteckten Pfad.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F018",
+      "title": "Ankerwasser-Formel aus Weißmeersalz",
+      "category": "mechanik",
+      "summary": "Dr. Fenns Ankerwasser schützt zwar keinen Körper, bindet aber flüchtige Erinnerungsbilder an ein festes Sinnesanker-Ritual.",
+      "detail": "Ein Tropfen bitteres Salz auf der Zunge verlangsamt das Zerfasern von Erinnerungen über den 18:00-Atemzug hinweg.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F019",
+      "title": "Echte Notizseite mit Marrens Kürzeln",
+      "category": "spur",
+      "summary": "Im hinteren Fach deiner Werkbank steckt ein abgerissener Zettel voller uhrmacherischer Kurzzeichen: ‚Z7 / G-Ton / V.‘",
+      "detail": "Deine eigene flüssige Handschrift benutzt stets knappe Kürzel statt ausgeschriebener Wörter.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F020",
+      "title": "Bruns Ersatz-Spannbügel aus Rein-Eisen",
+      "category": "mechanik",
+      "summary": "In einer verrußten Kiste hütet Brun heimlich einen unvollendeten Bügel aus echtem, zähem Eisen.",
+      "detail": "Allein ersetzt er das Siebte Glied nicht mehr rechtzeitig vor sechs – doch als Stütze in der Herzkammer könnte er das Pendel entlasten.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F021",
+      "title": "Graus Wachbuch über unkontrollierte Fracht",
+      "category": "spur",
+      "summary": "Wachtmeister Grau notiert zwölf Tonnen Bronze an Kai 3 ohne jeden Wiegezettel des Zollamts.",
+      "detail": "Befehl von oben untersagte jede Verzögerung beim Abladen der Jubiläumsglocke.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F022",
+      "title": "Kälteprobe am Grauzinn-Splitter",
+      "category": "mechanik",
+      "summary": "Unter einem feuchten Lappen verliert der Grauzinn-Span binnen Sekunden seine Festigkeit und zerbröselt grau.",
+      "detail": "In großer Höhe über dem Weißmeer sinkt die Temperatur ab vier Uhr spürbar – das Metall wartet nur auf den ersten Stoß.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F023",
+      "title": "Mathildes Gerücht über den kalten Vesper",
+      "category": "person",
+      "summary": "Mathilde beobachtete Anselm Vesper heute schon um halb sechs lächelnd an deiner Ecke – freundlich wie an einem Feiertag.",
+      "detail": "Für einen Mann, der sonst nie vor sieben das Uhrwerk verlässt, wirkt dieser frühe Spaziergang verdächtig geplant.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F024",
+      "title": "Wachssiegel der Abgesandten",
+      "category": "spur",
+      "summary": "Das zerbrochene Siegel auf Bruns Auftragszettel zeigt nicht das Stadtwappen, sondern das Finanzzeichen des Hauses Aurel.",
+      "detail": "Die Gräfin selbst hat den Sparauftrag für die Kette gegengezeichnet.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F025",
+      "title": "Gräfin Seraphines gekürzter Wartungsetat",
+      "category": "geheimnis",
+      "summary": "Im Rathaus-Hauptbuch klafft im Titel ‚Kielketten-Pflege 213‘ ein Fehlbetrag von viertausend Goldkronen.",
+      "detail": "Wo sonst stählerne Prüfstifte bezahlt wurden, stehen nun nur noch schwammige Pauschalen ohne Gegenzeichnung.",
       "districtId": "glasviertel",
       "decayLoops": 2,
       "anchorable": true
     },
     {
-      "id": "fakt_observatorium_einladung",
-      "title": "Zugang zum Observatorium",
+      "id": "F026",
+      "title": "Der Prismen-Trick um 14:20 Uhr",
       "category": "spur",
-      "summary": "Empfehlung oder Schlüssel öffnen die Astrolabium-Kuppel.",
-      "detail": "Gräfin Isolde oder Kurierin Jelena öffnen dir den Weg hinauf zu den Wissenschaftlern.",
+      "summary": "Um 14:20 bricht das Südglas das Licht auf das Kassenbuch – und enttarnt unsichtbare Schrift: Das Geld floss ins Jubiläum.",
+      "detail": "Die Gräfin nutzte farblose Zitronengallustinte für die echte Umbuchung auf Maskenball und Jubiläumsglocke.",
       "districtId": "glasviertel",
       "decayLoops": 3,
       "anchorable": true
     },
     {
-      "id": "fakt_sprengung_1745",
-      "title": "Sabotage an den Tiefenkais (17:45)",
-      "category": "mechanik",
-      "summary": "Tarek wurde angeheuert, um 17:45 die Hauptventile von Dock 7 zu sprengen.",
-      "detail": "Der Auftrag stammt vom selben weißen Siegel wie Marthas Bolzen – jemand will verhindern, dass Beweise oder Boote entkommen.",
-      "districtId": "tiefenkais",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_nadia_schiff",
-      "title": "Nadias Nebelboot ‚Silberkiemen‘",
+      "id": "F027",
+      "title": "Casimirs Schuldschein bei Pell",
       "category": "spur",
-      "summary": "Kapitänin Nadia besitzt das einzige flugfähige Langstreckenboot im Dock.",
-      "detail": "Im Laderaum liegen Kisten mit knapper Medizin für die Dock-Klinik – ein harter Konflikt zwischen Ladung und Passagieren.",
-      "districtId": "tiefenkais",
+      "summary": "Lord Casimir Dray händigt seinen mit Kamm-Stempel beglaubigten Schuldschein aus – deinen Schlüssel zur Unterwelt an den Kais.",
+      "detail": "Dreihundert Kronen Schulden machen den spöttischen Neffen verletzlicher, als er vor den Masken zugibt.",
+      "districtId": "glasviertel",
       "decayLoops": 2,
       "anchorable": true
     },
     {
-      "id": "fakt_chrono_amnesie",
-      "title": "Die schleichende Chrono-Amnesie",
-      "category": "mechanik",
-      "summary": "Dr. Mohn belegt, dass jede Schleife Erinnerungen aller Bürger ausfranst.",
-      "detail": "Der Reset ist nicht kostenlos – bleibt die Stadt ewig in diesen 12 Stunden, verliert Meridian irgendwann sein ganzes Selbst.",
-      "districtId": "tiefenkais",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_resonanz_berechnung",
-      "title": "Gesteuerte Resonanz-Katastrophe",
-      "category": "mechanik",
-      "summary": "Prof. Voss beweist: Punkt 18:00 zündet ein innerer Impuls den Chronarchen.",
-      "detail": "Es ist kein natürlicher Defekt. Das zwölfte Zahnrad wird absichtlich als Auslöser missbraucht.",
-      "districtId": "observatorium",
-      "decayLoops": 2,
-      "anchorable": true
-    },
-    {
-      "id": "fakt_archiv_schluessel",
-      "title": "Archiv-Schlüssel des Observatoriums",
+      "id": "F028",
+      "title": "Die Rabenfrau-Maske aus G03",
       "category": "spur",
-      "summary": "Öffnet den Turm der Verbotenen Berechnungen.",
-      "detail": "Lukas Winter oder Prof. Voss händigen dir den schweren Messingschlüssel aus.",
-      "districtId": "observatorium",
+      "summary": "Maskenmacherin Isolde Vaux verleiht genau eine schwarze Rabenfrau-Maske für das innere Kabinett des Ballsaals.",
+      "detail": "Mit dieser Maske sprechen dich Wachen nicht an, sondern öffnen wortlos die Samtvorhänge.",
+      "districtId": "glasviertel",
       "decayLoops": 2,
       "anchorable": true
     },
     {
-      "id": "fakt_sprachwalze",
-      "title": "Die eigene Sprachwalze (Schleife 1)",
+      "id": "F029",
+      "title": "Maskenball-Passwort „Dritter Takt“",
       "category": "geheimnis",
-      "summary": "Auf Null-Siebens Messingwalze spricht deine eigene Stimme aus Schleife 1.",
-      "detail": "‚Mein Name ist ... und ich schließe heute das Werk, bevor das Aschmeer uns erreicht. Gideon, versprich mir, dass du mich weckst, wenn es vorbei ist.‘",
-      "districtId": "observatorium",
+      "summary": "Am Hinterzimmer des Aurel-Palais genügt die geflüsterte Losung: ‚Dritter Takt‘.",
+      "detail": "Die Tür führt in das stille Archivkabinett, in dem die Ratsprotokolle fernab der Walzermusik lagern.",
+      "districtId": "glasviertel",
       "decayLoops": 2,
       "anchorable": true
     },
     {
-      "id": "fakt_krieg_draussen",
-      "title": "Das Aschmeer draußen",
+      "id": "F030",
+      "title": "Das Dritte Gesicht: Protokoll des 17. Mondes",
       "category": "geheimnis",
-      "summary": "Hinter den Wolken brennt die Welt in einem verheerenden Ätherkrieg.",
-      "detail": "Meridian floh einst in den Himmel, weil unten nichts als glühende Asche übrig blieb.",
-      "districtId": "observatorium",
-      "decayLoops": 2,
+      "summary": "Im Hinterzimmer belegt das Protokoll des 17. Mondes: Eddas Warnung lag vor – und der Zeitrat lehnte sie ab.",
+      "detail": "Die Mehrheit stimmte gegen jede Verschiebung des Jubiläums. Ganz unten steht die wichtigste Unterschrift.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
       "anchorable": true
     },
     {
-      "id": "fakt_gideon_anker",
-      "title": "Gideons Äther-Anker",
+      "id": "F031",
+      "title": "Cato erkennt Ticks Werkbank-Lied",
       "category": "person",
-      "summary": "Groß-Konstrukteur Gideon Falk behält jede einzelne Schleife im Gedächtnis.",
-      "detail": "Er nutzt den Kern des Chronarchen als Schutzschild für die Stadt – und als persönlichen Gedächtnisanker.",
+      "summary": "Pianist Cato Lindqvist bricht sein Spiel ab: „Dieses Fis… woher kennt dein Blechspatz Lenores Lied?“",
+      "detail": "Er belegt ohne es zu ahnen, dass Tick eine uralte persönliche Erinnerung an Lenore Vesper trägt.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F032",
+      "title": "Zugang zum Uhrwerk (Roths Siegel oder Pips Rohr)",
+      "category": "spur",
+      "summary": "Bürgermeister Roths zitterndes Amtssiegel – oder Pips unterirdischer Schacht – öffnet das Tor in den Pendelturm.",
+      "detail": "Abseits der Prozession kommt niemand ohne diesen Durchlass am Aufzug des Uhrwerks vorbei.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": false
+    },
+    {
+      "id": "F033",
+      "title": "Fehlstelle von Vespers Taschenuhrkette",
+      "category": "spur",
+      "summary": "Im Wachs am Rand des 17.-Mond-Protokolls drückte sich ein halbrundes Kettenglied ein – Anselm Vespers Markenzeichen.",
+      "detail": "Er hat dieses Papier selbst zuletzt verschlossen, bevor es im Hinterzimmer verschwand.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F034",
+      "title": "Seraphines Befehl über Kai 3",
+      "category": "spur",
+      "summary": "Eine Beilage im Rathaus-Pult weist Kapitänin Mags Strand an, zwölf Tonnen Bronze unkontrolliert an Kai 3 zu löschen.",
+      "detail": "Die Gräfin schob das Risiko für die verrottenden Dockbohlen kurzerhand den Schmugglern zu.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F035",
+      "title": "Geflüster auf der Spiegelbrücke",
+      "category": "spur",
+      "summary": "Auf der hohen Spiegelbrücke flüstern Räte, man dürfe ‚den alten Uhrmacher nicht zu nah an das Zifferblatt lassen‘.",
+      "detail": "Man fürchtet dein Fachwissen noch immer mehr als einen technischen Defekt.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F036",
+      "title": "Seraphines wahre Schuldenlast",
+      "category": "person",
+      "summary": "Das Haus Aurel steht vor der Pleite; nur das Jubiläum sicherte der Gräfin neue Kredite der Kaufmannsgilde.",
+      "detail": "Ihre Kälte ist keine bloße Grausamkeit, sondern nackte Angst vor Armut und Gesichtsverlust.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F037",
+      "title": "Casimirs aufrichtige Furcht",
+      "category": "person",
+      "summary": "Hinter seinen Trinksprüchen gesteht Casimir leise, dass er lieber den Letzten spielt als feige auf das Boot zu fliehen.",
+      "detail": "Bei hohem Vertrauen entpuppt sich der Spötter als überraschend anständiger Zeuge.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F038",
+      "title": "Isoldes Doppelspiel als Spionin",
+      "category": "person",
+      "summary": "Isolde verkauft Geheimnisse gleichermaßen an Adel und Hafen – hält aber jede Akte über dich zurück.",
+      "detail": "In ihren Schubladen liegen drei unfertige Steckbriefe, alle ohne Namen.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F039",
+      "title": "Verhülltes Werkbild im Aurel-Palais",
+      "category": "spur",
+      "summary": "Unter einem Seidentuch im Salon hängt ein älteres Bild vom Bau der großen Turmuhr: Vesper und du Schulter an Schulter.",
+      "detail": "Auf der Messingplakette steht ‚Anselm Vesper & M. Marren – Hüter der Stunde‘.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F040",
+      "title": "Cato hört den Grundton tiefer sinken",
+      "category": "mechanik",
+      "summary": "Als Echo-Träger hört Cato den Grundton des Chronarchen jeden Tag um ein Achtelkomma tiefer brummen.",
+      "detail": "Das bedeutet physikalisch: Eine gewaltige Feder im Inneren wird von Durchlauf zu Durchlauf stärker überspannt.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F041",
+      "title": "Roths verschlossener Stempelschrank",
+      "category": "person",
+      "summary": "Bürgermeister Roth verwahrt das alte Notstandssiegel für den Zentralturm im zweiten Fach seines Schreibpults.",
+      "detail": "Solange kein Beweis auf seinem Tisch liegt, schiebt er die Verantwortung an jedes andere Amt weiter.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F042",
+      "title": "Catos Gegenton-Partitur",
+      "category": "mechanik",
+      "summary": "Cato hat am Flügel eine dreistimmige Gegenakkord-Reihe skizziert, die eine stehende Bronzeschwingung brechen kann.",
+      "detail": "Allein genügt sein Klavier nicht – erst im Uhrwerk mit Eddas Dämpfer entfaltet der Gegenton volle Kraft.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F043",
+      "title": "Seraphines Kandelaber-Prozession",
+      "category": "spur",
+      "summary": "Die Gräfin ordnete zwölf schwere Kandelaber und goldene Trosswagen direkt über der geschwächten Westkante an.",
+      "detail": "Zusätzliche Lasten erschweren das Gleichgewicht der Stadt kurz vor der sechsten Stunde.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F044",
+      "title": "Isoldes Archiv-Vermerk zu Pell",
+      "category": "spur",
+      "summary": "Isolde weiß, dass unten an den Kais ein Pfandleiher sogar abgelaufene Erinnerungen in Glas kauft.",
+      "detail": "Als Auftraggeber erscheint in den Schatten immer nur ein ‚feiner Mantel aus dem Turm‘.",
+      "districtId": "glasviertel",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F045",
+      "title": "Vespers freundliche Morgen-Zufälle",
+      "category": "geheimnis",
+      "summary": "Jeden Morgen begegnet dir Anselm Vesper ‚zufällig‘ gut gelaunt – und hält dich höflich von deiner Spur ab.",
+      "detail": "Sein Lächeln wirkt herzlich und väterlich, doch stets genau dann, wenn du aufbrechen willst, taucht er mit einer Erinnerung auf.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F046",
+      "title": "Mags’ ungeprüfte Bronze-Ladung an Kai 3",
+      "category": "spur",
+      "summary": "Kapitänin Mags Strand entlud zwölf Tonnen Glockenerz ohne Waage – und schämt sich für ihren blinden Gehorsam.",
+      "detail": "Auf ihren Planken klebt noch roter Abrieb der schweren Gegengewichte für die Jubiläumsglocke.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F047",
+      "title": "Barnabas’ Gezeiten des Nebelatems",
+      "category": "mechanik",
+      "summary": "Fährmann Barnabas belegt: Der Nebel weicht auf Schlag einer Turmuhr exakt um 17:50 im Südosten für acht Minuten.",
+      "detail": "Kein natürliches Meer richtet seinen Atem nach Zahnrädern. Diese Regelmäßigkeit verrät das Zeitschloss.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F048",
+      "title": "Yaras Messung: 43.200 Sekunden, Abweichung null",
+      "category": "mechanik",
+      "summary": "Yara Selks geeichte Quarzpendel zeigen: Jeder Tag dauert exakt 43.200 Sekunden ohne die geringste Streuung.",
+      "detail": "Ihre Statistik beweist unumstößlich, dass Meridian in einem künstlich getakteten Mechanismus hängt.",
+      "districtId": "tiefenkais",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F049",
+      "title": "Pells echte und gefälschte Phiolen",
+      "category": "geheimnis",
+      "summary": "Mordecai Pell verkauft verlorene Erinnerungs-Phiolen – doch zwei davon tragen gefälschte Etiketten von Vespers Hand.",
+      "detail": "Jemand streut falsche Spuren in dein vergessenes Wissen, damit du den wahren Grund der Schleife nicht findest.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F050",
+      "title": "Kutter „Weiße Witwe“: Zwölf Plätze",
+      "category": "spur",
+      "summary": "Mags’ schlanker Nebelkutter fasst höchstens zwölf Personen; bei dreizehn sinkt das Schiff im Weißmeer.",
+      "detail": "An der Reling hängen zwölf Laternen – und am Pier warten weit mehr als zwölf verängstigte Menschen.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F051",
+      "title": "Lenore ist am Tag Null gestorben",
+      "category": "schlussfolgerung",
+      "summary": "In der Herzkammer stürzte Lenore beim ersten Bruch am Tag Null. Nur die Zeitschleife hält sie in diesem Tag am Leben.",
+      "detail": "Ihr fehlendes Spiegelbild und Vespers stets doppelt gedeckter Tisch bezeugen es: Draußen nach 18:00 Uhr gibt es für sie kein Morgen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F052",
+      "title": "Die Herzfeder zehrt an Marrens Erinnerung",
+      "category": "schlussfolgerung",
+      "summary": "Du selbst spannst die Herzfeder mit deinem Gedächtnis. Jede Wiederholung verbrennt ein Stück deiner eigenen Vergangenheit.",
+      "detail": "Fenns Wärme-Messung, die flackernde Standuhr und Ticks immer helleres Klicken zeigen: Dein Vergessen ist der Treibstoff der Maschine.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F053",
+      "title": "Der Absturz um 18:00 ist real",
+      "category": "schlussfolgerung",
+      "summary": "Kein Blendwerk, kein Traum: Jeden Abend bricht die Kielkette wirklich, und der Chronarch zieht die Stadt in letzter Sekunde zurück.",
+      "detail": "Alle Schmerzen, Ängste und Brüche zwischen sechs und sechs Uhr sind echt – die Zeit löscht sie nur wieder vom Zifferblatt.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F054",
+      "title": "Es gibt einen rettenden Ausweg für Meridian",
+      "category": "schlussfolgerung",
+      "summary": "Mit Lenores Dämpfer-Skizze, Eddas Rechnung, Catos Gegenton und verlässlichen Freunden lässt sich der Schlag abfangen.",
+      "detail": "Wird die Schwingung des Siebten Glieds halbiert und neutralisiert, übersteht die Stadt 18:01 ohne Absturz und ohne Schleifen-Gefängnis.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F055",
+      "title": "Seekarte vom Gestade im Südosten",
+      "category": "spur",
+      "summary": "In Barnabas’ Fährhaus T04 liegt eine salzfleckige Karte: Hinter der Nebelwand gibt es festes Land und grünes Gras.",
+      "detail": "Niemand in den oberen Vierteln weiß noch vom Gestade – dort unten ruht die letzte Hoffnung auf Flucht.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F056",
+      "title": "Kielkammer Glied 7 am 37°-Ausleger",
+      "category": "mechanik",
+      "summary": "In der Kielkammer T09 unter Kai 3 zeigen die Grauzinn-Bolzen von Kette 7 schon am Nachmittag feine Ermüdungsrisse.",
+      "detail": "Genau bei siebenunddreißig Grad trägt diese einzelne Kette das Gewicht des südöstlichen Sektors.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F057",
+      "title": "Fenn misst verlorene innere Wärme",
+      "category": "person",
+      "summary": "Apotheker Fenn sagt fassungslos: „Etwas Warmes verlässt Sie jede Nacht, Marren – als würden Sie ausbrennen.“",
+      "detail": "Jedes Mal, wenn du eine alte Spur vergisst, fällt dein Ruhepuls am Morgen um einen Schlag tiefer.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F058",
+      "title": "Zifferblatt der Standuhr „Die Heimkehr“",
+      "category": "spur",
+      "summary": "Im Atelier flackern auf dem Glas der Standuhr ‚Die Heimkehr‘ stumme Erinnerungsfetzen wie Glut im Takt.",
+      "detail": "Wenn im Gedankenpalast eine Erinnerung verblasst, zuckt dort drüben der Sekundenzeiger doppelt.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F059",
+      "title": "Tick klickt heller bei jedem Verlust",
+      "category": "spur",
+      "summary": "Je mehr du vergisst, desto klarer und lauter klickt das Federwerk in deinem Uhrwerk-Spatz Tick.",
+      "detail": "Der Vogel nimmt jedes verlorene Bild als reinen Takt auf, bis du selbst ihn eines Tages nicht mehr erkennst.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F060",
+      "title": "Marrens Entlassung vor drei Jahren",
+      "category": "geheimnis",
+      "summary": "Im Jahr 211 maß Marren Haarrisse im Siebten Glied und warnte den Zeitrat. Vesper entließ sie – angeblich zum Schutz.",
+      "detail": "Offiziell hieß es, du seist überarbeitet. In Wahrheit fürchtete der Rat Panik unter den Gästen der Stadt.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F061",
+      "title": "Radierspuren auf Seite 1: Ursprünglich „Kette“",
+      "category": "geheimnis",
+      "summary": "Unter grellem Licht offenbart Seite 1 Radierspuren: Über das Wort ‚Feder‘ wurde geschrieben – darunter stand ‚Kette‘.",
+      "detail": "Die ursprüngliche Notiz warnte nicht vor einer Feder, sondern vor Vespers Taschenuhrkette.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F062",
+      "title": "Vesper stimmte gegen Eddas Warnung",
+      "category": "geheimnis",
+      "summary": "Am 17. Mond stimmte Anselm Vesper als Vorsitzender gegen Eddas Resonanz-Warnung – seine verborgene Hauptschuld.",
+      "detail": "Während er dir gegenüber stets Verständnis heuchelte, blockierte sein Votum jede Rettung vor dem Jubiläum.",
+      "districtId": "glasviertel",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F063",
+      "title": "Die wahre Schleifenzahl ist 1.213",
+      "category": "geheimnis",
+      "summary": "Ein verborgenes Zählwerk tief unter der zwölften Rippe des Chronarchen steht bereits auf 1.213 Wiederholungen.",
+      "detail": "Du stehst nicht an Tag eins. Du hängst seit über drei Jahren in ein und demselben dritten Nebelmond fest.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true
+    },
+    {
+      "id": "F064",
+      "title": "Tick pfeift Lenores Werkbank-Lied",
+      "category": "geheimnis",
+      "summary": "Die vier schlichten Takte des Uhrwerk-Spatzes sind das alte Werkbank-Lied, das du der kleinen Lenore beibrachtest.",
+      "detail": "Es erinnert dich an euer letztes Versprechen in der Herzkammer: ‚Morgen reparieren wir es zusammen.‘",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F065",
+      "title": "Eigenfrequenz der Jubiläumsglocke",
+      "category": "mechanik",
+      "summary": "Eddas Orrery beweist: Der Bronzeklang der Jubiläumsglocke trifft exakt die Eigenfrequenz des Siebten Glieds.",
+      "detail": "Wenn die Glocke um Punkt sechs Uhr schlägt, schaukelt die Resonanz das spröde Grauzinn unaufhaltsam entzwei.",
+      "districtId": "observatorium",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F066",
+      "title": "Konstruktionspläne des Chronarch im Archiv",
+      "category": "geheimnis",
+      "summary": "Im Archiv der Messungen O03 liegen die Originalpläne des Chronarchen – mit exakt deiner eigenen Handschrift am Rand.",
+      "detail": "Deine alte Abkürzung ‚M.M.‘ prangt unter dem Entwurf der Herzfeder. Der Schock lässt selbst Tick verstummen.",
+      "districtId": "observatorium",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F067",
+      "title": "Identisches Uhrmacherzeichen auf Werkzeug & Chronarch",
+      "category": "spur",
+      "summary": "Das winzige Halbmond-und-Zahnrad-Zeichen auf deinem Werkbank-Stichel sitzt ebenso am Zifferblatt des Chronarchen.",
+      "detail": "Keine fremde Gilde schlägt exakt dieselbe Punze in Messing.",
+      "districtId": "observatorium",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F068",
+      "title": "Abkürzungsvergleich entlarvt Seite 1",
+      "category": "spur",
+      "summary": "Echte Blätter aus deiner Feder kürzen ‚Herzfeder‘ stets als ‚HF‘ ab; Seite 1 schreibt jedes Wort feierlich aus.",
+      "detail": "Ein Fälscher hat sich an deinen Buchstaben versucht, aber deinen Arbeitsrhythmus nicht begriffen.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F069",
+      "title": "Lenores halbfertige Dämpfer-Skizze",
+      "category": "mechanik",
+      "summary": "Auf Lenores Werkbank liegt der geniale Entwurf eines Resonanz-Dämpfers, der die Glockenschwingung halbieren kann.",
+      "detail": "Ihr fehlen nur Eddas genaue Koeffizienten aus dem Observatorium, um das Prinzip fertigzustellen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F070",
+      "title": "Lenores fehlendes Spiegelbild",
+      "category": "geheimnis",
+      "summary": "Im blanken Messingspiegel der Zahnradkathedrale wirft die Kerze hinter Lenore nur leeres Flimmern zurück.",
+      "detail": "Die Maschine hält ihre lebendige Gegenwart fest, doch der Lichtbruch im Spiegel verweigert ihr eigenes Bild.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F071",
+      "title": "Vespers stets für zwei gedeckter Tisch",
+      "category": "person",
+      "summary": "In Vespers Arbeitsnische am Zeitratssaal stehen jeden Tag zwei unberührte Porzellantassen neben Lenores Namen.",
+      "detail": "Er lebt jeden Tag wie ein letztes gemeinsames Frühstück vor dem großen Schweigen.",
       "districtId": "uhrwerk",
       "decayLoops": 2,
       "anchorable": true
     },
     {
-      "id": "fakt_sabotage_netzwerk",
-      "title": "Schlussfolgerung: Das weiße Siegel",
+      "id": "F072",
+      "title": "Fenwicks heimliche Meldungen an Vesper",
+      "category": "person",
+      "summary": "Assistent Fenwick Aldous kopiert Eddas tägliche Resonanzwerte um zwölf Uhr und schickt sie direkt an Anselm Vesper.",
+      "detail": "Er glaubte naiv, der Vorsitzende wolle die Stadt damit heimlich vor Panik bewahren.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F073",
+      "title": "Vespers Satz: „Ich habe sie nie gehen lassen“",
+      "category": "person",
+      "summary": "Wenn Anselm Vesper über seine Tochter spricht, rutscht ihm im Flüsterton heraus: „Ich habe sie nie gehen lassen.“",
+      "detail": "Kein Vater einer sechzehnjährigen Lebenden spricht im Schatten der Zeit so endgültig.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F074",
+      "title": "Gleiche Tintenstärke, falsche Strichführung",
+      "category": "spur",
+      "summary": "Unter der Lupe verrät Seite 1 zwar dieselbe Eisengallustinte aus deiner Werkstatt, aber zu langsames Absetzen.",
+      "detail": "Anselm Vesper kannte sogar deine Tintenrezeptur – und malte deine Schrift nach.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F075",
+      "title": "Lenore kennt kein Datum nach dem 3. Nebelmond",
+      "category": "person",
+      "summary": "Fragt man Lenore nach dem kommenden vierten Nebelmond, stockt sie verwirrt und wechselt rasch das Thema.",
+      "detail": "Ihr ganzer Horizont endet wie eine sauber abgeschnittene Filmrolle exakt vor sechs Uhr.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F076",
+      "title": "Tick pfeift in Lenores Nähe leiser",
+      "category": "spur",
+      "summary": "Tritt man mit Tick vor Lenores Werkbank, sinkt sein helles Pfeifen zu einem behutsamen Summen herab.",
+      "detail": "Als wollte der kleine Vogel das Mädchen nicht mit einer fremden Zeit erschrecken.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F077",
+      "title": "Martas Visionen sind echte Echo-Spuren",
+      "category": "geheimnis",
+      "summary": "Schwester Marta Wends innere Bilder von tausend Morgenröten sind keine Gebete – sie spürt die 1.213 Wiederholungen.",
+      "detail": "Wie Fenn, Pip und Cato empfängt sie Leckströme aus dem überzogenen Federmotor des Chronarchen.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F078",
+      "title": "Motto des Ordens der Letzten Stunde",
+      "category": "spur",
+      "summary": "An der Kapelle O04 steht eingemeißelt: „Die Stunde richtet nicht, sie erinnert.“",
+      "detail": "Der Orden missversteht den täglichen Fall als heilige Gnade, statt als Warnung vor verdrängter Schuld.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F079",
+      "title": "Vespers Splitterfeder in der Herzkammer",
+      "category": "mechanik",
+      "summary": "Neben deiner Herzfeder verbirgt eine zweite, feine Splitterfeder Vespers eigenen Geist vor dem täglichen Vergessen.",
+      "detail": "Während du jede Nacht zerbröckelst, erinnert sich Anselm lückenlos an jeden einzelnen deiner 1.213 Versuche.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F080",
+      "title": "Echo der Früheren: „Tag 412, Brun lachte“",
+      "category": "person",
+      "summary": "Der Automat der Früheren spielt dein eigenes früheres Tagebuch: ‚Tag 412: Brun lachte um 11:14.‘",
+      "detail": "Dein früheres Ich sammelte kleine Kostbarkeiten der Menschen, um im Nebel des Vergessens nicht abzustumpfen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F081",
+      "title": "Pells eigene echte Erinnerungs-Phiole",
+      "category": "geheimnis",
+      "summary": "Pfandleiher Pell händigt freiwillig eine gläserne Phiole aus: Sie enthält dein echtes Bild vom Bau der Herzfeder 17:59.",
+      "detail": "Im letzten Augenblick des Tages Null habt ihr nicht geschwiegen, sondern gemeinsam geschraubt.",
+      "districtId": "tiefenkais",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F082",
+      "title": "Rhythmus-Passage der Zahnradkathedrale",
+      "category": "mechanik",
+      "summary": "Die gewaltigen Räder über dem Zeitratssaal schlagen im Drei-gegen-Vier-Takt; wer ihn kennt, passiert gefahrlos zur Herzkammer.",
+      "detail": "Cato und Lenore kennen diesen Rhythmus im Schlaf – er entspricht exakt den Takten von Ticks Lied.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F083",
+      "title": "Lenores letztes Versprechen in der Herzkammer",
+      "category": "geheimnis",
+      "summary": "In deiner wiederkehrenden Traumstimme hörst du deine eigene Hand: ‚Morgen reparieren wir es zusammen, Lenore.‘",
+      "detail": "Dieses Versprechen an deine tote Patin wurde zum seelischen Anker, aus dem der Chronarch überhaupt erst entstand.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F084",
+      "title": "Glockenseil der Jubiläumsglocke in der Stube",
+      "category": "mechanik",
+      "summary": "In der oberen Glockenstube hängt das dicke Hanfseil frei zugänglich – wer vor sechs Uhr läutet, reißt die Stadt hinab.",
+      "detail": "Marta glaubt darin das Zeichen der Gnade zu erkennen, falls man nicht das Rettende wagt.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F085",
+      "title": "Eddas fertige Dämpfer-Gleichung",
+      "category": "mechanik",
+      "summary": "Mit Lenores Skizze und den Kielkammer-Werten berechnet Prof. Edda Lindgren-Voss die exakte Gegenschwingung.",
+      "detail": "Fügt man Bruns Spannbügel ein und schlägt Cato den Gegenakkord, verliert der 18:00-Schlag seine zerstörerische Spitze.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F086",
+      "title": "Die zwölf Namen für die „Weiße Witwe“",
+      "category": "person",
+      "summary": "Brun, Pip, Mathilde, Fenn, Grau, Seraphine, Casimir, Isolde, Cato, Roth, Yara, Edda – zwanzig suchen Rettung für zwölf Bänke.",
+      "detail": "Jede Entscheidung am Steg ab 17:50 lässt bekannte Gesichter zurück am Pier.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F087",
+      "title": "Vespers Schwäche bei Lenore",
+      "category": "person",
+      "summary": "Anselm Vesper bleibt gegen jede Vernunft taub – außer Lenore selbst sieht ihm in die Augen und bittet um Loslassen.",
+      "detail": "Nur bei höchstem Vertrauen (Stufe 5) hat seine Tochter die Kraft, den eigenen Vater aus dem Käfig zu lösen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F088",
+      "title": "Chronarch als Atemzug, nicht als Kopie",
+      "category": "mechanik",
+      "summary": "Die Frühere notierte: Die Menschen in Meridian sind keine Kopien – jeder Reset ist ein echter angehaltener Atemzug.",
+      "detail": "Deshalb schmerzt jedes Leid vor 18:00 wirklich, auch wenn um 06:00 alle Wunden von der Tafel gewischt scheinen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 3,
+      "anchorable": true
+    },
+    {
+      "id": "F089",
+      "title": "Die Gefahr der zu frühen Wahrheit (16:50)",
+      "category": "geheimnis",
+      "summary": "Erfährt Lenore ohne Vertrauen ihren eigenen Tod am Tag Null, flieht sie um 16:50 verzweifelt und erschüttert die Schleife.",
+      "detail": "Behutsamkeit ist Pflicht: Die sechzehnjährige Uhrmacherin braucht Halt, bevor sie ihre Wahrheit tragen kann.",
+      "districtId": "uhrwerk",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F090",
+      "title": "Fenwicks Schlüssel zum Nebenarchiv",
+      "category": "spur",
+      "summary": "Unterstützt statt angeklagt, vertraut Fenwick dir seinen Messingschlüssel zu den obersten Aktenmappen an.",
+      "detail": "Ohne den Schlüssel bleiben einige alte Protokolle hinter den Glasschränken von O03 verborgen.",
+      "districtId": "observatorium",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F091",
+      "title": "Casimirs Schuldschein-Tausch mit Pell",
+      "category": "spur",
+      "summary": "Casimirs Schuldschein bewegt Pell dazu, statt leerer Kopien das echte Glasfach unter der Theke zu öffnen.",
+      "detail": "Ein feiner Stempel aus dem Glasviertel gilt unten am Wasser noch immer als Währung für Wahrheit.",
+      "districtId": "tiefenkais",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F092",
+      "title": "Graus Aussage über Bruns Unschuld",
+      "category": "person",
+      "summary": "Wachtmeister Grau sichert Bruns Geständnis amtlich ab – im Ernstfall als Zeuge gegen die Ratsführung.",
+      "detail": "Recht und Gewissen finden in seinem Dienstbuch endlich zusammen.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 2,
+      "anchorable": true
+    },
+    {
+      "id": "F093",
+      "title": "Das Schlaflager der ruhigen Resignation",
+      "category": "geheimnis",
+      "summary": "Wer im Atelier trotz aller Uhren einfach liegen bleibt und den Tag verschläft, entzieht sich für einen Atemzug dem Lauf.",
+      "detail": "Tick sitzt wach auf dem Pfosten, doch selbst ein Vogel zwingt niemanden aus den Federn.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": false
+    },
+    {
+      "id": "F094",
+      "title": "Schluss S01: Grauzinn-Pfusch im Siebten Glied",
       "category": "schlussfolgerung",
-      "summary": "Ein koordiniertes Netzwerk zwischen Rat, Gießerei und Tiefenkais bereitet den 18:00-Impuls vor.",
-      "detail": "Der Sonderbolzen und der geheime Bote gehören zusammen – jemand hält den Mechanismus absichtlich auf Kurs.",
+      "summary": "Das um 09:40 gelieferte Siebte Glied besteht aus brüchigem Grauzinn – die Kielkette ist ab dem ersten Schlag gefährdet.",
+      "detail": "Verknüpfung von Lieferzeit 09:40 (F004) und Grauzinn-Spänen (F006): Die Stadt trägt an ihrem 37°-Ausleger eine Zeitbombe aus billigem Metall.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F095",
+      "title": "Schluss S02: Das Dritte Gesicht des Zeitrats",
+      "category": "schlussfolgerung",
+      "summary": "Der Zeitrat kannte die Gefahr vor dem Jubiläum und lenkte dennoch Wartungsgeld in Prunk und Glocke um.",
+      "detail": "Verknüpfung des 17.-Mond-Protokolls (F030) mit dem Prismen-Trick (F026): Politik und Eitelkeit öffneten dem Absturz die Tür.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F096",
+      "title": "Schluss S03: Die Schleife ist eine Maschine",
+      "category": "schlussfolgerung",
+      "summary": "43.200 Sekunden ohne Streuung und getaktete Nebelgezeiten beweisen: Die Wiederholung läuft über ein Uhrwerk.",
+      "detail": "Verknüpfung von Yaras Messung (F048) und Barnabas’ Nebelatem (F047): Hinter der Katastrophe steht ein künstliches Getriebe.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F097",
+      "title": "Schluss S04: Ich selbst habe den Chronarch gebaut",
+      "category": "schlussfolgerung",
+      "summary": "Die eigenen Kürzel auf den Konstruktionsplänen und auf Tick belegen: Du selbst bist Erbauerin der Schleifenmaschine.",
+      "detail": "Verknüpfung der Pläne (F066) mit deiner Punze (F067): Am 3. Nebelmond um 17:59 hast du selbst die Herzfeder gespannt.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F098",
+      "title": "Schluss S05: Anselm Vesper ist der Gegenspieler",
+      "category": "schlussfolgerung",
+      "summary": "Dein alter Lehrmeister stimmte gegen jede Warnung und lenkt dich jeden Morgen bewusst vom Ziel weg.",
+      "detail": "Verknüpfung von Vespers Gegenstimme (F062) und seinen Morgen-Zufällen (F045): Nicht Hass, sondern väterliche Verzweiflung leitet ihn.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F099",
+      "title": "Schluss S06: Seite 1 ist eine Fälschung",
+      "category": "schlussfolgerung",
+      "summary": "Unter ‚Feder‘ stand ursprünglich ‚Kette‘: Vesper veränderte deine eigene Notizseite im Tresor.",
+      "detail": "Verknüpfung der Radierspur (F061) mit deinem Abkürzungsstil (F068): Dein früheres Ich wollte dich vor Vespers Taschenuhrkette warnen.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F100",
+      "title": "Schluss S10: Tresor-Kombination 0940 geknackt",
+      "category": "schlussfolgerung",
+      "summary": "Bruns Lieferzeit 09:40 passt auf das Zahlenschloss deines eigenen Ateliers – dein früheres Ich nutzte sichere Alltagsanker.",
+      "detail": "Du wusstest früher, dass du selbst die Uhrzeiten am ehesten behältst.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F101",
+      "title": "Schluss S11: Aurels Sparkurs erzwang den Pfusch",
+      "category": "schlussfolgerung",
+      "summary": "Nicht Gier der Schmiedin, sondern das Siegel der Gräfin drückte das Grauzinn in die Kielkette.",
+      "detail": "Mit diesem Wissen trittst du Brun und dem Haus Aurel auf Augenhöhe entgegen.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F102",
+      "title": "Schluss S12: Rauchfrei durch Mathildes Gewölbe",
+      "category": "schlussfolgerung",
+      "summary": "Mathildes versteckter Gang schützt beim 11:15-Funkenbrand alle Lehrlinge hinter der Schmiede.",
+      "detail": "Ein trockener Bäcker-Ausweg wiegt oft schwerer als jedes Amtsdekret.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F103",
+      "title": "Schluss S13: Echo-Träger in allen Schichten",
+      "category": "schlussfolgerung",
+      "summary": "Fenns Träume und Pips verlorene Erinnerungen sind keine Krankheit, sondern Lecks der Chronarch-Feder.",
+      "detail": "Du leidest nicht allein am Zeitbruch – Meridian selbst atmet das Gestern aus.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F104",
+      "title": "Schluss S14: Ankerwasser als Gedächtnisschutz",
+      "category": "schlussfolgerung",
+      "summary": "Weißmeer-Salz schirmt Sinnesbilder gegen das nächtliche Ausbrennen ab.",
+      "detail": "Damit lässt sich Dr. Fenns Mittel als praktisches Werkzeug für das Überdauern von Fakten deuten.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F105",
+      "title": "Schluss S15: Graus verweigertes Entlastungssiegel",
+      "category": "schlussfolgerung",
+      "summary": "Der Zeitrat ließ Wachtmeister Grau bewusst ohne rechtliche Deckung auf Posten stehen.",
+      "detail": "Sobald er das durchschaut, lockert sich seine Furcht vor den Formularen.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F106",
+      "title": "Schluss S16: Pips grauer Bote kam von Vesper",
+      "category": "schlussfolgerung",
+      "summary": "Der frühe Bote am Marktplatz trug Vespers Farben und sicherte die morgendliche Ordnung im Sinne des Vorsitzenden.",
+      "detail": "Schon vor sechs Uhr dreißig bereitet Anselm unauffällig deine Laufwege vor.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F107",
+      "title": "Schluss S17: Frostbruch-Risiko vor Abend",
+      "category": "schlussfolgerung",
+      "summary": "Die Kälte am 37°-Ausleger macht das Grauzinn schon vor dem Glockenschlag spröde.",
+      "detail": "Darum genügt am Abend ein einziger Resonanzstoß zum völligen Riss.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F108",
+      "title": "Schluss S18: Zweierlei Schutz durch Bruns Bügel",
+      "category": "schlussfolgerung",
+      "summary": "Bruns verheimlichter Eisenbügel eignet sich nicht als Gliedersatz, wohl aber als Gegenlager in der Herzkammer.",
+      "detail": "Ehrliches Handwerk greift später direkt in das große Uhrwerk ein.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F109",
+      "title": "Schluss S19: Jubiläums-Prunk als Kredit-Fassade",
+      "category": "schlussfolgerung",
+      "summary": "Gräfin Seraphine finanzierte mit den gestrichenen Kettengeldern ihren eigenen bankrotten Kredit.",
+      "detail": "Der Glanz im Glasviertel ruht vollständig auf fremder Gefahr.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F110",
+      "title": "Schluss S20: Zutritt zum Kabinett ‚Dritter Takt‘",
+      "category": "schlussfolgerung",
+      "summary": "Rabenfrau-Maske und das Passwort ‚Dritter Takt‘ brechen die Tür zum geheimen Ratsarchiv auf.",
+      "detail": "Isoldes Doppelspiel verschafft dir direkten Zugang zu den echten Papieren.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F111",
+      "title": "Schluss S21: Vespers Kette am Tatort",
+      "category": "schlussfolgerung",
+      "summary": "Der Abdruck einer Taschenuhrkette im Wachs beweist Vespers persönliche Anwesenheit beim Verschließen der Warnung.",
+      "detail": "Er überließ das Protokoll nicht einmal seinem Schreiber.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F112",
+      "title": "Schluss S22: Der unkontrollierte Glocken-Transport",
+      "category": "schlussfolgerung",
+      "summary": "Ratsbefehl und fehlender Wiegezettel verknüpfen Seraphines Kassen mit der Überlast an Kai 3.",
+      "detail": "Mags Strand wurde bewusst aus der Verantwortung gedrängt.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F113",
+      "title": "Schluss S23: Tick trägt Lenores Lied",
+      "category": "schlussfolgerung",
+      "summary": "Catos Erinnerung an Lenore verbindet deinen stummen Uhrwerk-Spatz direkt mit Vespers Tochter.",
+      "detail": "Die vier gepfiffenen Takte stammen aus einer glücklichen Zeit vor der Entlassung.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F114",
+      "title": "Schluss S24: Spannungszuwachs im Himmelswerk",
+      "category": "schlussfolgerung",
+      "summary": "Catos tiefer werdender Grundton zeigt, dass das Federwerk nach 1.213 Tagen am Rand seiner Belastung arbeitet.",
+      "detail": "Die Schleife lässt sich nicht gefahrlos unendlich weiter drehen.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F115",
+      "title": "Schluss S25: Das gespaltene Freundes-Erbe",
+      "category": "schlussfolgerung",
+      "summary": "Das verhüllte Gemälde im Palais zeigt, dass Marren und Vesper einst untrennbare Partner vor der Entlassung waren.",
+      "detail": "Deine Vertreibung im Jahr 211 war der Riss, aus dem alle späteren Lügen wuchsen.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F116",
+      "title": "Schluss S26: Verdrängung hinter Roths Stempel",
+      "category": "schlussfolgerung",
+      "summary": "Bürgermeister Roth wusste nichts von den exakten Zahlen – weil er sich weigerte hinzusehen.",
+      "detail": "Konfrontiert mit echten Papieren gibt sein Zögern nach.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F117",
+      "title": "Schluss S27: Casimirs Ehrenwert unter der Maske",
+      "category": "schlussfolgerung",
+      "summary": "Der spöttische Lord gibt freiwillig seinen letzten Schutz auf, um andere auf dem Kutter vorzulassen.",
+      "detail": "Schuld und Eitelkeit wiegen am Ende weniger als sein Gewissen.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F118",
+      "title": "Schluss S28: Isoldes geheimes Dossier",
+      "category": "schlussfolgerung",
+      "summary": "Die Spionin hütet aus Respekt vor deinem alten Ich mehr Unterlagen, als sie auf dem Markt verkauft.",
+      "detail": "Ihr Wissen bildet die Brücke zwischen Glasviertel und Pells Pfandhaus.",
+      "districtId": "glasviertel",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F119",
+      "title": "Schluss S29: Geplanter Durchgang zum Gestade",
+      "category": "schlussfolgerung",
+      "summary": "Barnabas’ Acht-Minuten-Fenster um 17:50 fällt genau in die letzte sichere Zeit vor dem 18:00-Schlag.",
+      "detail": "Wer fliehen will, muss bis siebzehn Uhr achtundfünfzig durch das Ausatmen des Nebels stoßen.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F120",
+      "title": "Schluss S30: Zwölf Seelen, kein Titel",
+      "category": "schlussfolgerung",
+      "summary": "Die Kapazität der ‚Weißen Witwe‘ zwingt zu einer namentlichen Auswahl unter allen Bewohnern.",
+      "detail": "Mags zählt Menschenleben – keine Siegelringe aus dem Glasviertel.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F121",
+      "title": "Schluss S31: Gefälschte Vergangenheit bei Pell",
+      "category": "schlussfolgerung",
+      "summary": "Vesper kauft verlorene Gedächtnis-Splitter auf und schiebt Pell falsche Phiolen unter, um deine Suche umzulenken.",
+      "detail": "Die Manipulation reicht bis in die tiefsten Winkel der Kais hinab.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F122",
+      "title": "Schluss S32: Casimirs Schlüssel zu Pells Tresor",
+      "category": "schlussfolgerung",
+      "summary": "Mit dem beglaubigten Schuldschein rückt Mordecai Pell seine unterste echte Phiole heraus.",
+      "detail": "Dort wartet das Bild der zwölften Stunde am Tag Null.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F123",
+      "title": "Schluss S33: Der gemeinsame Bau um 17:59",
+      "category": "schlussfolgerung",
+      "summary": "Pells echte Phiole belegt: Du und Vesper habt im Trümmerstaub gemeinsam die Herzfeder gesetzt.",
+      "detail": "Niemand zwang dich – deine eigene Verzweiflung schloss den Kreis.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F124",
+      "title": "Schluss S34: Glied 7 unter doppeltem Druck",
+      "category": "schlussfolgerung",
+      "summary": "Die zwölf Tonnen Bronzegewicht an Kai 3 und die Haarrisse in T09 zeigen die ganze mechanische Falllinie.",
+      "detail": "Wenn oben die Glocke schlägt, zerreißt unten exakt dieser Ausleger zuerst.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F125",
+      "title": "Schluss S35: Land jenseits des Weißmeers bestätigt",
+      "category": "schlussfolgerung",
+      "summary": "Barnabas’ Seekarte und Mags’ Kutter machen die Überfahrt zum Gestade zu einer echten, aber grausamen Option.",
+      "detail": "Man überlebt mit Erde unter den Schuhen – während Meridian hinter dem Nebel fällt.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F126",
+      "title": "Schluss S36: Yaras Beweis bricht das Rathaus-Schweigen",
+      "category": "schlussfolgerung",
+      "summary": "43.200 Sekunden Nullabweichung überzeugen selbst zweifelnde Gelehrte oben in der Kuppel.",
+      "detail": "Statistik lässt sich nicht wie ein Gerücht vom Tisch fegen.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F127",
+      "title": "Schluss S37: Pells heimlicher Auftraggeber",
+      "category": "schlussfolgerung",
+      "summary": "Isoldes Hinweis auf den Sammler im Turm deckt sich exakt mit Pells Käufer im feinen Mantel.",
+      "detail": "Anselm Vesper sammelt selbst verblasste Fetzen deiner Tage ein.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F128",
+      "title": "Schluss S38: Mags’ ungesühnte Frachtschuld",
+      "category": "schlussfolgerung",
+      "summary": "Die Kapitänin fühlt sich mitschuldig am Untergang – deshalb setzt sie heute alles auf ihre zwölf Laternen.",
+      "detail": "Vertrauen gibt ihr die frühere Würde wieder zurück.",
+      "districtId": "tiefenkais",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F129",
+      "title": "Schluss S39: Die Resonanzfalle der Jubiläumsglocke",
+      "category": "schlussfolgerung",
+      "summary": "Eddas Gleichung am Orrery verknüpft Glockenerz, Kette 7 und 18:00-Schlag zu einer exakten physikalischen Kettenreaktion.",
+      "detail": "Kein Fluch, kein Zauber – pure Schwingungslehre zerreißt die Stadt.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F130",
+      "title": "Schluss S40: Fenwicks unfreiwilliger Verrat",
+      "category": "schlussfolgerung",
+      "summary": "Assistent Fenwick meldete Eddas Fortschritte an Vesper – und ermöglichte dem Vorsitzenden, immer rechtzeitig einzugreifen.",
+      "detail": "Mit Güte statt Zorn gewinnst du ihn vom Spitzel zum mutigen Verbündeten.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F131",
+      "title": "Schluss S41: Eddas und Lenores gemeinsame Lösung",
+      "category": "schlussfolgerung",
+      "summary": "Die fehlenden Koeffizienten der Professorin und die geniale Skizze des Mädchens ergänzen sich zu einem echten Dämpfer.",
+      "detail": "Zwei Generationen von Denkerinnen finden über deine Hand zusammen.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F132",
+      "title": "Schluss S42: Der Doppel-Akkord gegen die Glocke",
+      "category": "schlussfolgerung",
+      "summary": "Eddas Dämpfer halbiert die Amplitude, Catos Gegenton löscht die tödliche Spitze aus.",
+      "detail": "Erst Physik und Musik zusammen retten den 18:00-Moment.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F133",
+      "title": "Schluss S43: Das missverstandene Ordens-Motto",
+      "category": "schlussfolgerung",
+      "summary": "‚Die Stunde richtet nicht, sie erinnert‘ meint keine Strafe durch den Absturz, sondern Marrens eigene Schuld-Erinnerung.",
+      "detail": "Marta ahnt am Ende, dass ihre Visionen ein Ruf zum Wachen statt zum Untergang waren.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F134",
+      "title": "Schluss S44: Drei Jahre versäumte Warnung",
+      "category": "schlussfolgerung",
+      "summary": "Deine Entlassung im Jahr 211 beraubte auch Eddas spätere Berechnung jedes Gehörs im Zeitrat.",
+      "detail": "Beide Frauen wurden nacheinander aus Bequemlichkeit überhört.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F135",
+      "title": "Schluss S45: Gefälschte Tinten-Identität",
+      "category": "schlussfolgerung",
+      "summary": "Dieselbe Tinte beweist, dass Vesper direkten Zugang zu deiner eigenen Werkstatt hatte, während du schliefst.",
+      "detail": "Kein gewöhnlicher Schreiber hätte das Ateliertintenglas angerührt.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F136",
+      "title": "Schluss S46: Das Nebenarchiv des Konstrukteurs",
+      "category": "schlussfolgerung",
+      "summary": "Fenwicks Schlüssel und die Uhrmacher-Punze öffnen die tiefsten Pläne deiner Vergangenheit in O03.",
+      "detail": "Dort ruhen die frühen Skizzen der Herzfeder.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F137",
+      "title": "Schluss S47: Vespers Motiv der Schutzlüge",
+      "category": "schlussfolgerung",
+      "summary": "Anselm Vesper log dir gegenüber nicht aus Grausamkeit, sondern um seinen einstigen Verrat und Lenore vor dir zu verbergen.",
+      "detail": "Seine Entlassung im Jahr 211 war zugleich Schutz und Entfernung einer Zeugin.",
+      "districtId": "observatorium",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F138",
+      "title": "Schluss S48: Das geteilte Geheimnis des Automatons",
+      "category": "schlussfolgerung",
+      "summary": "Die Frühere baute Tick und notierte Tagebuch-Echos, damit du durch das Vergessen hindurch Mensch bleibst.",
+      "detail": "Nicht die Maschine, sondern Mitgefühl für eine lachende Schmiedin hielt dich aufrecht.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F139",
+      "title": "Schluss S49: Das doppelte Feder-System",
+      "category": "schlussfolgerung",
+      "summary": "Deine Herzfeder zahlt mit Vergessen, während Vespers heimliche Splitterfeder ihn allwissend und starr erhält.",
+      "detail": "Darum altern deine Tage innerlich im Verlust, während er ruhig lächelt.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F140",
+      "title": "Schluss S50: Die zwölfte Rippe lüftet die 1.213",
+      "category": "schlussfolgerung",
+      "summary": "Das Zählwerk unter der Hauptplatte entlarvt drei verlorene Jahre hinter deinem ‚ersten‘ Tag.",
+      "detail": "Die wahre Schleifenzahl 1.213 zerschlägt den Trost der Unschuld.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F141",
+      "title": "Schluss S51: Das Werkbank-Versprechen in Tick",
+      "category": "schlussfolgerung",
+      "summary": "Tick trägt genau den einen Satz aus der Herzkammer: ‚Morgen reparieren wir es zusammen.‘",
+      "detail": "Dieses Versprechen macht dich sowohl zur Gefangenen als auch zur Retterin.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F142",
+      "title": "Schluss S52: Behutsamkeit vor 16:50",
+      "category": "schlussfolgerung",
+      "summary": "Ohne tiefes Vertrauen zerreißt die Wahrheit über Lenores Tod nicht nur das Mädchen, sondern den Takt der ganzen Schleife.",
+      "detail": "Nur wer ihr zuerst als Patin Halt schenkt, darf das Unsagbare aussprechen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F143",
+      "title": "Schluss S53: Drei Takte über dem Abgrund",
+      "category": "schlussfolgerung",
+      "summary": "Catos Stimmwissen und die Rhythmus-Passage der Zahnradkathedrale öffnen sicher den Aufstieg zur Herzkammer.",
+      "detail": "Der Lärm der Räder folgt demselben Lied, das Tick schon am Morgen pfeift.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F144",
+      "title": "Schluss S54: Der Atemzug echter Seelen",
+      "category": "schlussfolgerung",
+      "summary": "Weil Meridian keine bloße Kopie ist, zählt jede Rettung um 11:15 oder am Kai auch im Angesicht des Resets.",
+      "detail": "Die Ethik der Schleife liegt im Handeln, nicht in der Gleichgültigkeit.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F145",
+      "title": "Schluss S55: Lenores Wille gegen Vaters Käfig",
+      "category": "schlussfolgerung",
+      "summary": "Wenn Lenore (Vertrauen 5) die Wahrheit trägt, bittet sie Vesper selbst loszulassen – sein einziger Bruchpunkt.",
+      "detail": "Sie will nicht für immer sechzehn bleiben wie ein poliertes Werk unter Glas.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F146",
+      "title": "Schluss S56: Die Option des ewigen Opfers",
+      "category": "schlussfolgerung",
+      "summary": "Speist du alle eigene Erinnerung zurück in die Herzfeder, erlischt dein Ich, während das ‚Ewige Heute‘ weiterläuft.",
+      "detail": "Ein süßer, leerer Morgen ohne Schmerz – und ohne Tick.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F147",
+      "title": "Schluss S57: Der letzte Schlag aus Freiheit",
+      "category": "schlussfolgerung",
+      "summary": "Zerschlägst du die Herzfeder ohne Dämpfer, fällt die Stadt ehrlich – doch jeder Vertraute bekommt seinen Abschied.",
+      "detail": "Manchmal ist ein ehrlicher Abend mehr wert als tausend gestohlene Morgen.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F148",
+      "title": "Schluss S58: Der Pfad des Heiligen Fallens",
+      "category": "schlussfolgerung",
+      "summary": "Wer im Einklang mit Martas Vision selbst die Jubiläumsglocke läutet, vollendet den Fall als stilles Ritual.",
+      "detail": "Der Vogel steigt nach oben, während Meridian in die Wolken sinkt.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F149",
+      "title": "Schluss S59: Der Perfekte Tag nach 18:01",
+      "category": "schlussfolgerung",
+      "summary": "Dämpfer, Eisenbügel, Gegenton und mutige Verbündete verwandeln den letzten Schlag in eine stabile Stunde: 18:01.",
+      "detail": "Alle Erinnerungen kehren zurück – einschließlich des Schmerzes über Lenore.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F150",
+      "title": "Schluss S60: Drei Wege nach Neunzehn Uhr",
+      "category": "schlussfolgerung",
+      "summary": "Ist die Stadt gerettet, entscheidet Marren zwischen Vergebung am Grab, gerechter Abrechnung mit Grau oder Vespers Opfer.",
+      "detail": "Keine einfache Antwort – aber erstmals wieder eine echte Zukunft.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F151",
+      "title": "Schluss S61: Die stille Kunst des Ausschlafens",
+      "category": "schlussfolgerung",
+      "summary": "Wer in drei Schleifen gelassen im Bett bleibt, erfährt ein ganz eigenes, warm-absurdes Ende ohne Lärm.",
+      "detail": "Tick pfeift ein Schlaflied, und selbst der Chronarch schlägt ‚Gute Nacht‘.",
+      "districtId": "zahnradgassen",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F152",
+      "title": "Schluss S62: Die Liebe als doppelter Grund",
+      "category": "schlussfolgerung",
+      "summary": "Hast du den Chronarch gebaut, um Meridian zu retten oder Lenore nicht gehen zu lassen? Die ehrliche Antwort lautet: beides.",
+      "detail": "Erst diese Ehrlichkeit versöhnt dich am Ende mit deinem früheren Ich.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F153",
+      "title": "Schluss S09: Lenores Tod am Tag Null",
+      "category": "schlussfolgerung",
+      "summary": "Fehlendes Spiegelbild und ein immer für zwei gedeckter Tisch bestätigen das Unfassbare: Lenore lebt nur durch die Schleife.",
+      "detail": "F051 markiert den schmerzhaftesten Wendepunkt des Spiels.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F154",
+      "title": "Schluss S63: Vollständiger Dämpfer-Aufbau",
+      "category": "schlussfolgerung",
+      "summary": "Bruns Eisenbügel und Eddas fertige Gleichung bilden gemeinsam die mechanische Bremse für die Glockenschwingung.",
+      "detail": "Beide Teile liegen nun einsatzbereit für die Herzkammer.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F155",
+      "title": "Schluss S64: Das Recht zum Weitergehen",
+      "category": "schlussfolgerung",
+      "summary": "Die Stunde richtet nicht, sie erinnert – und Erinnerung ist dazu da, gelebt zu werden, nicht eingefroren.",
+      "detail": "Das volle Verständnis von Zeit, Schuld und Gnade in Meridian.",
+      "districtId": "uhrwerk",
+      "decayLoops": 0,
+      "anchorable": true,
+      "isConclusion": true
+    },
+    {
+      "id": "F156",
+      "title": "Schluss S00: Der Tag wiederholt sich",
+      "category": "schlussfolgerung",
+      "summary": "Der dritte Nebelmond endet um 18:00 im Fall – und beginnt um 06:00 mit deinen Erinnerungen von vorn.",
+      "detail": "Verknüpfung von Atelier (F001) und 18:00-Schlag (F002): Du trägst das Gestern in einen unberührten Morgen.",
+      "districtId": "zahnradgassen",
       "decayLoops": 0,
       "anchorable": false,
       "isConclusion": true
     },
     {
-      "id": "fakt_selbst_konstrukteur",
-      "title": "Schlussfolgerung: Du bist der Erste Konstrukteur",
-      "category": "schlussfolgerung",
-      "summary": "Du selbst hast den Chronarchen in einer vergessenen Schleife gebaut.",
-      "detail": "Handschrift, Porträt und Sprachwalze lassen keinen Zweifel: Die Maschine am Himmel ist dein eigenes Werk – und deine Strafe.",
+      "id": "F157",
+      "title": "Lenores winzige Messingfeder in Tick",
+      "category": "geheimnis",
+      "summary": "Eine schmale Messingfeder in Ticks Werk stammt von Lenore aus dem Jahr 211 – ‚damit nichts reißt‘.",
+      "detail": "Schon drei Jahre vor diesem Morgen schenkte dir das Mädchen diese Feder in der Kielkammer. Im Uhrwerk wird ihre Handschrift wieder erkennbar.",
+      "districtId": "zahnradgassen",
       "decayLoops": 0,
-      "anchorable": false,
-      "isConclusion": true
-    },
-    {
-      "id": "fakt_gideon_motiv_krieg",
-      "title": "Schlussfolgerung: Gideons Dilemma",
-      "category": "schlussfolgerung",
-      "summary": "Gideon bewahrt die Zeitschleife, um Meridian vor dem Aschmeer draußen zu retten.",
-      "detail": "Er ist kein blinder Bösewicht, sondern ein gebrochener Hüter, der vor einer unmöglichen Wahl kapituliert hat.",
-      "decayLoops": 0,
-      "anchorable": false,
-      "isConclusion": true
-    },
-    {
-      "id": "fakt_zugang_uhrwerk",
-      "title": "Schlussfolgerung: Der Weg ins Uhrwerk",
-      "category": "schlussfolgerung",
-      "summary": "Kombination aus Isoldes Schlüsselbrief und dem Passwort ‚AUREA-XII‘.",
-      "detail": "Damit lassen sich die großen Aufzugsbrücken hinauf in den Chronarchen entriegeln.",
-      "decayLoops": 0,
-      "anchorable": false,
-      "isConclusion": true
-    },
-    {
-      "id": "fakt_resonanz_harmonie",
-      "title": "Schlussfolgerung: Harmonische Gegen-Resonanz",
-      "category": "schlussfolgerung",
-      "summary": "Die 18:00-Welle lässt sich neutralisieren statt abbrechen.",
-      "detail": "Wenn man die berechnete Frequenz mit dem Gedächtnis-Echo synchronisiert, bleibt die Schwerkraft stabil – auch nach 18:00.",
-      "decayLoops": 0,
-      "anchorable": false,
-      "isConclusion": true
-    },
-    {
-      "id": "fakt_fluchtweg_klar",
-      "title": "Schlussfolgerung: Flucht über den Nebel",
-      "category": "schlussfolgerung",
-      "summary": "Sowohl Dorns Barke als auch Nadias Schiff könnten Meridian verlassen.",
-      "detail": "Ein bitterer Ausweg für wenige – während die schwebende Stadt hinter ihnen stirbt.",
-      "decayLoops": 0,
-      "anchorable": false,
-      "isConclusion": true
-    },
-    {
-      "id": "fakt_offene_hemmung_theorie",
-      "title": "Schlussfolgerung: Die Offene Hemmung",
-      "category": "schlussfolgerung",
-      "summary": "Der geheime dritte Ausweg: Du kennst das Werk und kannst die Schleife sanft öffnen.",
-      "detail": "Als Erbauer des Chronarchen und mit Prof. Voss’ Resonanzformel kannst du Meridian im Himmel halten und in eine freie Zukunft führen – vorausgesetzt, die Stadt hilft dir rechtzeitig.",
-      "decayLoops": 0,
-      "anchorable": false,
-      "isConclusion": true
+      "anchorable": false
     }
   ],
   "deductions": [
     {
-      "id": "ded_sabotage_spur",
-      "title": "Das weiße Siegel",
-      "requiredFacts": ["fakt_bolzen_auftrag", "fakt_bote_glasviertel"],
-      "resultFactId": "fakt_sabotage_netzwerk",
-      "insightText": "Der heimliche Bolzen aus der Gießerei wurde vor Morgengrauen von einem Ratsboten bestellt. Der Absturz ist kein Unfall.",
-      "hintText": "Verbinde Marthas Gussauftrag mit Pips Beobachtung vor Morgengrauen."
+      "id": "S00",
+      "title": "S00 · Der Tag wiederholt sich",
+      "requiredFacts": ["F001", "F002"],
+      "resultFactId": "F156",
+      "insightText": "Es ist erneut der 3. Nebelmond, Jahr 214. Nur du erinnerst dich an den gestrigen Schlag um 18:00 – die Spuren draußen verraten warum.",
+      "hintText": "Verknüpfe dein Erwachen im Atelier (F001) mit dem 18:00-Schlag des Chronarchen (F002)."
     },
     {
-      "id": "ded_selbst_konstrukteur",
-      "title": "Das Werk deiner eigenen Hände",
-      "requiredFacts": ["fakt_alte_skizze", "fakt_sprachwalze"],
-      "resultFactId": "fakt_selbst_konstrukteur",
-      "insightText": "Die alte Skizze aus Bramms Archiv und die Stimme auf Null-Siebens Walze stammen beide von dir. Du hast den Chronarchen erschaffen!",
-      "hintText": "Vergleiche deine alte Handschrift in den Bauplänen mit der Stimme auf der Sprachwalze."
+      "id": "S01",
+      "title": "S01 · Das Siebte Glied trägt Grauzinn",
+      "requiredFacts": ["F004", "F006"],
+      "resultFactId": "F094",
+      "insightText": "Das um 09:40 gelieferte Siebte Glied enthält sprödes Grauzinn – die Kielkette steht vor dem Bruch.",
+      "hintText": "Verknüpfe Bruns Lieferzeit (09:40) mit den Grauzinn-Spänen aus der Schmiede.",
+      "foreshadows": ["F004", "F006", "F007", "F013"]
     },
     {
-      "id": "ded_gideon_motiv",
-      "title": "Warum die Uhr schlagen muss",
-      "requiredFacts": ["fakt_krieg_draussen", "fakt_gideon_anker"],
-      "resultFactId": "fakt_gideon_motiv_krieg",
-      "insightText": "Gideon behält seine Erinnerungen nicht aus Eitelkeit – er hält die zwölf Stunden aus Angst vor dem brennenden Aschmeer draußen fest.",
-      "hintText": "Setze die Nachricht aus der Außenwelt in Bezug zu Gideons Äther-Anker."
+      "id": "S02",
+      "title": "S02 · Das Dritte Gesicht des Zeitrats",
+      "requiredFacts": ["F030", "F026"],
+      "resultFactId": "F095",
+      "insightText": "Der Zeitrat lehnte jede Warnung ab und leitete Wartungsgeld über unsichtbare Buchung ins Jubiläum.",
+      "hintText": "Verknüpfe das Protokoll des 17. Mondes mit den Enthüllungen des Prismen-Tricks.",
+      "foreshadows": ["F025", "F026", "F030", "F034"]
     },
     {
-      "id": "ded_zugang_uhrwerk",
-      "title": "Die Brücke zum Chronarchen",
-      "requiredFacts": ["fakt_maskenball_gefluester", "fakt_isolde_brief"],
-      "resultFactId": "fakt_zugang_uhrwerk",
-      "insightText": "Mit Isoldes Wissen über den Ersten Konstrukteur und dem beim Maskenball belauschten Losungswort ‚AUREA-XII‘ kannst du den Aufzug ins Uhrwerk aktivieren.",
-      "hintText": "Kombiniere das Passwort vom Maskenball mit Gräfin Isoldes altem Abschiedsbrief."
+      "id": "S03",
+      "title": "S03 · Die Schleife ist eine exakte Maschine",
+      "requiredFacts": ["F048", "F047"],
+      "resultFactId": "F096",
+      "insightText": "43.200 Sekunden Nullabweichung und taktgenaue Nebelgezeiten belegen einen künstlichen Uhrwerk-Mechanismus.",
+      "hintText": "Verknüpfe Yaras Sekundenmessung mit Barnabas’ Beobachtungen zum Nebelatem.",
+      "foreshadows": ["F046", "F047", "F048", "F055"]
     },
     {
-      "id": "ded_resonanz_harmonie",
-      "title": "Gegenschwingung statt Bruch",
-      "requiredFacts": ["fakt_resonanz_berechnung", "fakt_chrono_amnesie"],
-      "resultFactId": "fakt_resonanz_harmonie",
-      "insightText": "Dieselbe Resonanz, die Erinnerungen löscht, trägt das Gewicht der Stadt. Stimmt man den Takt harmonisch um, bleibt Meridian in der Luft.",
-      "hintText": "Verknüpfe Prof. Voss’ Resonanzformel mit Dr. Mohns Erkenntnissen zur Chrono-Amnesie."
+      "id": "S04",
+      "title": "S04 · Ich habe den Chronarch gebaut",
+      "requiredFacts": ["F066", "F067"],
+      "resultFactId": "F097",
+      "insightText": "Deine Handschrift auf den Plänen und deine Punze am Zifferblatt lassen keinen Zweifel: Du bist die Erbauerin.",
+      "hintText": "Verknüpfe die Konstruktionspläne aus O03 mit deinem eigenen Uhrmacherzeichen.",
+      "foreshadows": ["F003", "F004", "F011", "F012", "F067"]
     },
     {
-      "id": "ded_fluchtweg",
-      "title": "Rettung über die Wolken",
-      "requiredFacts": ["fakt_nadia_schiff", "fakt_evakuierung_rat"],
-      "resultFactId": "fakt_fluchtweg_klar",
-      "insightText": "Du kennst nun sowohl die geheime Barke des Rates als auch Nadias Schmuggelroute über den Nebel.",
-      "hintText": "Kombiniere das Geheimmanifest des Rates mit Kapitänin Nadias Fluchtboot."
+      "id": "S05",
+      "title": "S05 · Anselm Vesper ist der Gegenspieler",
+      "requiredFacts": ["F062", "F045"],
+      "resultFactId": "F098",
+      "insightText": "Dein ehemaliger Lehrmeister stimmte gegen Edda und hält dich jeden Morgen sanft vom Weg zum Uhrwerk fern.",
+      "hintText": "Verknüpfe Vespers Gegenstimme vom 17. Mond mit seinen verdächtig pünktlichen Morgen-Zufällen.",
+      "foreshadows": ["F045", "F033", "F072", "F062", "F073"]
     },
     {
-      "id": "ded_offene_hemmung",
-      "title": "Die Offene Hemmung",
-      "requiredFacts": ["fakt_selbst_konstrukteur", "fakt_resonanz_harmonie"],
-      "resultFactId": "fakt_offene_hemmung_theorie",
-      "insightText": "Als ursprünglicher Erbauer kannst du die harmonische Gegen-Resonanz direkt in den 12. Zahn einspeisen – wenn wichtige Menschen der Stadt gemeinsam gegensteuern.",
-      "hintText": "Verbinde die Wahrheit über deine eigene Herkunft mit der harmonischen Gegen-Resonanz."
+      "id": "S06",
+      "title": "S06 · Seite 1 ist eine Fälschung",
+      "requiredFacts": ["F061", "F068"],
+      "resultFactId": "F099",
+      "insightText": "Das ursprüngliche Wort auf Seite 1 war ‚Kette‘ (Vespers Taschenuhrkette) – übermalt in ‚Feder‘.",
+      "hintText": "Verknüpfe die Radierspuren auf Seite 1 mit deinen eigenen Arbeitsabkürzungen.",
+      "foreshadows": ["F005", "F061", "F068", "F074"]
+    },
+    {
+      "id": "S07",
+      "title": "S07 · Marrens Erinnerung ist der Treibstoff",
+      "requiredFacts": ["F057", "F058"],
+      "resultFactId": "F052",
+      "insightText": "Die Herzfeder brennt nachts deine eigenen Erinnerungen aus – du selbst hältst den Tag am Ticken.",
+      "hintText": "Verknüpfe Dr. Fenns Warnung über verlorene Wärme mit dem flackernden Zifferblatt der Standuhr.",
+      "foreshadows": ["F049", "F057", "F058", "F059"]
+    },
+    {
+      "id": "S08",
+      "title": "S08 · Die Schleife als Werkzeug für Rettung",
+      "requiredFacts": ["F065", "F069"],
+      "resultFactId": "F054",
+      "insightText": "Mit Lenores Dämpfer-Skizze, Eddas Rechnung und Catos Gegenton lässt sich der tödliche Glockenschlag brechen.",
+      "hintText": "Verknüpfe die Eigenfrequenz der Jubiläumsglocke mit Lenores halbfertiger Dämpfer-Skizze.",
+      "foreshadows": ["F040", "F047", "F048", "F069"]
+    },
+    {
+      "id": "S09",
+      "title": "S09 · Lenore ist am Tag Null gestorben",
+      "requiredFacts": ["F070", "F071"],
+      "resultFactId": "F051",
+      "insightText": "Fehlendes Spiegelbild und ein doppelt gedeckter Tisch bezeugen: Lenore überlebte Tag Null nur durch die Schleife.",
+      "hintText": "Verknüpfe ihr fehlendes Spiegelbild in der Kathedrale mit Vespers Tisch für zwei.",
+      "foreshadows": ["F070", "F071", "F075", "F076"]
+    },
+    {
+      "id": "S10",
+      "title": "S10 · Tresor-Zahl 0940 verstanden",
+      "requiredFacts": ["F001", "F004"],
+      "resultFactId": "F100",
+      "insightText": "Dein altes Ich wählte Bruns tägliche Lieferzeit als sicheren Zahlencode für das Atelier.",
+      "hintText": "Kombiniere das Tresorschloss mit Bruns verlässlicher Lieferzeit."
+    },
+    {
+      "id": "S11",
+      "title": "S11 · Das Siegel hinter dem Grauzinn",
+      "requiredFacts": ["F014", "F024"],
+      "resultFactId": "F101",
+      "insightText": "Haus Aurels Sparbefehl zwang Brun Kessel das spröde Grauzinn auf.",
+      "hintText": "Verbinde Bruns Geständnis nach dem Brand mit dem Finanzsiegel des Auftrags."
+    },
+    {
+      "id": "S12",
+      "title": "S12 · Rettungspfad beim Funkenbrand",
+      "requiredFacts": ["F008", "F013"],
+      "resultFactId": "F102",
+      "insightText": "Durch Mathildes versteckten Hintergang entkommen die Schmiedelehrlinge dem Rauch um 11:15.",
+      "hintText": "Verknüpfe das überhitzte Ventil in Z03 mit Mathildes unverschlossenem Hintergang."
+    },
+    {
+      "id": "S13",
+      "title": "S13 · Echo-Träger in den Zahnradgassen",
+      "requiredFacts": ["F009", "F007"],
+      "resultFactId": "F103",
+      "insightText": "Fenns Träume vom Fallen und Pips Déjà-vu sind Nachbeben ein und derselben Schleife.",
+      "hintText": "Vergleiche Fenns Sturzträume mit Pips seltsamer Erinnerung an frühe Morgen."
+    },
+    {
+      "id": "S14",
+      "title": "S14 · Ankerwasser schützt vor dem Verblassen",
+      "requiredFacts": ["F018", "F002"],
+      "resultFactId": "F104",
+      "insightText": "Das Weißmeer-Salz stabilisiert ungesicherte Erinnerungsbilder über den 18:00-Schnitt hinweg.",
+      "hintText": "Verbinde den täglichen Erinnerungsverlust um 18:00 mit Dr. Fenns Ankerwasser."
+    },
+    {
+      "id": "S15",
+      "title": "S15 · Graus schutzlose Uniform",
+      "requiredFacts": ["F010", "F021"],
+      "resultFactId": "F105",
+      "insightText": "Der Rat benutzte Grau ohne eigenes Siegel als Prellbock für die unkontrollierte Hafenfracht.",
+      "hintText": "Kombiniere Graus Dienstbefehl ohne Entlastung mit seinen Notizen über Kai 3."
+    },
+    {
+      "id": "S16",
+      "title": "S16 · Graue Livree im Auftrag Vespers",
+      "requiredFacts": ["F007", "F023"],
+      "resultFactId": "F106",
+      "insightText": "Vespers früher Spaziergang und der graue Bote gehören demselben Lenkungsnetz an.",
+      "hintText": "Verbinde Pips Mann in grauer Livree mit Mathildes Beobachtung über Vespers frühen Gang."
+    },
+    {
+      "id": "S17",
+      "title": "S17 · Kältebruch vor dem Abend",
+      "requiredFacts": ["F006", "F022"],
+      "resultFactId": "F107",
+      "insightText": "Abendkälte und Grauzinn wirken gemeinsam auf das Siebte Glied ein.",
+      "hintText": "Verbinde die Grauzinn-Späne mit der Kälteprobe in der Schmiede."
+    },
+    {
+      "id": "S18",
+      "title": "S18 · Bruns geheimer Eisenbügel",
+      "requiredFacts": ["F020", "F014"],
+      "resultFactId": "F108",
+      "insightText": "Der ehrliche Eisenbügel aus Bruns Kiste kann im Uhrwerk ein entscheidendes Gegenlager stützen.",
+      "hintText": "Verbinde Bruns Verstecktes Eisen mit ihrem Geständnis nach dem Brand."
+    },
+    {
+      "id": "S19",
+      "title": "S19 · Das Jubiläum als Schulden-Fassade",
+      "requiredFacts": ["F025", "F036"],
+      "resultFactId": "F109",
+      "insightText": "Seraphine opferte Meridians Kettengelder, um ihre eigene adlige Zahlungsunfähigkeit zu übertünchen.",
+      "hintText": "Verknüpfe die Lücke im Wartungsetat mit der finanziellen Not des Hauses Aurel."
+    },
+    {
+      "id": "S20",
+      "title": "S20 · Zutritt mit Rabenmaske und Takt",
+      "requiredFacts": ["F028", "F029"],
+      "resultFactId": "F110",
+      "insightText": "Rabenfrau-Maske plus die Losung ‚Dritter Takt‘ öffnen dir unbemerkt das Hinterzimmer des Balls.",
+      "hintText": "Kombiniere Isoldes besondere Maske mit dem Passwort des Ballsaals."
+    },
+    {
+      "id": "S21",
+      "title": "S21 · Kammrad-Abdruck im Archivwachs",
+      "requiredFacts": ["F030", "F033"],
+      "resultFactId": "F111",
+      "insightText": "Anselm Vespers Taschenuhrkette hinterließ ihren eigenen Abdruck am geheimen Ratsprotokoll.",
+      "hintText": "Verbinde das 17.-Mond-Protokoll mit der geprägten Fehlstelle seiner Kette."
+    },
+    {
+      "id": "S22",
+      "title": "S22 · Die unkontrollierte Last an Kai 3",
+      "requiredFacts": ["F034", "F046"],
+      "resultFactId": "F112",
+      "insightText": "Seraphines schriftlicher Befehl zwang Kapitänin Mags die zwölf Tonnen Glockenerz ohne Waage an Land.",
+      "hintText": "Verknüpfe den Rathausbefehl über Kai 3 mit Mags’ verheimlichter Frachtliste."
+    },
+    {
+      "id": "S23",
+      "title": "S23 · Ticks Werkbank-Lied stammt von Lenore",
+      "requiredFacts": ["F003", "F031"],
+      "resultFactId": "F113",
+      "insightText": "Dein Messing-Spatz trägt eine persönliche Verbindung zu Lenore Vesper im Taktwerk.",
+      "hintText": "Kombiniere die Gravur ‚M.‘ in Tick mit Catos Erkennen der Werkbank-Melodie."
+    },
+    {
+      "id": "S24",
+      "title": "S24 · Das sinkende Fis der Himmelsuhr",
+      "requiredFacts": ["F040", "F059"],
+      "resultFactId": "F114",
+      "insightText": "Während der Grundton sinkt und Tick heller klickt, nähert sich die Feder ihrer Grenze.",
+      "hintText": "Verknüpfe Catos Achtelkomma-Warnung mit dem immer helleren Klicken in Tick."
+    },
+    {
+      "id": "S25",
+      "title": "S25 · Einstige Partner am Werk",
+      "requiredFacts": ["F039", "F060"],
+      "resultFactId": "F115",
+      "insightText": "Vor deiner Entlassung im Jahr 211 wart ihr beide das schöpferische Herz der Stadt.",
+      "hintText": "Verknüpfe das verhüllte Gemälde im Palais mit den Umständen deines Abschieds vor drei Jahren."
+    },
+    {
+      "id": "S26",
+      "title": "S26 · Roths Feigheit vor dem Papier",
+      "requiredFacts": ["F032", "F041"],
+      "resultFactId": "F116",
+      "insightText": "Der Bürgermeister verweigert Hilfe aus Angst – das richtige Beweispaket löst jedoch sein Siegel.",
+      "hintText": "Verknüpfe Roths verstecktes Amtssiegel mit der Frage nach seinem vollen Zugang."
+    },
+    {
+      "id": "S27",
+      "title": "S27 · Casimirs letzter Platz",
+      "requiredFacts": ["F027", "F037"],
+      "resultFactId": "F117",
+      "insightText": "Hinter dem spöttischen Spieler steckt echte Ritterlichkeit für die Rettung der Schwächeren.",
+      "hintText": "Kombiniere Casimirs Schuldschein mit seiner ehrlichen Bitte am Nachmittag."
+    },
+    {
+      "id": "S28",
+      "title": "S28 · Isoldes Brücke zu den Kais",
+      "requiredFacts": ["F038", "F044"],
+      "resultFactId": "F118",
+      "insightText": "Die Spionin kennt das geheime Netz, durch das Erinnerungen aus dem Turm bei Pell landen.",
+      "hintText": "Verbinde Isoldes Zurückhaltung bei deinen Akten mit ihrem Hinweis auf Mordecai Pell."
+    },
+    {
+      "id": "S29",
+      "title": "S29 · Das achtminütige Atemfenster",
+      "requiredFacts": ["F047", "F050"],
+      "resultFactId": "F119",
+      "insightText": "Um 17:50 öffnet der Nebel kurz für genau den Kutter, der zwölf Seelen retten kann.",
+      "hintText": "Verknüpfe Barnabas’ Gezeitenfenster mit der Kapazität der ‚Weißen Witwe‘."
+    },
+    {
+      "id": "S30",
+      "title": "S30 · Die harte Wahl von zwölf Namen",
+      "requiredFacts": ["F050", "F086"],
+      "resultFactId": "F120",
+      "insightText": "Zwölf Plätze reichen nicht für ganz Meridian – die Überfahrt hat immer einen menschlichen Preis.",
+      "hintText": "Verknüpfe die zwölf Laternen des Kutters mit der Liste bekannter Namen in den Bezirken."
+    },
+    {
+      "id": "S31",
+      "title": "S31 · Falsche Phiolen im Pfandhaus",
+      "requiredFacts": ["F049", "F061"],
+      "resultFactId": "F121",
+      "insightText": "Derselbe Fälscher, der Seite 1 radierte, streut falsche Erinnerungen in Pells Vitrinen.",
+      "hintText": "Verbinde Pells gefälschte Phiolen mit der Radierspur auf Seite 1."
+    },
+    {
+      "id": "S32",
+      "title": "S32 · Der Schuldschein öffnet das echte Glas",
+      "requiredFacts": ["F027", "F091"],
+      "resultFactId": "F122",
+      "insightText": "Lord Casimirs Stempel öffnet bei Pell den Zugang zu deiner wahren verpfändeten Erinnerung.",
+      "hintText": "Verknüpfe Casimirs Schuldschein mit Pells Tauschbereitschaft."
+    },
+    {
+      "id": "S33",
+      "title": "S33 · 17:59 im Trümmerstaub",
+      "requiredFacts": ["F081", "F039"],
+      "resultFactId": "F123",
+      "insightText": "Deine eigene echte Phiole zeigt dich und Vesper in jener letzten Minute gemeinsam am Werk.",
+      "hintText": "Verbinde Pells zurückgegebene Phiole mit eurer alten Partnerschaft auf dem Gemälde."
+    },
+    {
+      "id": "S34",
+      "title": "S34 · Mechanik des Bruchs an Ausleger 37°",
+      "requiredFacts": ["F056", "F046"],
+      "resultFactId": "F124",
+      "insightText": "Schlechte Metallmischung in T09 und ungeprüfte Bronzelast oben zerreißen genau an diesem Punkt.",
+      "hintText": "Verknüpfe die Risse in der Kielkammer mit der schweren Fracht an Kai 3."
+    },
+    {
+      "id": "S35",
+      "title": "S35 · Das Gestade jenseits der Wand",
+      "requiredFacts": ["F055", "F050"],
+      "resultFactId": "F125",
+      "insightText": "Festes Land liegt tatsächlich hinter dem Nebel, doch nur zwölf Menschen erreichen es über Mags’ Schiff.",
+      "hintText": "Verknüpfe die salzige Seekarte mit dem seetüchtigen Kutter."
+    },
+    {
+      "id": "S36",
+      "title": "S36 · Statistik zwingt das Observatorium",
+      "requiredFacts": ["F048", "F065"],
+      "resultFactId": "F126",
+      "insightText": "Yaras 43.200 Sekunden liefern das fehlende Zeitmaß für Eddas Schwingungsrechnung.",
+      "hintText": "Kombiniere Yaras Messprotokoll mit der berechneten Glockenfrequenz."
+    },
+    {
+      "id": "S37",
+      "title": "S37 · Der feine Sammler im Turm",
+      "requiredFacts": ["F044", "F049"],
+      "resultFactId": "F127",
+      "insightText": "Isoldes Beobachtung identifiziert den anonymen Käufer hinter Pells Vitrinen.",
+      "hintText": "Verknüpfe den Hinweis auf Pells Aufkäufe mit den gefälschten Phiolen."
+    },
+    {
+      "id": "S38",
+      "title": "S38 · Ehre einer Schmugglerin",
+      "requiredFacts": ["F046", "F055"],
+      "resultFactId": "F128",
+      "insightText": "Mags will mit der Rettung über die Seekarte die stille Schuld von Kai 3 tilgen.",
+      "hintText": "Verbinde Mags’ Bedauern über die Glockenerz-Fahrt mit Barnabas’ Karte des Gestades."
+    },
+    {
+      "id": "S39",
+      "title": "S39 · Physik des 18:00-Einschlags",
+      "requiredFacts": ["F065", "F056"],
+      "resultFactId": "F129",
+      "insightText": "Glockenfrequenz und sprödes siebtes Glied greifen mathematisch tödlich ineinander.",
+      "hintText": "Kombiniere die Eigenfrequenz der Glocke mit den Haarrissen in Glied 7."
+    },
+    {
+      "id": "S40",
+      "title": "S40 · Fenwick zwischen Angst und Wahrheit",
+      "requiredFacts": ["F072", "F090"],
+      "resultFactId": "F130",
+      "insightText": "Statt Strafe braucht der junge Assistent Rückhalt – dann öffnet er selbst das Archiv gegen Vesper.",
+      "hintText": "Verbinde Fenwicks Meldungen mit seinem ausgehändigten Archivschlüssel."
+    },
+    {
+      "id": "S41",
+      "title": "S41 · Die geniale Hand der Sechzehnjährigen",
+      "requiredFacts": ["F069", "F085"],
+      "resultFactId": "F131",
+      "insightText": "Lenores Dämpfer-Entwurf rettet mit Eddas Berechnung die Stadt vor dem eigenen Jubiläum.",
+      "hintText": "Verknüpfe Lenores Skizze mit Prof. Eddas fertiger Gleichung."
+    },
+    {
+      "id": "S42",
+      "title": "S42 · Dämpfer plus Gegenton",
+      "requiredFacts": ["F085", "F042"],
+      "resultFactId": "F132",
+      "insightText": "Eddas Mechanik bricht die Hälfte der Energie, Catos Akkord tilgt den gefährlichen Rest.",
+      "hintText": "Verbinde Eddas Dämpferwerte mit Catos dreistimmiger Gegenakkord-Partitur."
+    },
+    {
+      "id": "S43",
+      "title": "S43 · Das wahre Wesen von Martas Visionen",
+      "requiredFacts": ["F077", "F078"],
+      "resultFactId": "F133",
+      "insightText": "Der Orden hat die tausend Morgenröten falsch gedeutet: Die Stunde ruft zur Erinnerung, nicht zum Sterben.",
+      "hintText": "Verknüpfe Martas innere Bilder mit der Inschrift ‚Die Stunde richtet nicht, sie erinnert‘."
+    },
+    {
+      "id": "S44",
+      "title": "S44 · Die unterdrückte Warnung von 211",
+      "requiredFacts": ["F060", "F062"],
+      "resultFactId": "F134",
+      "insightText": "Erst wurdest du entlassen, später wurde Edda überstimmt – zweimal siegte Bequemlichkeit über Warnung.",
+      "hintText": "Verbinde deine eigene Entlassung vor drei Jahren mit Vespers Gegenstimme vom 17. Mond."
+    },
+    {
+      "id": "S45",
+      "title": "S45 · Tinte aus der eigenen Werkstatt",
+      "requiredFacts": ["F074", "F005"],
+      "resultFactId": "F135",
+      "insightText": "Der Fälscher benutzte dein eigenes Tintenglas auf deinem Schreibtisch.",
+      "hintText": "Verknüpfe die Analyse der Tintenstärke mit Seite 1 aus deinem Tresor."
+    },
+    {
+      "id": "S46",
+      "title": "S46 · Zugang zu Marrens eigenen Plänen",
+      "requiredFacts": ["F090", "F067"],
+      "resultFactId": "F136",
+      "insightText": "Hinter Fenwicks Schranktür warten die gezeichneten Beweise deiner Erbauerschaft.",
+      "hintText": "Verbinde Fenwicks Archivschlüssel mit deiner vertrauten Uhrmacher-Punze."
+    },
+    {
+      "id": "S47",
+      "title": "S47 · Die tragische Schutzlüge",
+      "requiredFacts": ["F060", "F073"],
+      "resultFactId": "F137",
+      "insightText": "Anselm handelte weder aus Hass noch aus Machtgier, sondern um dich und Lenore im Stillstand festzuhalten.",
+      "hintText": "Verknüpfe seine Entlassungs-Ausrede mit seinem stillen Geständnis über Lenore."
+    },
+    {
+      "id": "S48",
+      "title": "S48 · Warum die Frühere Tick erschuf",
+      "requiredFacts": ["F080", "F003"],
+      "resultFactId": "F138",
+      "insightText": "Dein früheres Ich baute den Vogel und das Echo-Archiv gegen die Einsamkeit des ewigen Vergessens.",
+      "hintText": "Verknüpfe das Tagebuch der Früheren mit der Gravur ‚M.‘ in Tick."
+    },
+    {
+      "id": "S49",
+      "title": "S49 · Herzfeder gegen Splitterfeder",
+      "requiredFacts": ["F052", "F079"],
+      "resultFactId": "F139",
+      "insightText": "Zwei Hälften einer Maschine: Du verlierst dich jeden Tag ein Stück, während Vesper alles behält.",
+      "hintText": "Verknüpfe die Funktion der Herzfeder mit Vespers geheimer Splitterfeder."
+    },
+    {
+      "id": "S50",
+      "title": "S50 · Drei Jahre in derselben Stunde",
+      "requiredFacts": ["F063", "F077"],
+      "resultFactId": "F140",
+      "insightText": "1.213 Wiederholungen erklären endlich die tiefen Echo-Spuren in Martas Visionen.",
+      "hintText": "Verbinde das versteckte Zählwerk (1.213) mit den tausend Morgenröten der Schwester."
+    },
+    {
+      "id": "S51",
+      "title": "S51 · Das Versprechen hinter der Melodie",
+      "requiredFacts": ["F064", "F083"],
+      "resultFactId": "F141",
+      "insightText": "Lenores Werkbank-Lied und dein letzter Satz in der Herzkammer sind der Grundton der ganzen Schleife.",
+      "hintText": "Verknüpfe Ticks Melodie mit der Erinnerung an euer Versprechen."
+    },
+    {
+      "id": "S52",
+      "title": "S52 · Warum 16:50 gefährlich bleibt",
+      "requiredFacts": ["F089", "F075"],
+      "resultFactId": "F142",
+      "insightText": "Lenore spürt ihren eigenen Zeitriss sofort; unvorbereitet zerstört der Schock die Stabilität des Tages.",
+      "hintText": "Verknüpfe das Risiko der frühen Wahrheit mit Lenores Unwissen über das Datum."
+    },
+    {
+      "id": "S53",
+      "title": "S53 · Im Takt durch die Zahnradkathedrale",
+      "requiredFacts": ["F082", "F064"],
+      "resultFactId": "F143",
+      "insightText": "Die mächtigen Turmräder folgen exakt dem Takt von Lenores altem Werkbank-Lied.",
+      "hintText": "Verbinde den Drei-gegen-Vier-Takt der Kathedrale mit dem Werkbank-Lied."
+    },
+    {
+      "id": "S54",
+      "title": "S54 · Der reale Wert eines jeden Tages",
+      "requiredFacts": ["F053", "F088"],
+      "resultFactId": "F144",
+      "insightText": "Weil alle Bürger echt fühlen und leiden, wiegt jede gerettete Stunde vor sechs Uhr wirklich schwer.",
+      "hintText": "Verbinde die Echtheit des Falls mit dem Wesen des Chronarchen als Atemzug."
+    },
+    {
+      "id": "S55",
+      "title": "S55 · Lenores Wort bricht den Vater",
+      "requiredFacts": ["F051", "F087"],
+      "resultFactId": "F145",
+      "insightText": "Nur wenn Lenore selbst aus Liebe und Vertrauen spricht, gibt Vesper seine Splitterfeder auf.",
+      "hintText": "Verbinde die Wahrheit über Lenores Schicksal mit Anselms einziger Schwäche."
+    },
+    {
+      "id": "S56",
+      "title": "S56 · Das süße Gift des Ewigen Heute",
+      "requiredFacts": ["F052", "F063"],
+      "resultFactId": "F146",
+      "insightText": "Übergibst du deinen Rest Erinnerung nach 1.213 Tagen an die Feder, heilt die Stadt ihren Takt – doch du erwachst völlig leer.",
+      "hintText": "Verknüpfe den Gedächtnisverbrauch der Herzfeder mit der wahren Schleifenzahl 1.213."
+    },
+    {
+      "id": "S57",
+      "title": "S57 · Befreiung durch den ehrlichen Schlag",
+      "requiredFacts": ["F053", "F097"],
+      "resultFactId": "F147",
+      "insightText": "Du kannst die Maschine auch einfach zerbrechen und jedem Vertrauten einen wahren Abschied schenken.",
+      "hintText": "Verknüpfe die Realität des Falls mit deiner Vollmacht als Erbauerin."
+    },
+    {
+      "id": "S58",
+      "title": "S58 · Martas Glockenzug in der Stube",
+      "requiredFacts": ["F084", "F133"],
+      "resultFactId": "F148",
+      "insightText": "Wer die Jubiläumsglocke im Einklang mit Martas Gebet läutet, wählt den Orden und den Fall als Stille.",
+      "hintText": "Verbinde das freie Seil in der Glockenstube mit der Deutung des Ordens-Mottos."
+    },
+    {
+      "id": "S59",
+      "title": "S59 · Die Mechanik von Neunzehn Uhr",
+      "requiredFacts": ["F054", "F132"],
+      "resultFactId": "F149",
+      "insightText": "Dämpfer, Eisenbügel und Gegenton ermöglichen das echte Wunder: 18:01 ohne Untergang.",
+      "hintText": "Verknüpfe die Hoffnung auf Rettung mit der vollen Kombination aus Dämpfer und Gegenton."
+    },
+    {
+      "id": "S60",
+      "title": "S60 · Wer trägt die Schuld nach sechs?",
+      "requiredFacts": ["F098", "F092"],
+      "resultFactId": "F150",
+      "insightText": "Nach der Rettung stehen dir gegenüber Vesper Vergebung, Graus Gesetz oder sein letztes Opfer offen.",
+      "hintText": "Verknüpfe Vespers Entlarvung mit Wachtmeister Graus amtlicher Aussage."
+    },
+    {
+      "id": "S61",
+      "title": "S61 · Die Gnade des Bettpfostens",
+      "requiredFacts": ["F093", "F002"],
+      "resultFactId": "F151",
+      "insightText": "Drei Tage des ruhigen Liegenbleibens durchbrechen auf eigene, leise Weise den Zwang des Uhrwerks.",
+      "hintText": "Verbinde das Verschlafen im Atelier mit dem ewigen Morgen um 06:00."
+    },
+    {
+      "id": "S62",
+      "title": "S62 · Beide Antworten sind wahr",
+      "requiredFacts": ["F097", "F083"],
+      "resultFactId": "F152",
+      "insightText": "Du erschufst den Chronarch für Meridian und für Lenore zugleich – genau darin liegt deine menschliche Wahrheit.",
+      "hintText": "Verbinde deine Erbauerschaft mit dem letzten Versprechen in der Herzkammer."
+    },
+    {
+      "id": "S63",
+      "title": "S63 · Der volle Dämpfer-Bauplan",
+      "requiredFacts": ["F020", "F085"],
+      "resultFactId": "F154",
+      "insightText": "Bruns geschmiedetes Eisen stützt Eddas Dämpfer genau an der Resonanzachse der Herzkammer.",
+      "hintText": "Verbinde Bruns Rein-Eisen-Bügel mit Eddas Gleichung."
+    },
+    {
+      "id": "S64",
+      "title": "S64 · Zeit als Gnade und nicht als Käfig",
+      "requiredFacts": ["F140", "F133"],
+      "resultFactId": "F155",
+      "insightText": "1.213 Tage lehren, dass Erinnerung nicht einfrieren darf, sondern erst im Weitergehen lebt.",
+      "hintText": "Verknüpfe das Wissen um 1.213 Wiederholungen mit der wahren Bedeutung des Mottos."
     }
   ]
 }

@@ -5,7 +5,7 @@ test('game starts, day runs, mind palace & save/load work', async ({ page }) => 
 
   await expect(page.getByRole('heading', { name: 'Die Letzte Stunde von Meridian' })).toBeVisible();
 
-  const nameInput = page.getByPlaceholder('z. B. Vesper, Clara, Julian...');
+  const nameInput = page.getByPlaceholder('z. B. Elena, Tarin, Clara...');
   await nameInput.fill('Aurelia');
 
   await page.getByRole('button', { name: 'Schleife 1 beginnen' }).click();
@@ -14,12 +14,18 @@ test('game starts, day runs, mind palace & save/load work', async ({ page }) => 
   await expect(page.getByText('Schleife 1')).toBeVisible();
 
   // Inspect workbench note in Act 1
-  await page.getByRole('button', { name: /Kreidenotiz am Werkbank-Rand/i }).click();
-  await expect(page.getByText('Notiz zur Kesselschmiede')).toBeVisible();
+  await page.getByRole('button', { name: /Werkbank-Kürzel & Tick-Feder/i }).click();
+  await expect(page.getByText('Echte Notizseite mit Marrens Kürzeln')).toBeVisible();
 
   // Open Mind Palace and verify clue is present
   await page.getByRole('button', { name: 'Gedankenpalast' }).click();
   await expect(page.getByRole('heading', { name: 'Gedankenpalast' })).toBeVisible();
+  await page.getByRole('button', { name: 'Schließen' }).click();
+
+  // Click Minimap to open large map and verify unknown areas are locked
+  await page.getByRole('button', { name: /Minimap/i }).click();
+  await expect(page.getByRole('heading', { name: 'Große Stadtkarte von Meridian' })).toBeVisible();
+  await expect(page.getByText('Unbekanntes Gebiet · Zugang versperrt').first()).toBeVisible();
   await page.getByRole('button', { name: 'Schließen' }).click();
 
   // Save into Slot 1, reload page, and resume autosave

@@ -1,468 +1,974 @@
 {
   "dialogs": {
-    "dlg_nadia": {
-      "id": "dlg_nadia",
-      "npcId": "nadia",
-      "entryNodes": ["nadia_start"],
+    "dlg_mags": {
+      "id": "dlg_mags",
+      "npcId": "mags",
+      "entryNodes": ["mags_ueberfahrt_fenster", "mags_start"],
       "nodes": {
-        "nadia_start": {
-          "id": "nadia_start",
-          "speakerId": "nadia",
-          "text": "Halt Abstand von der Reling, Landratte – es sei denn, du kannst Segeltuch nähen oder schmuggeln. Die ‚Silberkiemen‘ nimmt heute keine blinden Passagiere.",
+        "mags_ueberfahrt_fenster": {
+          "id": "mags_ueberfahrt_fenster",
+          "speakerId": "mags",
+          "condition": { "timeRange": [1050, 1080] },
+          "tickCue": "schnell",
+          "text": "Hör zu, {name}: Der Südostnebel reißt gleich auf! Die ‚Weiße Witwe‘ hat zwölf Laternen und genau zwölf Bänke. Nicht eine Seele mehr – oder wir gehen alle unter.",
           "choices": [
             {
-              "id": "n_schiff",
-              "text": "Was verbirgst du unter diesen Planen? Bereitest du eine Flucht über den Nebel vor?",
-              "effects": { "grantFacts": ["fakt_nadia_schiff"], "deltaTrust": { "nadia": 1 } },
-              "nextNodeId": "nadia_dilemma"
+              "id": "mg_sail_now",
+              "text": "Kappe die Leinen, Kapitänin. Wir wagen die Überfahrt durch das Nebelfenster!",
+              "condition": { "requiresFacts": ["F050", "F047", "F096"] },
+              "lockedHint": "Prüfe Kutterkapazität (F050), Nebelfenster (F047) und löse Schluss S03.",
+              "effects": { "triggerEnding": "ende_ueberfahrt" },
+              "nextNodeId": null
             },
             {
-              "id": "n_medizin",
-              "text": "Dr. Mohn wartet auf ihre Medizin. Ich sorge dafür, dass Tarek das Dock nicht sprengt – hilfst du mir im Gegenzug?",
-              "condition": { "requiresFlags": ["flag_tarek_gestoppt"] },
-              "effects": { "deltaTrust": { "nadia": 2 }, "setFlags": ["flag_nadia_verbuendet"] },
-              "nextNodeId": "nadia_respekt"
+              "id": "mg_uf_talk",
+              "text": "Ich muss vorher noch die Namen auf deiner Liste und die Ladung klären.",
+              "effects": { "grantFacts": ["F086"] },
+              "nextNodeId": "mags_namen"
+            },
+            { "id": "mg_uf_bye", "text": "Halte das Ruder klar, Mags.", "nextNodeId": null }
+          ]
+        },
+        "mags_start": {
+          "id": "mags_start",
+          "speakerId": "mags",
+          "tickCue": "kurz",
+          "text": "Auf meine Planken tritt man mit sauberen Stiefeln oder klarer Absicht, {titel}. Salz und Teer decken keine feinen Lügen.",
+          "choices": [
+            {
+              "id": "mg_ask_erz",
+              "text": "An Kai 3 klebt roter Bronzeabrieb – du hast zwölf Tonnen Glockenerz ohne Waage gelöscht.",
+              "condition": { "requiresFacts": ["F034"] },
+              "lockedHint": "Finde zuerst den Hafenbefehl über Kai 3 in der Glashalle.",
+              "effects": {
+                "grantFacts": ["F046", "F050"],
+                "deltaTrust": { "mags": 2 }
+              },
+              "nextNodeId": "mags_schuld"
             },
             {
-              "id": "n_flucht_ende",
-              "text": "[Ende D] Es bleibt keine Zeit – löse die Leinen, Nadia. Wir segeln noch vor 18:00 über den Nebel!",
+              "id": "mg_ask_liste",
+              "text": "Wie viele Menschen kannst du heute Abend auf deiner ‚Weißen Witwe‘ tatsächlich mitnehmen?",
+              "effects": {
+                "grantFacts": ["F050", "F086"],
+                "deltaTrust": { "mags": 1 }
+              },
+              "nextNodeId": "mags_namen"
+            },
+            {
+              "id": "mg_ahnung_call",
+              "text": "Du hältst dein Schiff bereit, als wüsstest du seit Tagen, wohin wir fliehen müssen.",
+              "condition": { "minTrust": { "mags": 1 } },
+              "nextNodeId": "mags_ahnung"
+            },
+            { "id": "mg_bye", "text": "Gute Wache am Pier, Kapitänin.", "nextNodeId": null }
+          ]
+        },
+        "mags_schuld": {
+          "id": "mags_schuld",
+          "speakerId": "mags",
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "Ihre raue Stimme sinkt – die unkontrollierte Bronze-Ladung frisst an ihrem Seemannsstolz."
+          },
+          "text": "Ja… blinder Gehorsam gegen das Siegel der Gräfin. Zwölf Tonnen ohne Gegenprüfung auf morschen Bohlen. Seitdem halte ich mein Schiff klar: Wenn um 17:50 Uhr das Fenster öffnet, bringe ich heraus, wen ich tragen kann.",
+          "choices": [
+            {
+              "id": "mg_s_end",
+              "text": "Schuld tilgt man durch Tat, nicht durch Scham.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "mags_namen": {
+          "id": "mags_namen",
+          "speakerId": "mags",
+          "text": "Zwölf Bänke. Nicht ein Titel zählt an der Reling – weder Gräfin noch Bäckerin steht höher als eine andere. Du wählst die Namen auf deinem Kai-Plan selbst aus, falls wir ab 17:30 Uhr ablegen.",
+          "choices": [
+            {
+              "id": "mg_n_end",
+              "text": "Zwölf aus zwanzig. Eine grausame Rechnung.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "mags_ahnung": {
+          "id": "mags_ahnung",
+          "speakerId": "mags",
+          "text": "Mein Kompass zuckt jedes Mal nach Südosten, wenn du auf den Steg trittst – als hätten wir diese Welle schon mehr als einmal geschnitten.",
+          "choices": [
+            { "id": "mg_a_end", "text": "Hoffentlich diesmal zum letzten Mal.", "nextNodeId": null }
+          ]
+        }
+      }
+    },
+
+    "dlg_barnabas": {
+      "id": "dlg_barnabas",
+      "npcId": "barnabas",
+      "entryNodes": ["barnabas_start"],
+      "nodes": {
+        "barnabas_start": {
+          "id": "barnabas_start",
+          "speakerId": "barnabas",
+          "tickCue": "lang",
+          "text": "Setz dich auf die Kiste, {name}. Hör dem Weißmeer zu – kein echtes Wasser atmet so gleichmäßig auf Schlag einer Turmuhr.",
+          "choices": [
+            {
+              "id": "ba_ask_nebel",
+              "text": "Wann genau weicht der Nebel im Südosten, Barnabas?",
+              "effects": {
+                "grantFacts": ["F047", "F055"],
+                "deltaTrust": { "barnabas": 1 }
+              },
+              "nextNodeId": "barnabas_gezeiten"
+            },
+            {
+              "id": "ba_ahnung_call",
+              "text": "Wie lange zählst du diese acht Minuten schon?",
+              "condition": { "minTrust": { "barnabas": 1 } },
+              "nextNodeId": "barnabas_ahnung"
+            },
+            { "id": "ba_bye", "text": "Halte den Wind im Blick, Lotse.", "nextNodeId": null }
+          ]
+        },
+        "barnabas_gezeiten": {
+          "id": "barnabas_gezeiten",
+          "speakerId": "barnabas",
+          "innerVoice": {
+            "voice": "Präzision",
+            "text": "Auf die Sekunde exakt um 17:50 Uhr – Natur richtet sich nicht nach einem Zeiger."
+          },
+          "text": "Punkt siebzehn Uhr fünfzig öffnet sich draußen die Nebelwand für genau acht Minuten, und drüben in meinem Fährhaus T04 liegt meine alte Seekarte: Hinter dem Weißmeer gibt es echtes Land und grünes Gras.",
+          "choices": [
+            {
+              "id": "ba_g_end",
+              "text": "Echtes Land… Danke für deine Geduld, Barnabas.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "barnabas_ahnung": {
+          "id": "barnabas_ahnung",
+          "speakerId": "barnabas",
+          "text": "Mir ist jeden Abend zumute, als hätte ich dir dieselbe Seekarte bereits unzählige Male auf diesen Bierdeckel gekritzelt.",
+          "choices": [
+            {
+              "id": "ba_a_end",
+              "text": "Heute Abend präge ich sie mir endgültig ein.",
+              "nextNodeId": null
+            }
+          ]
+        }
+      }
+    },
+
+    "dlg_yara": {
+      "id": "dlg_yara",
+      "npcId": "yara",
+      "entryNodes": ["yara_start"],
+      "nodes": {
+        "yara_start": {
+          "id": "yara_start",
+          "speakerId": "yara",
+          "tickCue": "kurz",
+          "text": "Bleib vom Tisch weg, {titel}, wenn du meinen Pendeln zu nahe kommst! Hier zählen nur kalte Zahlen gegen die Ausreden der Herren da oben.",
+          "choices": [
+            {
+              "id": "y_ask_zahlen",
+              "text": "Dreizehn Quarzpendel im Wirtshaus – was genau misst du damit?",
+              "effects": {
+                "grantFacts": ["F048"],
+                "deltaTrust": { "yara": 2 }
+              },
+              "nextNodeId": "yara_beweis"
+            },
+            {
+              "id": "y_ahnung_call",
+              "text": "Du misst nicht gegen mich, Yara. Ich weiß, dass jeder Tag wieder bei sechs beginnt.",
+              "condition": { "minTrust": { "yara": 1 } },
+              "nextNodeId": "yara_ahnung"
+            },
+            { "id": "y_bye", "text": "Ich störe deine Messung nicht länger.", "nextNodeId": null }
+          ]
+        },
+        "yara_beweis": {
+          "id": "yara_beweis",
+          "speakerId": "yara",
+          "innerVoice": {
+            "voice": "Präzision",
+            "text": "43.200 Sekunden pro Tag bei Abweichung null – kein natürliches Phänomen der Welt leistet das."
+          },
+          "text": "Dreiundvierzigtausendzweihundert Sekunden, {name}. Abweichung null. Keine göttliche Laune, sondern ein künstlich getakteter Uhrwerk-Mechanismus! Nimm meine Duplikate – wenn du mich verrätst, streiche ich dich von jeder Formel.",
+          "choices": [
+            {
+              "id": "y_b_end",
+              "text": "Deine Zahlen bringen mir das Observatorium zurück. Danke.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "yara_ahnung": {
+          "id": "yara_ahnung",
+          "speakerId": "yara",
+          "text": "Es ist unheimlich… du schaust meine Tabellen an, als hättest du genau diese dreizehn Pendel vor langer Zeit selbst geeicht.",
+          "choices": [
+            {
+              "id": "y_a_end",
+              "text": "Vielleicht waren unsere Formeln einmal Nachbarn.",
+              "nextNodeId": null
+            }
+          ]
+        }
+      }
+    },
+
+    "dlg_pell": {
+      "id": "dlg_pell",
+      "npcId": "pell",
+      "entryNodes": ["pell_start"],
+      "nodes": {
+        "pell_start": {
+          "id": "pell_start",
+          "speakerId": "pell",
+          "tickCue": "kurz",
+          "text": "Leise treten, {fullname}. Im ‚Ertrunkenen Mond‘ wird nichts verschenkt – weder Wein noch verlorene Gedanken in Glas.",
+          "choices": [
+            {
+              "id": "pl_show_casimir",
+              "text": "Ich habe Lord Casimir Drays gestempelten Schuldschein. Öffne dein echtes Fach unter der Theke.",
+              "condition": { "requiresFacts": ["F027"] },
+              "lockedHint": "Besorge dir zuerst Lord Casimirs Schuldschein im Glasviertel.",
+              "effects": {
+                "grantFacts": ["F091", "F081", "F049"],
+                "deltaTrust": { "pell": 2 }
+              },
+              "nextNodeId": "pell_echte_phiole"
+            },
+            {
+              "id": "pl_ask_phiolen",
+              "text": "Man flüstert, ein feiner Mantel aus dem Turm kaufe hier fremde Erinnerungsphiolen.",
+              "effects": {
+                "grantFacts": ["F049"],
+                "deltaTrust": { "pell": 1 }
+              },
+              "nextNodeId": "pell_handel"
+            },
+            {
+              "id": "pl_ahnung_call",
+              "text": "Selbst Pfandleiher tragen heute ein schlechtes Gewissen unter der Brille, Pell.",
+              "condition": { "minTrust": { "pell": 1 } },
+              "nextNodeId": "pell_ahnung"
+            },
+            { "id": "pl_bye", "text": "Behalte deine Regale im Blick.", "nextNodeId": null }
+          ]
+        },
+        "pell_echte_phiole": {
+          "id": "pell_echte_phiole",
+          "speakerId": "pell",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "Aus der echten Phiole schlägt dir Trümmerstaub entgegen – und dein eigener Blick auf Vesper um 17:59."
+          },
+          "text": "Der Stempel des Hauses Dray ist gültige Währung. Hier – dies ist keine von Vespers gefälschten Köder-Phiolen, sondern deine echte verpfändete Minute: Siebzehn Uhr neunundfünfzig am Tag Null. Ihr beide habt die Herzfeder gemeinsam geschraubt.",
+          "choices": [
+            {
+              "id": "pl_ep_end",
+              "text": "Das ist mehr wert als jedes Gold der Gräfin.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "pell_handel": {
+          "id": "pell_handel",
+          "speakerId": "pell",
+          "text": "Geschäft ist Geschäft. Ein feiner Mantel brachte zwei Etiketten nach deinem alten Schreibstil – Köder, falls du fragst. Für das echte Glas brauchst du ein Pfand aus dem Glasviertel.",
+          "choices": [
+            {
+              "id": "pl_h_end",
+              "text": "Ich besorge mir ein Pfand, das selbst dich überzeugt.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "pell_ahnung": {
+          "id": "pell_ahnung",
+          "speakerId": "pell",
+          "text": "Seltsam… ich öffne meine Kasse halb im Schlaf, als hätte dieselbe Uhrmacherin schon gestern vor meinem Tisch gestanden.",
+          "choices": [{ "id": "pl_ah_end", "text": "Guten Handel, Mordecai.", "nextNodeId": null }]
+        }
+      }
+    },
+
+    "dlg_edda": {
+      "id": "dlg_edda",
+      "npcId": "edda",
+      "entryNodes": ["edda_start"],
+      "nodes": {
+        "edda_start": {
+          "id": "edda_start",
+          "speakerId": "edda",
+          "tickCue": "kurz",
+          "text": "Endlich jemand, der eine Gleichung nicht mit dem Jubiläum verwechselt! Am 17. Mond hat man mich im Ratssaal ausgelacht – und um sechs Uhr beweist die Physik leider ihre volle Härte.",
+          "choices": [
+            {
+              "id": "e_ask_resonanz",
+              "text": "Wie genau greift die neue Jubiläumsglocke das Siebte Glied an?",
+              "effects": {
+                "grantFacts": ["F065"],
+                "deltaTrust": { "edda": 1 }
+              },
+              "nextNodeId": "edda_physik"
+            },
+            {
+              "id": "e_solve_daempfer",
+              "text": "Ich bringe Lenores Dämpfer-Skizze aus dem Turm. Können Sie die Gegenschwingung berechnen?",
+              "condition": { "requiresFacts": ["F069", "F065"] },
+              "lockedHint": "Finde zuerst Lenores halbfertige Dämpfer-Skizze (F069) und Eddas Resonanzbeweis (F065).",
+              "effects": {
+                "grantFacts": ["F085"],
+                "setFlags": ["flag_daempfer_bereit"],
+                "deltaTrust": { "edda": 2 },
+                "journalNote": "Prof. Edda Lindgren-Voss vollendet anhand von Lenores Skizze die exakte Dämpfer-Gleichung."
+              },
+              "nextNodeId": "edda_daempfer"
+            },
+            {
+              "id": "e_ahnung_call",
+              "text": "Ihr Stolz war verletzt, Edda – aber Ihre Rechnungen lagen von Anfang an richtig.",
+              "condition": { "minTrust": { "edda": 1 } },
+              "nextNodeId": "edda_ahnung"
+            },
+            { "id": "e_bye", "text": "Ich suche weitere Unterlagen im Turm.", "nextNodeId": null }
+          ]
+        },
+        "edda_physik": {
+          "id": "edda_physik",
+          "speakerId": "edda",
+          "text": "Schlichte Mechanik, {name}: Der Bronzeton der neuen Glocke trifft exakt die Eigenfrequenz des Grauzinns in Glied 7. Punkt sechs Uhr bricht die Kette durch reine Resonanz.",
+          "choices": [
+            {
+              "id": "e_p_end",
+              "text": "Dann brauchen wir einen Dämpfer, der diese Spitze bricht.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "edda_daempfer": {
+          "id": "edda_daempfer",
+          "speakerId": "edda",
+          "tickCue": "melodie",
+          "innerVoice": {
+            "voice": "Präzision",
+            "text": "Mit dieser Formel teilt ihr die Glockenwelle – fehlt nur noch Catos reiner Gegenton."
+          },
+          "text": "Geniale Hände hat das Mädchen! Ja – meine Koeffizienten fügen sich nahtlos in ihre Skizze ein. Mit Bruns Eisenbügel im Lager und Catos dreistimmigem Gegenakkord unten in der Vorhalle hält Meridian 18:01 Uhr stand!",
+          "choices": [
+            {
+              "id": "e_d_end",
+              "text": "Ich bringe Ihre Formel sofort hinüber zu Cato und ins Uhrwerk.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "edda_ahnung": {
+          "id": "edda_ahnung",
+          "speakerId": "edda",
+          "text": "Unbegreiflich… manchmal scheint es mir, wir hätten dieses eine fehlende Integral schon oft genug auf dieser Tafel gesucht.",
+          "choices": [
+            {
+              "id": "e_a_end",
+              "text": "Heute steht es komplett auf der Tafel, Professorin.",
+              "nextNodeId": null
+            }
+          ]
+        }
+      }
+    },
+
+    "dlg_fenwick": {
+      "id": "dlg_fenwick",
+      "npcId": "fenwick",
+      "entryNodes": ["fenwick_start"],
+      "nodes": {
+        "fenwick_start": {
+          "id": "fenwick_start",
+          "speakerId": "fenwick",
+          "tickCue": "kurz",
+          "text": "Bitte erschrecken Sie mich nicht, {fullname}… Ich putze nur Linsen und kopiere Tafeln. Mit Entscheidungen des Rates habe ich wirklich nichts zu tun!",
+          "choices": [
+            {
+              "id": "fw_support",
+              "text": "Ich klage dich nicht an, Fenwick. Warum verlangte Anselm Vesper deine täglichen Abschriften um zwölf Uhr?",
+              "effects": {
+                "grantFacts": ["F072", "F090"],
+                "deltaTrust": { "fenwick": 2 }
+              },
+              "nextNodeId": "fenwick_vertrauen"
+            },
+            {
+              "id": "fw_ahnung_call",
+              "text": "Du musst nicht zwischen Eddas Strenge und Vespers Lob zerreißen.",
+              "condition": { "minTrust": { "fenwick": 1 } },
+              "nextNodeId": "fenwick_ahnung"
+            },
+            { "id": "fw_bye", "text": "Ruhige Hand beim Schreiben, Fenwick.", "nextNodeId": null }
+          ]
+        },
+        "fenwick_vertrauen": {
+          "id": "fenwick_vertrauen",
+          "speakerId": "fenwick",
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "Verständnis öffnet bei dem eingeschüchterten Assistenten mehr als jede Anklage."
+          },
+          "text": "Herr Vesper sagte, er brauche Eddas Werte um zwölf Uhr, um Panik still abzufangen… Ich habe ihm blind geglaubt! Hier – nehmen Sie meinen Messingschlüssel zum Nebenarchiv O03. Dort liegen alle früheren Baupläne.",
+          "choices": [
+            {
+              "id": "fw_v_end",
+              "text": "Du hast heute Mut bewiesen, Fenwick. Danke.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "fenwick_ahnung": {
+          "id": "fenwick_ahnung",
+          "speakerId": "fenwick",
+          "text": "Jedes Mal, wenn Ihre Schuhe die Treppe heraufklingen, atme ich erleichtert auf – als wüsste ich schon vorher, dass Sie nicht schreien werden.",
+          "choices": [{ "id": "fw_a_end", "text": "Bleib standhaft, Fenwick.", "nextNodeId": null }]
+        }
+      }
+    },
+
+    "dlg_marta": {
+      "id": "dlg_marta",
+      "npcId": "marta",
+      "entryNodes": ["marta_start"],
+      "nodes": {
+        "marta_start": {
+          "id": "marta_start",
+          "speakerId": "marta",
+          "tickCue": "lang",
+          "text": "Tritt still in das Kerzenlicht, {name}. ‚Die Stunde richtet nicht, sie erinnert‘ – hörst du oben im Turm denselben einzelnen Vogel?",
+          "choices": [
+            {
+              "id": "ma_ask_visionen",
+              "text": "Ihre Gebete sprechen von tausend gleichen Morgenröten, Schwester Marta. Woher sehen Sie das?",
+              "effects": {
+                "grantFacts": ["F077", "F078"],
+                "deltaTrust": { "marta": 2 }
+              },
+              "nextNodeId": "marta_echo"
+            },
+            {
+              "id": "ma_heiliges_fallen",
+              "text": "Ich bin bereit, die Jubiläumsglocke im Einklang mit Ihrem Orden selbst zu läuten.",
               "condition": {
-                "requiresFacts": ["fakt_fluchtweg_klar"],
-                "timeRange": [960, 1080]
+                "requiresFacts": ["F053", "F084"],
+                "minTrust": { "marta": 3 }
               },
-              "lockedHint": "Benötigt Schlussfolgerung ‚Flucht über den Nebel‘ und die Letzte Stunde (ab 16:00).",
+              "lockedHint": "Kenne die Herzkammer (F053, Glockenseil F084) und teile Martas Vertrauen (Stufe 3).",
               "effects": {
-                "setFlags": ["flag_ende_d_ausgeloest"],
-                "triggerEnding": "ende_einsame_barke"
+                "triggerEnding": "ende_heiliges_fallen"
               },
               "nextNodeId": null
             },
-            { "id": "n_leave", "text": "Halt die Leinen fest, Kapitänin.", "nextNodeId": null }
+            {
+              "id": "ma_ahnung_call",
+              "text": "Auch das Ende einer langen Stunde kann Würde haben, Schwester.",
+              "condition": { "minTrust": { "marta": 1 } },
+              "nextNodeId": "marta_ahnung"
+            },
+            { "id": "ma_bye", "text": "Friede Ihren Kerzen, Schwester Marta.", "nextNodeId": null }
           ]
         },
-        "nadia_dilemma": {
-          "id": "nadia_dilemma",
-          "speakerId": "nadia",
-          "text": "Ehrlich? Mein Boot trägt entweder zwanzig Menschen – oder zehn Menschen samt Dr. Mohns Kisten gegen diese verdammte Vergesslichkeit. Entweder ich rette Körper und opfere Köpfe, oder umgekehrt. Willkommen in den Tiefenkais, {titel}.",
+        "marta_echo": {
+          "id": "marta_echo",
+          "speakerId": "marta",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "Ihre Visionen sind kein Wahn: Sie empfängt Nachhall derselben 1.213 Wiederholungen wie Pip und Cato."
+          },
+          "text": "Es sind keine gewöhnlichen Träume. Jedes Mal kehren dieselben Gesichter durch das Kerzenlicht zurück – als würde jemand über der Stadt den Atem anhalten. Vielleicht will uns die Stunde endlich an unsere ganze Wahrheit erinnern.",
           "choices": [
             {
-              "id": "n_d_moral1",
-              "text": "Wir retten die Medizin zuerst. Ohne Erinnerung verlieren die Menschen sich selbst.",
-              "effects": {
-                "deltaTrust": { "nadia": 1, "helena": 1 },
-                "setFlags": ["flag_medizin_priorisiert"]
-              },
-              "nextNodeId": null
-            },
-            {
-              "id": "n_d_moral2",
-              "text": "Schaff so viele Lebende fort wie möglich – tote Menschen erinnern sich an gar nichts.",
-              "effects": {
-                "deltaTrust": { "nadia": 1, "helena": -1 },
-                "setFlags": ["flag_evakuierung_priorisiert"]
-              },
+              "id": "ma_e_trust",
+              "text": "Die Stunde erinnert – und niemand muss allein fallen.",
+              "effects": { "deltaTrust": { "marta": 1 } },
               "nextNodeId": null
             }
           ]
         },
-        "nadia_respekt": {
-          "id": "nadia_respekt",
-          "speakerId": "nadia",
-          "text": "Du hast dem verrückten Zunder wirklich den Zünder ausgeredet? Bei allen Stürmen – wenn du oben im Uhrwerk ein Signal gibst, halte ich die ‚Silberkiemen‘ unter dem Kiel von Meridian auf Posten!",
-          "choices": [{ "id": "n_r_1", "text": "Abgemacht, Kapitänin.", "nextNodeId": null }]
+        "marta_ahnung": {
+          "id": "marta_ahnung",
+          "speakerId": "marta",
+          "text": "Jede meiner Kerzen trägt denselben Rauch wie gestern Abend – und in meinem Gebet taucht immer ein einziger kleiner Messingvogel auf, der nach oben fliegt.",
+          "choices": [{ "id": "ma_a_end", "text": "Möge er frei fliegen.", "nextNodeId": null }]
         }
       }
     },
-    "dlg_tarek": {
-      "id": "dlg_tarek",
-      "npcId": "tarek",
-      "entryNodes": ["tarek_gestoppt", "tarek_start"],
+
+    "dlg_vesper": {
+      "id": "dlg_vesper",
+      "npcId": "vesper",
+      "entryNodes": ["vesper_herzkammer", "vesper_morgen", "vesper_mitte"],
       "nodes": {
-        "tarek_gestoppt": {
-          "id": "tarek_gestoppt",
-          "speakerId": "tarek",
-          "condition": { "requiresFlags": ["flag_tarek_gestoppt"] },
-          "text": "Kein Funke, kein Knall, versprochen. Ich schulde meiner Schwester ein echtes Morgen – kein 17:45-Feuerwerk.",
-          "choices": [{ "id": "t_g_1", "text": "Gut so, Tarek.", "nextNodeId": null }]
-        },
-        "tarek_start": {
-          "id": "tarek_start",
-          "speakerId": "tarek",
-          "text": "Heh! Nicht zu dicht an meinen Werkzeugkasten, sonst fliegt uns beiden noch der Zitronentee um die Ohren. Was will ein Uhrmacher hier unten?",
+        "vesper_morgen": {
+          "id": "vesper_morgen",
+          "speakerId": "vesper",
+          "condition": { "timeRange": [360, 450] },
+          "tickCue": "kurz",
+          "innerVoice": {
+            "voice": "Trotz",
+            "text": "Zu pünktlich, zu warm – selbst sein Spaziergang an deiner Haustür folgt einem geübten Takt."
+          },
+          "text": "Guten Morgen, {name}! Wie hübsch, dich genau hier anzutreffen. Auf einen frühen Kaffee bei Mathilde? Es ist der Tag des Jubiläums – da darf man doch einmal alte Zeiten aufwärmen.",
+          "effects": {
+            "grantFacts": ["F045"]
+          },
           "choices": [
             {
-              "id": "t_stoppen",
-              "text": "Tarek, diese Ladung am Hauptträger wird um 17:45 das ganze Dock zerreißen – auch Dr. Mohns Klinik!",
-              "condition": { "requiresFacts": ["fakt_sprengung_1745"] },
-              "lockedHint": "Untersuche zuerst die Sprengkapseln an Nebeldock 7.",
+              "id": "v_m_zeit",
+              "text": "Keine Zeit, Anselm. Ich spüre, dass diese Stadt nicht bis sechs Uhr hält.",
+              "effects": { "deltaTrust": { "vesper": 0 } },
+              "nextNodeId": "vesper_morgen_abwehr"
+            },
+            {
+              "id": "v_m_lenore",
+              "text": "Wie geht es Lenore an ihrer Werkbank?",
               "effects": {
-                "setFlags": ["flag_tarek_gestoppt"],
-                "deltaTrust": { "tarek": 2, "helena": 1, "nadia": 1 }
+                "grantFacts": ["F073"],
+                "deltaTrust": { "vesper": 1 }
               },
-              "nextNodeId": "tarek_reue"
+              "nextNodeId": "vesper_lenore_satz"
             },
-            { "id": "t_leave", "text": "Pass auf deine Funken auf.", "nextNodeId": null }
-          ]
-        },
-        "tarek_reue": {
-          "id": "tarek_reue",
-          "speakerId": "tarek",
-          "text": "Was? Der feine Herr mit dem weißen Wachssiegel schwor mir, es gehe nur um eine verrostete Laderampe! Verflucht... Mein Lohn für Helenas Medizin war Blutgeld. Ich entschärfe sofort alles – danke, dass du mir die Augen geöffnet hast.",
-          "choices": [
             {
-              "id": "t_r_1",
-              "text": "Geh zu Helena in die Taverne, sie braucht jede helfende Hand.",
+              "id": "v_m_bye",
+              "text": "Wir sehen uns später im Turm, Lehrmeister.",
               "nextNodeId": null
             }
           ]
-        }
-      }
-    },
-    "dlg_helena": {
-      "id": "dlg_helena",
-      "npcId": "helena",
-      "entryNodes": ["helena_start"],
-      "nodes": {
-        "helena_start": {
-          "id": "helena_start",
-          "speakerId": "helena",
-          "text": "Setz dich nur, wenn du nicht umfällst. Drei Hafenarbeiter haben heute Morgen vergessen, wie ihre eigene Mutter heißt – und gestern wussten sie es noch.",
-          "choices": [
-            {
-              "id": "h_amnesie",
-              "text": "Was verursacht diese Gedächtnislücken, Doktorin?",
-              "effects": { "grantFacts": ["fakt_chrono_amnesie"], "deltaTrust": { "helena": 1 } },
-              "nextNodeId": "helena_diagnose"
-            },
-            {
-              "id": "h_tarek_gerettet",
-              "text": "Ich habe Tareks Sprengung an Dock 7 verhindert – deine Klinik und die Medizin sind sicher.",
-              "condition": { "requiresFlags": ["flag_tarek_gestoppt"] },
-              "effects": { "deltaTrust": { "helena": 2 }, "setFlags": ["flag_helena_verbuendet"] },
-              "nextNodeId": "helena_dank"
-            },
-            { "id": "h_leave", "text": "Halten Sie durch, Dr. Mohn.", "nextNodeId": null }
-          ]
         },
-        "helena_diagnose": {
-          "id": "helena_diagnose",
-          "speakerId": "helena",
-          "text": "Es ist kein Fieber, {name}. Jede einzelne Wiederholung dieses verdammten Tages reibt ein feines Korn aus unserem Gedächtnis. Wer ewig im Kreis lebt, wird irgendwann hohl. Bitte – sag mir, dass man die Uhr wieder vorwärts stellen kann.",
-          "choices": [{ "id": "h_d_1", "text": "Ich arbeite daran, Helena.", "nextNodeId": null }]
+        "vesper_morgen_abwehr": {
+          "id": "vesper_morgen_abwehr",
+          "speakerId": "vesper",
+          "text": "Du nimmst noch immer jede Schraube zu schwer auf die Schulter, meine Liebe. Aber natürlich – alte Hüter der Stunde lassen sich nicht aufhalten. Geh vorsichtig durch die Gassen.",
+          "choices": [{ "id": "v_ma_end", "text": "Das werde ich.", "nextNodeId": null }]
         },
-        "helena_dank": {
-          "id": "helena_dank",
-          "speakerId": "helena",
-          "text": "Wenn das wahr ist, hast du Dutzende Leben gerettet. Sag mir, wann wir unsere Leute in Ruhe und Ordnung halten müssen – meine Klinik folgt deinem Zeichen.",
-          "choices": [
-            { "id": "h_dk_1", "text": "Haltet bis 18:00 die Nerven zusammen.", "nextNodeId": null }
-          ]
-        }
-      }
-    },
-    "dlg_clara": {
-      "id": "dlg_clara",
-      "npcId": "clara",
-      "entryNodes": ["clara_start"],
-      "nodes": {
-        "clara_start": {
-          "id": "clara_start",
-          "speakerId": "clara",
-          "text": "Nicht auf die Kreidelinien treten! Jeder Millimeter stimmt – Punkt 18:00 baut sich über uns ein Resonanzbogen von 432 Kilohertz auf. Wissen Sie, was das bedeutet, {titel}?",
+        "vesper_mitte": {
+          "id": "vesper_mitte",
+          "speakerId": "vesper",
+          "text": "Ah, {name}. Zwei Tassen stehen hier bereit – meine und Lenores. Hast du den Tag bis jetzt gut überstanden?",
           "choices": [
             {
-              "id": "cl_resonanz",
-              "text": "Dass der Absturz kein Unfall ist, sondern ein gesteuerter Impuls aus dem Chronarchen?",
+              "id": "v_mid_17",
+              "text": "Warum hast du am 17. Mond als Vorsitzender gegen Eddas Resonanz-Warnung gestimmt, Anselm?",
+              "condition": { "requiresFacts": ["F062"] },
+              "lockedHint": "Finde zuerst das Ratsprotokoll vom 17. Mond im Hinterzimmer des Balls.",
               "effects": {
-                "grantFacts": ["fakt_resonanz_berechnung"],
-                "deltaTrust": { "clara": 1 }
+                "grantFacts": ["F073", "F079"]
               },
-              "nextNodeId": "clara_begeistert"
+              "nextNodeId": "vesper_gestaendnis_teil"
             },
             {
-              "id": "cl_harmonie",
-              "text": "Professorin, wenn man diese Frequenz harmonisch bricht, bleibt die Schwerkraft stabil!",
-              "condition": { "requiresFacts": ["fakt_resonanz_harmonie"] },
-              "effects": { "deltaTrust": { "clara": 2 }, "setFlags": ["flag_clara_verbuendet"] },
-              "nextNodeId": "clara_durchbruch"
+              "id": "v_mid_lenore",
+              "text": "Sprich über Lenore. Warum weicht ihr jeder Blick vor dem morgigen Tag aus?",
+              "effects": { "grantFacts": ["F073"] },
+              "nextNodeId": "vesper_lenore_satz"
             },
             {
-              "id": "cl_archiv",
-              "text": "Ich brauche Zugang zum Turm der Verbotenen Berechnungen.",
-              "condition": { "requiresFacts": ["fakt_isolde_brief"] },
-              "effects": { "grantFacts": ["fakt_archiv_schluessel"], "deltaTrust": { "clara": 1 } },
-              "nextNodeId": "clara_schluessel"
+              "id": "v_mid_ahnung",
+              "text": "Du vergisst nichts von alledem, nicht wahr?",
+              "condition": { "minTrust": { "vesper": 2 } },
+              "nextNodeId": "vesper_ahnung"
             },
             {
-              "id": "cl_leave",
-              "text": "Ich lasse Sie weiterrechnen, Professorin.",
+              "id": "v_mid_bye",
+              "text": "Bis zur Herzkammer um fünf Uhr, Anselm.",
               "nextNodeId": null
             }
           ]
         },
-        "clara_begeistert": {
-          "id": "clara_begeistert",
-          "speakerId": "clara",
-          "text": "Endlich jemand mit Hirn! Ja! Exakt auf dem zwölften Schlag greift eine versteckte Hemmungswelle. Jemand nutzt unsere Lebenslinie als Zeitschloss.",
+        "vesper_lenore_satz": {
+          "id": "vesper_lenore_satz",
+          "speakerId": "vesper",
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "In seiner Stimme bricht eine ungeheure Zärtlichkeit durch – und darunter eiserne Angst."
+          },
+          "text": "Sie lacht noch über deine alten Witze, {name}. Sie zeichnet sogar an Zahnrädern… Ich habe sie nie gehen lassen. Und ich werde es heute auch nicht tun.",
           "choices": [
             {
-              "id": "cl_b_1",
-              "text": "Und genau diese Welle müssen wir verstehen.",
+              "id": "v_ls_end",
+              "text": "Kein Wort davon klang nach einer gewöhnlichen Gegenwart.",
               "nextNodeId": null
             }
           ]
         },
-        "clara_durchbruch": {
-          "id": "clara_durchbruch",
-          "speakerId": "clara",
-          "text": "Großartig! Deine Verknüpfung mit der Gedächtnis-Resonanz schließt die letzte Lücke meiner Gleichung! Wenn du ins Herz des Chronarchen vordringst, richte ich sämtliche Teleskop-Spiegel zur Gegenschwingung aus!",
+        "vesper_gestaendnis_teil": {
+          "id": "vesper_gestaendnis_teil",
+          "speakerId": "vesper",
+          "text": "Weil jede Verschiebung das Volk in Panik gestürzt hätte! Und heute Abend, hinter meiner Splitterfeder, wird alles still in seinem Takt bleiben – wenn du nur endlich aufhörst zu wühlen.",
           "choices": [
-            { "id": "cl_d_1", "text": "Danke, Clara. Auf ein echtes 18:01!", "nextNodeId": null }
+            { "id": "v_gt_end", "text": "In der Herzkammer reden wir zu Ende.", "nextNodeId": null }
           ]
         },
-        "clara_schluessel": {
-          "id": "clara_schluessel",
-          "speakerId": "clara",
-          "text": "Gräfin Isoldes Handschrift... Nimm meinen Archivschlüssel. Unten steht Kurator Null-Sieben – er wartet seit Jahrzehnten auf jemanden mit deinem Takt.",
-          "choices": [{ "id": "cl_s_1", "text": "Ich sehe mich im Turm um.", "nextNodeId": null }]
-        }
-      }
-    },
-    "dlg_lukas": {
-      "id": "dlg_lukas",
-      "npcId": "lukas",
-      "entryNodes": ["lukas_start"],
-      "nodes": {
-        "lukas_start": {
-          "id": "lukas_start",
-          "speakerId": "lukas",
-          "text": "Bitte, meine Berichte sind offiziell geprüft! Es gibt keinerlei Anomalie im Chronarchen, und... oh, verzeihen Sie, ich rede schon wieder zu schnell.",
+        "vesper_herzkammer": {
+          "id": "vesper_herzkammer",
+          "speakerId": "vesper",
+          "condition": { "timeRange": [900, 1080] },
+          "tickCue": "melodie",
+          "effects": {
+            "grantFacts": ["F073", "F079", "F087"]
+          },
+          "innerVoice": {
+            "voice": "Mitgefühl",
+            "text": "Hier oben steht kein Tyrann vor dir – nur ein gebrochener Vater neben einer schwingenden Splitterfeder."
+          },
+          "text": "Hier bist du also wieder, nach 1.213 Tagen, {fullname}. Ja – Lenore starb am Tag Null unter den Trümmern, und meine Splitterfeder behielt jeden Versuch in meinem Kopf. Sag mir ehrlich: Willst du die einzige Tür schließen, hinter der unsere Kleine noch lacht?",
           "choices": [
             {
-              "id": "l_erpressung",
-              "text": "Lukas, ich weiß, dass du mittags in der Glashalle bei Ratsherr Dorn bist. Erpresst er dich?",
-              "condition": { "requiresFacts": ["fakt_evakuierung_rat"] },
-              "effects": {
-                "grantFacts": ["fakt_archiv_schluessel"],
-                "setFlags": ["flag_lukas_gestanden"],
-                "deltaTrust": { "lukas": 2 }
-              },
-              "nextNodeId": "lukas_beichte"
-            },
-            { "id": "l_leave", "text": "Beruhige dich, Lukas.", "nextNodeId": null }
-          ]
-        },
-        "lukas_beichte": {
-          "id": "lukas_beichte",
-          "speakerId": "lukas",
-          "text": "Er drohte, meine Familie aus der Zuteilung fürs Glasviertel zu streichen! Ich habe Prof. Voss’ Resonanzwerte um drei Dezimalstellen verschoben... Hier, nimm meinen Schlüssel zum Archivturm – dort liegen die ungeschönten Depeschen von draußen!",
-          "choices": [
-            { "id": "l_b_1", "text": "Du hast das Richtige getan, Lukas.", "nextNodeId": null }
-          ]
-        }
-      }
-    },
-    "dlg_nullsieben": {
-      "id": "dlg_nullsieben",
-      "npcId": "nullsieben",
-      "entryNodes": ["ns_start"],
-      "nodes": {
-        "ns_start": {
-          "id": "ns_start",
-          "speakerId": "nullsieben",
-          "text": "*Klick-surr.* Guten Tag, geschätzte Erscheinung. Meine Messing-Sensoren messen eine Schrittfrequenz von 62 Schlägen pro Minute... Verzeihung. Diese Frequenz gehört eigentlich meinem Erbauer.",
-          "choices": [
-            {
-              "id": "ns_walze",
-              "text": "Kurator, welche Sprachwalze bewahrst du in deinem Brustfach auf?",
-              "effects": {
-                "grantFacts": ["fakt_sprachwalze"],
-                "deltaTrust": { "nullsieben": 2 }
-              },
-              "nextNodeId": "ns_wiedergabe"
-            },
-            {
-              "id": "ns_anker",
-              "text": "Kannst du eine meiner flüchtigen Erkenntnisse in deinem Messingspeicher verankern?",
-              "condition": { "requiresFacts": ["fakt_sprachwalze"] },
-              "effects": {
-                "anchorFacts": ["fakt_sprachwalze", "fakt_krieg_draussen"]
-              },
-              "nextNodeId": "ns_gesichert"
-            },
-            { "id": "ns_leave", "text": "Danke, alter Freund.", "nextNodeId": null }
-          ]
-        },
-        "ns_wiedergabe": {
-          "id": "ns_wiedergabe",
-          "speakerId": "nullsieben",
-          "text": "*Rauschen einer Wachsnadel – dann erklingt DEINE eigene Stimme, jung und erschöpft:* ‚Ich schließe heute das Werk, bevor das Aschmeer uns erreicht. Gideon, versprich mir, dass du mich weckst, wenn es vorbei ist.‘ — *Klick.* Sie waren es immer, {name}.",
-          "choices": [
-            {
-              "id": "ns_w_1",
-              "text": "Ich habe den Chronarchen selbst erbaut...",
-              "nextNodeId": null
-            }
-          ]
-        },
-        "ns_gesichert": {
-          "id": "ns_gesichert",
-          "speakerId": "nullsieben",
-          "text": "*Summen.* Sprachwalze und Aschmeer-Depesche wurden in meine ewige Messingrolle eingestanzt. Keine 18:00-Welle wird sie je aus deinem Gedächtnis wischen.",
-          "choices": [{ "id": "ns_g_1", "text": "Hab Dank, Null-Sieben.", "nextNodeId": null }]
-        }
-      }
-    },
-    "dlg_seraphina": {
-      "id": "dlg_seraphina",
-      "npcId": "seraphina",
-      "entryNodes": ["sera_start"],
-      "nodes": {
-        "sera_start": {
-          "id": "sera_start",
-          "speakerId": "seraphina",
-          "text": "Still... Geh einen Schritt langsamer über die Messingbrücke. Ich kenne den leichten Nachhall deines linken Absatzes – du warst lange nicht hier oben, Erbauer.",
-          "choices": [
-            {
-              "id": "sr_gideon",
-              "text": "Seraphina, warum hält Gideon die Schleife aufrecht?",
-              "effects": { "grantFacts": ["fakt_gideon_anker"], "deltaTrust": { "seraphina": 1 } },
-              "nextNodeId": "sera_antwort"
-            },
-            {
-              "id": "sr_weg",
-              "text": "Hör zu: Ich will die Hemmung öffnen, ohne dass Meridian stürzt.",
-              "condition": { "requiresFacts": ["fakt_offene_hemmung_theorie"] },
-              "effects": { "deltaTrust": { "seraphina": 2 }, "setFlags": ["flag_seraphina_hilft"] },
-              "nextNodeId": "sera_segen"
-            },
-            { "id": "sr_leave", "text": "Hüte die Brücken, Seraphina.", "nextNodeId": null }
-          ]
-        },
-        "sera_antwort": {
-          "id": "sera_antwort",
-          "speakerId": "seraphina",
-          "text": "Weil er das Schluchzen nicht vergessen kann, als unter den Wolken die großen Städte verbrannten. Er trägt einen Äther-Anker in seiner Brust. Jede Nacht um 18:00 weint er, während er das Rad zurückdreht.",
-          "choices": [
-            {
-              "id": "sr_a_1",
-              "text": "Und jedes Mal verliere ich ein Stück meiner Seele.",
-              "nextNodeId": null
-            }
-          ]
-        },
-        "sera_segen": {
-          "id": "sera_segen",
-          "speakerId": "seraphina",
-          "text": "Endlich klingt das Zwölfte wieder rein. Geh ins Herz, sobald die sechzehnte Stunde schlägt. Ich halte die inneren Ventile für deine Gegen-Resonanz offen.",
-          "choices": [
-            {
-              "id": "sr_s_1",
-              "text": "Wir sehen uns auf der anderen Seite von 18:00.",
-              "nextNodeId": null
-            }
-          ]
-        }
-      }
-    },
-    "dlg_gideon": {
-      "id": "dlg_gideon",
-      "npcId": "gideon",
-      "entryNodes": ["gideon_finale", "gideon_vorhalle"],
-      "nodes": {
-        "gideon_vorhalle": {
-          "id": "gideon_vorhalle",
-          "speakerId": "gideon",
-          "text": "Du bist wieder bis hierher gekommen, {name}. Früher hast du länger gebraucht – drei Tage, manchmal zehn. Geh wieder hinab. Vor 16:00 öffne ich die Hemmungskammer für niemanden, nicht einmal für dich.",
-          "choices": [
-            {
-              "id": "gv_warum",
-              "text": "Du erinnerst dich also an jede Schleife. Warum lässt du mich jeden Tag aufs Neue verzweifeln?",
-              "effects": { "grantFacts": ["fakt_gideon_anker"], "deltaTrust": { "gideon": 1 } },
-              "nextNodeId": "gideon_gestaendnis_frueh"
-            },
-            {
-              "id": "gv_leave",
-              "text": "Um 16:00 sehen wir uns im Herzen wieder, Gideon.",
-              "nextNodeId": null
-            }
-          ]
-        },
-        "gideon_gestaendnis_frueh": {
-          "id": "gideon_gestaendnis_frueh",
-          "speakerId": "gideon",
-          "text": "Weil ich es einmal versucht habe, dir die ganze Wahrheit um 06:05 zu erzählen! Du bist daran zerbrochen – und wolltest die ganze Stadt ins Aschmeer hinabstoßen. Also warte ich, bis du selbst fragst.",
-          "choices": [
-            {
-              "id": "gv_g_1",
-              "text": "Dann suche ich deine Wahrheit bis zum letzten Beweis.",
-              "nextNodeId": null
-            }
-          ]
-        },
-        "gideon_finale": {
-          "id": "gideon_finale",
-          "speakerId": "gideon",
-          "condition": { "timeRange": [960, 1080] },
-          "text": "Da bist du, {alte_r} Meister. Die letzte Stunde läuft. Vor uns schwebt das zwölfte Zahnrad deines eigenen Lebenswerks. Entscheide jetzt, was aus Meridian – und aus deinen letzten Erinnerungen – wird.",
-          "choices": [
-            {
-              "id": "gf_ende_c",
-              "text": "[GEHEIMER AUSWEG · ENDE C] Öffne das Hemmungsrad mit der harmonischen Gegen-Resonanz – die ganze Stadt hält mit uns zusammen!",
+              "id": "v_end_neunzehn_vergebung",
+              "text": "Wir halten Meridian um 18:01 Uhr! Lass sie gehen, Anselm – ich vergebe dir am Morgen nach sechs.",
               "condition": {
-                "requiresFacts": [
-                  "fakt_offene_hemmung_theorie",
-                  "fakt_gideon_motiv_krieg",
-                  "fakt_zugang_uhrwerk"
-                ],
-                "requiresFlags": ["flag_tarek_gestoppt"],
+                "requiresFacts": ["F097", "F098", "F054", "F051"],
+                "requiresFlags": ["flag_daempfer_bereit", "flag_gegenton_bereit"],
                 "minTrustedCount": {
-                  "npcIds": ["martha", "isolde", "clara", "nadia", "helena"],
+                  "npcIds": [
+                    "brun",
+                    "pip",
+                    "mathilde",
+                    "fenn",
+                    "grau",
+                    "isolde",
+                    "cato",
+                    "mags",
+                    "yara",
+                    "edda",
+                    "lenore"
+                  ],
                   "threshold": 3,
                   "count": 3
                 }
               },
-              "lockedHint": "Erfordert: ‚Die Offene Hemmung‘, ‚Gideons Dilemma‘, gestoppte Dock-Sprengung und hohes Vertrauen (≥ 3) bei mind. 3 Verbündeten (Martha, Isolde, Clara, Nadia, Helena).",
+              "lockedHint": "Benötigt Erbauer-Beweis (S04), Vespers Entlarvung (S05), Rettung (S08), Lenores Wahrheit (S09), Eddas Dämpfer, Catos Gegenton und min. 3 treue Verbündete (Vertrauen ≥ 3).",
               "effects": {
-                "setFlags": ["flag_ende_c_ausgeloest"],
-                "triggerEnding": "ende_offene_hemmung"
+                "setFlags": ["flag_neunzehn_vergebung"],
+                "triggerEnding": "ende_neunzehn_uhr"
               },
               "nextNodeId": null
             },
             {
-              "id": "gf_ende_a",
-              "text": "[ENDE A] Zerschlage das Hemmungsrad! Lieber eine ungewisse Zukunft im Fall als ein ewiges Gefängnis.",
-              "effects": {
-                "setFlags": ["flag_ende_a_ausgeloest"],
-                "triggerEnding": "ende_freiheit_sturz"
-              },
-              "nextNodeId": null
-            },
-            {
-              "id": "gf_ende_b",
-              "text": "[ENDE B] Nimm den Bolzen und repariere den 12. Zahn – ich bleibe mit dir in den ewigen Zwölf.",
-              "effects": {
-                "setFlags": ["flag_ende_b_ausgeloest"],
-                "triggerEnding": "ende_ewige_zwoelf"
-              },
-              "nextNodeId": null
-            },
-            {
-              "id": "gf_ende_e",
-              "text": "[ENDE E] Lege deine eigene gesprungene Taschenuhr in den Lichtbogen – opfere dich selbst als ruhigen Anker.",
+              "id": "v_end_neunzehn_abrechnung",
+              "text": "Meridian überlebt 18:01 Uhr – aber nach sechs Uhr stellst du dich mit Graus Akte deiner Verantwortung!",
               "condition": {
-                "requiresFacts": ["fakt_selbst_konstrukteur"]
+                "requiresFacts": ["F097", "F098", "F054", "F051", "F092"],
+                "requiresFlags": ["flag_daempfer_bereit", "flag_gegenton_bereit"],
+                "minTrustedCount": {
+                  "npcIds": [
+                    "brun",
+                    "pip",
+                    "mathilde",
+                    "fenn",
+                    "grau",
+                    "isolde",
+                    "cato",
+                    "mags",
+                    "yara",
+                    "edda",
+                    "lenore"
+                  ],
+                  "threshold": 3,
+                  "count": 3
+                }
               },
-              "lockedHint": "Erfordert die Erkenntnis, dass du selbst der Erste Konstrukteur bist.",
+              "lockedHint": "Benötigt alle ‚Neunzehn Uhr‘-Voraussetzungen plus Wachtmeister Graus Zeugenaussage (F092).",
               "effects": {
-                "setFlags": ["flag_ende_e_ausgeloest"],
-                "triggerEnding": "ende_stilles_pendel"
+                "setFlags": ["flag_neunzehn_abrechnung"],
+                "triggerEnding": "ende_neunzehn_uhr"
               },
               "nextNodeId": null
             },
             {
-              "id": "gf_wait",
-              "text": "Ich brauche noch einen Augenblick bis zum Schlag...",
+              "id": "v_end_neunzehn_opfer",
+              "text": "Hör auf Lenores eigene Bitte – sie gibt dich frei, während du dich der Herzkammer ein letztes Mal entgegenstellst.",
+              "condition": {
+                "requiresFacts": ["F097", "F098", "F054", "F051"],
+                "requiresFlags": ["flag_daempfer_bereit", "flag_gegenton_bereit"],
+                "minTrust": { "lenore": 5 },
+                "minTrustedCount": {
+                  "npcIds": [
+                    "brun",
+                    "pip",
+                    "mathilde",
+                    "fenn",
+                    "grau",
+                    "isolde",
+                    "cato",
+                    "mags",
+                    "yara",
+                    "edda",
+                    "lenore"
+                  ],
+                  "threshold": 3,
+                  "count": 3
+                }
+              },
+              "lockedHint": "Lenore muss Vertrauen Stufe 5 erreicht haben, damit sie selbst mit Vesper spricht.",
+              "effects": {
+                "setFlags": ["flag_neunzehn_opfer"],
+                "triggerEnding": "ende_neunzehn_uhr"
+              },
+              "nextNodeId": null
+            },
+            {
+              "id": "v_end_letzter_schlag",
+              "text": "Es gibt keine Ausrede mehr. Ich zerschlage die Herzfeder und schenke Meridian seinen echten Abschied.",
+              "condition": { "requiresFacts": ["F097", "F053"] },
+              "lockedHint": "Benötigt den Erbauer-Beweis (S04) und das Wissen aus der Herzkammer (F053).",
+              "effects": { "triggerEnding": "ende_letzter_schlag" },
+              "nextNodeId": null
+            },
+            {
+              "id": "v_end_ewiges_heute",
+              "text": "Dann nimm meine letzten Erinnerungen in die Herzfeder. Lass sie heute Morgen noch einmal friedlich atmen.",
+              "condition": { "requiresFacts": ["F052", "F079"] },
+              "lockedHint": "Benötigt das Wissen um Herzfeder (F052) und Vespers Splitterfeder (F079).",
+              "effects": { "triggerEnding": "ende_ewiges_heute" },
+              "nextNodeId": null
+            },
+            {
+              "id": "v_hk_wait",
+              "text": "Noch nicht, Anselm. Ich entscheide erst, wenn alle Stücke beisammen sind.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "vesper_ahnung": {
+          "id": "vesper_ahnung",
+          "speakerId": "vesper",
+          "text": "Ich kenne jeden Blick, mit dem du in diesen Raum kommst, {name}. Manche sind voller Zorn – und die schwersten sind voller Verzeihung.",
+          "choices": [{ "id": "v_a_end", "text": "Bis bald, Meister Vesper.", "nextNodeId": null }]
+        }
+      }
+    },
+
+    "dlg_lenore": {
+      "id": "dlg_lenore",
+      "npcId": "lenore",
+      "entryNodes": ["lenore_krise_nachher", "lenore_start"],
+      "nodes": {
+        "lenore_krise_nachher": {
+          "id": "lenore_krise_nachher",
+          "speakerId": "lenore",
+          "condition": { "requiresFlags": ["flag_lenore_fruehe_wahrheit"] },
+          "tickCue": "schnell",
+          "text": "Fass mich nicht so schnell an, Patin… Warum zittert die Luft hier oben, als wollte ein ganzes Haus verschwinden? Ich mag kein Glas mehr um mich haben.",
+          "choices": [
+            {
+              "id": "le_k_halt",
+              "text": "Du bist nicht allein, Lenore. Halte dich einfach an dem Werkbank-Lied fest.",
+              "effects": { "deltaTrust": { "lenore": 1 } },
+              "nextNodeId": null
+            }
+          ]
+        },
+        "lenore_start": {
+          "id": "lenore_start",
+          "speakerId": "lenore",
+          "tickCue": "melodie",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "In ihrer Nähe dämpft Tick sein Pfeifen zu einem zarten Summen, als wollte er sie nicht wecken."
+          },
+          "text": "Da bist du ja, {name}! Papa stellt wieder nur Tassen bereit und lässt mich kein echtes Zahnrad anfassen – dabei fehlt meinem Dämpfer-Entwurf bloß noch die letzte Berechnung vom Observatorium!",
+          "choices": [
+            {
+              "id": "le_skizze",
+              "text": "Zeig mir deine Dämpfer-Skizze, Lenore. Mit Prof. Eddas Zahlen kann sie die Stadt retten.",
+              "effects": {
+                "grantFacts": ["F069", "F076"],
+                "deltaTrust": { "lenore": 2 }
+              },
+              "nextNodeId": "lenore_danke_skizze"
+            },
+            {
+              "id": "le_datum",
+              "text": "Was planst du eigentlich für morgen, am vierten Nebelmond?",
+              "effects": {
+                "grantFacts": ["F075"],
+                "deltaTrust": { "lenore": 1 }
+              },
+              "nextNodeId": "lenore_morgen_stockt"
+            },
+            {
+              "id": "le_wahrheit_sanft",
+              "text": "Hör mir ruhig zu, meine Kleine. Ich weiß, was am Tag Null in dieser Kammer geschah – und ich halte dich.",
+              "condition": {
+                "requiresFacts": ["F051"],
+                "minTrust": { "lenore": 4 }
+              },
+              "lockedHint": "Schenke Lenore zuerst tiefes Vertrauen (Stufe 4), bevor du ihr S09 enthüllst.",
+              "effects": {
+                "grantFacts": ["F083", "F087"],
+                "setFlags": ["flag_lenore_bitte"],
+                "deltaTrust": { "lenore": 1 }
+              },
+              "nextNodeId": "lenore_bitte"
+            },
+            {
+              "id": "le_wahrheit_hart",
+              "text": "Lenore, du musst es jetzt hören: Du bist am Tag Null gestorben – das alles ist nur ein gefrorener Tag!",
+              "condition": {
+                "requiresFacts": ["F051"],
+                "timeRange": [960, 1080]
+              },
+              "effects": {
+                "grantFacts": ["F089"],
+                "setFlags": ["flag_lenore_fruehe_wahrheit"],
+                "deltaTrust": { "lenore": -2 }
+              },
+              "nextNodeId": "lenore_schock"
+            },
+            {
+              "id": "le_ahnung_call",
+              "text": "Du pfeifst genau unser altes Werkbank-Lied – das wirst du nie verlieren.",
+              "condition": { "minTrust": { "lenore": 2 } },
+              "nextNodeId": "lenore_ahnung"
+            },
+            { "id": "le_bye", "text": "Pass gut auf an der Werkbank, Kleine.", "nextNodeId": null }
+          ]
+        },
+        "lenore_danke_skizze": {
+          "id": "lenore_danke_skizze",
+          "speakerId": "lenore",
+          "text": "Wirklich?! Ich wusste doch, dass meine Zeichnung kein Spielzeug ist! Bring sie sofort hoch zu Prof. Edda – zusammen reparieren wir das alles noch vor sechs.",
+          "choices": [{ "id": "le_ds_end", "text": "Versprochen, Lenore.", "nextNodeId": null }]
+        },
+        "lenore_morgen_stockt": {
+          "id": "lenore_morgen_stockt",
+          "speakerId": "lenore",
+          "text": "Morgen…? Der vierte Nebelmond… Komisch, mein Kopf wird ganz leer hinter heute Abend. Bestimmt sitze ich einfach wieder genau hier mit Papa.",
+          "choices": [
+            { "id": "le_ms_end", "text": "Wir finden einen Weg für uns alle.", "nextNodeId": null }
+          ]
+        },
+        "lenore_bitte": {
+          "id": "lenore_bitte",
+          "speakerId": "lenore",
+          "tickCue": "lang",
+          "text": "Dann… stimmt dieses kalte Flimmern vor dem Spiegel wirklich. Weißt du, {name}: Ich möchte lieber ein einziger echter Abend in eurer Erinnerung bleiben, als tausend Jahre lang sechzehn unter Papas Glasglocke. Ich bitte Papa selbst loszulassen.",
+          "choices": [
+            {
+              "id": "le_bi_end",
+              "text": "Du bist mutiger als wir alle zusammen, Lenore.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "lenore_schock": {
+          "id": "lenore_schock",
+          "speakerId": "lenore",
+          "tickCue": "schnell",
+          "text": "Nein… nein, du lügst! Warum habe ich keinen Schatten im Spiegel?! Bleib weg von mir – die ganze Kammer dreht sich falsch herum!",
+          "choices": [
+            {
+              "id": "le_sch_end",
+              "text": "Es tut mir leid, Lenore – ich war zu voreilig…",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "lenore_ahnung": {
+          "id": "lenore_ahnung",
+          "speakerId": "lenore",
+          "text": "Manchmal summen mir deine Hände die Melodie schon vor, bevor du überhaupt ein Werkzeug berührst. Ich hab das Gefühl, wir hätten versprochen: Morgen reparieren wir es zusammen.",
+          "choices": [
+            { "id": "le_ah_end", "text": "Daran halte ich mich fest.", "nextNodeId": null }
+          ]
+        }
+      }
+    },
+
+    "dlg_fruehere": {
+      "id": "dlg_fruehere",
+      "npcId": "fruehere",
+      "entryNodes": ["fruehere_start"],
+      "nodes": {
+        "fruehere_start": {
+          "id": "fruehere_start",
+          "speakerId": "fruehere",
+          "tickCue": "lang",
+          "innerVoice": {
+            "voice": "Gedächtnis",
+            "text": "Aus der Messingkehle des Automaten spricht genau der Tonfall, den du morgens vor dem Spiegel hörst."
+          },
+          "text": "Wenn du das liest, hast du mich schon wieder vergessen. Das ist in Ordnung, {fullname}. Ich bin deine eigene Stimme aus früheren der 1.213 Schleifen – schau hinter die zwölfte Rippe des Zählwerks.",
+          "choices": [
+            {
+              "id": "fr_tagebuch",
+              "text": "Was hast du mir aufbewahrt, das ich selbst schon wieder verloren habe?",
+              "effects": {
+                "grantFacts": ["F080", "F088"],
+                "deltaTrust": { "fruehere": 1 }
+              },
+              "nextNodeId": "fruehere_echo_zitat"
+            },
+            {
+              "id": "fr_warum_chronarch",
+              "text": "Haben wir den Chronarch gebaut, um Meridian zu retten – oder um Lenore nicht gehen zu lassen?",
+              "effects": {
+                "grantFacts": ["F083", "F087", "F089"],
+                "deltaTrust": { "fruehere": 1 }
+              },
+              "nextNodeId": "fruehere_beides"
+            },
+            {
+              "id": "fr_ahnung_call",
+              "text": "Hast du keine Angst gehabt, dich Stück für Stück auszulöschen?",
+              "condition": { "minTrust": { "fruehere": 2 } },
+              "nextNodeId": "fruehere_trost"
+            },
+            {
+              "id": "fr_bye",
+              "text": "Ich danke dir – und mir – für jedes zurückgelassene Wort.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "fruehere_echo_zitat": {
+          "id": "fruehere_echo_zitat",
+          "speakerId": "fruehere",
+          "text": "Eintrag aus meiner früheren Hand: ‚Tag 412: Brun lachte um 11:14.‘ Schreib dir solche Dinge weiter auf. Kein Bürger von Meridian ist eine bloße Kopie – jeder Abend ist ein echter angehaltener Atemzug.",
+          "choices": [
+            {
+              "id": "fr_ez_end",
+              "text": "Darum zählt jede Rettung heute genauso wie morgen.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "fruehere_beides": {
+          "id": "fruehere_beides",
+          "speakerId": "fruehere",
+          "tickCue": "melodie",
+          "text": "Die ehrliche Antwort lautet: beides. Wir versprachen Lenore: ‚Morgen reparieren wir es zusammen.‘ Nur vergiss nie Behutsamkeit – wenn sie ohne tiefes Vertrauen ihre Wahrheit erfährt, reißt der Tag um 16:50 Uhr. Sprich mit Vertrauen 4 mit ihr; dann bricht sie auch Papas Starre.",
+          "choices": [
+            {
+              "id": "fr_b_end",
+              "text": "Beides war Liebe. Und jetzt ist es Zeit, weiterzugehen.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "fruehere_trost": {
+          "id": "fruehere_trost",
+          "speakerId": "fruehere",
+          "text": "Dafür habe ich Tick auf deinen Bettpfosten gesetzt und ‚M.‘ in sein Gehäuse geritzt. Selbst wenn du heute Abend deinen Namen vergisst – die Stunde erinnert.",
+          "choices": [
+            {
+              "id": "fr_t_end",
+              "text": "Die Stunde richtet nicht, sie erinnert.",
               "nextNodeId": null
             }
           ]

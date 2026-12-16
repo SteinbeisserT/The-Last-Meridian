@@ -32,7 +32,7 @@ describe('Touch Settings Migration & Lifecycle Auto-Pause', () => {
   });
 
   it('supports graphicsQuality and touchControls updates and lifecycle pause', () => {
-    gameStore.startNewGame({ name: 'Vesper', gender: 'female' });
+    gameStore.startNewGame({ name: 'Elena', gender: 'female' });
     expect(gameStore.getState().meta.hasStarted).toBe(true);
     expect(gameStore.getState().run.isPaused).toBe(false);
 

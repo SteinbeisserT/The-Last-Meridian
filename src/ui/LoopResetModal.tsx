@@ -24,8 +24,9 @@ export function LoopResetModal({ state }: LoopResetModalProps) {
           Der zwölfte Schlag hallt nach
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-[#c6beae]">
-          Die Schwerkrafttürme versagen, das Nebelmeer steigt empor – und mit einem scharfen Stich
-          hinter den Augen schlägst du um 06:00 Uhr erneut in deiner Werkstatt die Augen auf.
+          Das Weißmeer steigt empor, der zwölfte Schlag hallt aus – und mit einem scharfen Stich
+          hinter den Augen schlägst du um 06:00 Uhr am 3. Nebelmond im Atelier „Zur Letzten Stunde“
+          erneut die Augen auf. Tick sitzt wach auf dem Bettpfosten.
         </p>
 
         {report.fadedFacts.length > 0 && (

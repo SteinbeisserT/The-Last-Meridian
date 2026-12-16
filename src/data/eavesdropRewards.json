@@ -1,0 +1,104 @@
+{
+  "rewards": [
+    {
+      "npcId": "brun",
+      "grantFacts": ["F004", "F006"],
+      "description": "Flüstert über die 09:40-Lieferung und sprödes Grauzinn im Budget."
+    },
+    {
+      "npcId": "pip",
+      "grantFacts": ["F007", "F012", "F015"],
+      "description": "Plappert vor sich hin über den Boten in grauer Livree, das 214.-Jubiläum und die Frau am Turm."
+    },
+    {
+      "npcId": "mathilde",
+      "grantFacts": ["F008", "F019", "F023", "F093"],
+      "description": "Murmelt über den entriegelten Hintergang, Marrens alte Kürzel-Zettel und Vespers zu frühen Gang."
+    },
+    {
+      "npcId": "fenn",
+      "grantFacts": ["F009", "F011", "F018"],
+      "description": "Flüstert über Träume vom Fallen, das Ankerwasser und eine Uhr für die Ewigkeit."
+    },
+    {
+      "npcId": "grau",
+      "grantFacts": ["F010", "F021", "F092"],
+      "description": "Murmelt über fehlendes Entlastungssiegel und zwölf Tonnen unkontrollierte Fracht."
+    },
+    {
+      "npcId": "seraphine",
+      "grantFacts": ["F025", "F035", "F043", "F060"],
+      "description": "Hütet vor sich hin den gekürzten Etat, die Spiegelbrücke, Kandelaber-Last und deine alte Entlassung."
+    },
+    {
+      "npcId": "casimir",
+      "grantFacts": ["F026", "F027", "F037"],
+      "description": "Spottet leise über seine Schuld bei Pell und seine Tante vor der Prismen-Umbuchung."
+    },
+    {
+      "npcId": "isolde",
+      "grantFacts": ["F028", "F029", "F044"],
+      "description": "Nennt halblaut die Rabenfrau-Maske, ‚Dritter Takt‘ und den feinen Mantel bei Pell."
+    },
+    {
+      "npcId": "cato",
+      "grantFacts": ["F031", "F040", "F042", "F082"],
+      "description": "Summt das sinkende Fis, Lenores Lied und den Drei-gegen-Vier-Takt des Turms."
+    },
+    {
+      "npcId": "roth",
+      "grantFacts": ["F030", "F035", "F041"],
+      "description": "Murmelt über das Siegel im Schrank und das Protokoll des 17. Mondes."
+    },
+    {
+      "npcId": "mags",
+      "grantFacts": ["F046", "F050", "F056"],
+      "description": "Zählt zwölf Laternen und beklagt die zwölf Tonnen Glockenerz über dem schwachen Ausleger."
+    },
+    {
+      "npcId": "barnabas",
+      "grantFacts": ["F047", "F055"],
+      "description": "Misst das 17:50-Nebelfenster und erinnert an die Seekarte im Fährhaus."
+    },
+    {
+      "npcId": "yara",
+      "grantFacts": ["F048"],
+      "description": "Rechnet leise 43.200 Sekunden mit Abweichung null vor."
+    },
+    {
+      "npcId": "pell",
+      "grantFacts": ["F049", "F061", "F081", "F091"],
+      "description": "Murmelt über gefälschte Phiolen, das radierte Wort und ein Pfand aus dem Glasviertel."
+    },
+    {
+      "npcId": "edda",
+      "grantFacts": ["F062", "F065", "F068", "F085"],
+      "description": "Schimpft halblaut über Vespers Votum am 17. Mond, die Eigenfrequenz und ihre fertige Dämpfer-Gleichung."
+    },
+    {
+      "npcId": "fenwick",
+      "grantFacts": ["F066", "F067", "F072", "F074", "F090"],
+      "description": "Beichtet leise seine zwölf-Uhr-Abschriften, die Tinte und den Archivschlüssel."
+    },
+    {
+      "npcId": "marta",
+      "grantFacts": ["F070", "F077", "F078", "F084"],
+      "description": "Betet über tausend Morgenröten, ein fehlendes Spiegelbild und das Glockenseil."
+    },
+    {
+      "npcId": "vesper",
+      "grantFacts": ["F003", "F005", "F033", "F045", "F071", "F073"],
+      "description": "Flüstert an seinen zwei Tassen von der Splitterfeder, Notizseite 1 und seinem frühen Gang."
+    },
+    {
+      "npcId": "lenore",
+      "grantFacts": ["F064", "F069", "F075"],
+      "description": "Summt ihr Werkbank-Lied und murmelt über die fehlenden Koeffizienten der Dämpfer-Skizze."
+    },
+    {
+      "npcId": "fruehere",
+      "grantFacts": ["F063", "F067", "F080", "F088"],
+      "description": "Spielt Bandnotizen über das 1.213-Zählwerk, die zwölfte Rippe, Tag 412 und den Atemzug von Meridian."
+    }
+  ]
+}

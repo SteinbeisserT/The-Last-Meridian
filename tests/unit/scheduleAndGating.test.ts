@@ -7,44 +7,44 @@ import { getNpcsAtLocation, resolveNpcScheduleSlot } from '../../src/systems/sch
 describe('Schedule Engine & Knowledge Gating', () => {
   it('places NPCs according to time of day and supports dynamic overrides', () => {
     const state = createInitialGameState();
-    const martha = WORLD_BUNDLE.npcs.find((n) => n.id === 'martha')!;
+    const brun = WORLD_BUNDLE.npcs.find((n) => n.id === 'brun')!;
 
-    // At 08:00 (480) Martha is in the foundry
+    // At 08:00 (480) Brun is in the foundry
     state.run.minutesOfDay = 480;
-    expect(resolveNpcScheduleSlot(martha, state)?.locationId).toBe('giesserei');
+    expect(resolveNpcScheduleSlot(brun, state)?.locationId).toBe('giesserei');
 
-    // At 12:30 (750) Martha drinks Schwarzbier at Zahnradplatz
-    state.run.minutesOfDay = 750;
-    expect(resolveNpcScheduleSlot(martha, state)?.locationId).toBe('zahnradplatz');
+    // At 09:40 (580) Brun delivers the Seventh Link at Zahnradplatz
+    state.run.minutesOfDay = 580;
+    expect(resolveNpcScheduleSlot(brun, state)?.locationId).toBe('zahnradplatz');
 
-    // At 14:00 (840) normally in giesserei, unless flag_martha_hilft moves her to werkstatt
-    state.run.minutesOfDay = 840;
-    expect(resolveNpcScheduleSlot(martha, state)?.locationId).toBe('giesserei');
+    // At 13:30 (810) Brun drinks dark beer at Zahnradplatz
+    state.run.minutesOfDay = 810;
+    expect(resolveNpcScheduleSlot(brun, state)?.locationId).toBe('zahnradplatz');
 
-    state.run.flags.push('flag_martha_hilft');
-    expect(resolveNpcScheduleSlot(martha, state)?.locationId).toBe('werkstatt');
+    // At 16:00 (960) normally in giesserei, unless flag_brun_gerettet moves her to werkstatt
+    state.run.minutesOfDay = 960;
+    expect(resolveNpcScheduleSlot(brun, state)?.locationId).toBe('giesserei');
+
+    state.run.flags.push('flag_brun_gerettet');
+    expect(resolveNpcScheduleSlot(brun, state)?.locationId).toBe('werkstatt');
   });
 
   it('evaluates fact gating, time range, and multi-NPC trust thresholds', () => {
     const state = createInitialGameState();
 
-    expect(
-      evaluateCondition({ requiresFacts: ['fakt_taschenuhr'], timeRange: [360, 400] }, state),
-    ).toBe(true);
+    expect(evaluateCondition({ requiresFacts: ['F001'], timeRange: [360, 400] }, state)).toBe(true);
 
-    expect(evaluateCondition({ requiresFacts: ['fakt_offene_hemmung_theorie'] }, state)).toBe(
-      false,
-    );
+    expect(evaluateCondition({ requiresFacts: ['F051'] }, state)).toBe(false);
 
-    state.meta.npcTrust['martha'] = 3;
+    state.meta.npcTrust['brun'] = 3;
     state.meta.npcTrust['isolde'] = 3;
-    state.meta.npcTrust['clara'] = 3;
+    state.meta.npcTrust['cato'] = 3;
 
     expect(
       evaluateCondition(
         {
           minTrustedCount: {
-            npcIds: ['martha', 'isolde', 'clara', 'nadia', 'helena'],
+            npcIds: ['brun', 'pip', 'mathilde', 'isolde', 'cato', 'edda', 'lenore'],
             threshold: 3,
             count: 3,
           },

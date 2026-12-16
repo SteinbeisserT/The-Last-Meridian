@@ -1,0 +1,169 @@
+{
+  "quests": [
+    {
+      "id": "QE01",
+      "type": "ending",
+      "act": 5,
+      "title": "Was, wenn die Stunde einfach nicht mehr wiederkehrt?",
+      "summary": "Die Maschine stillsetzen und Meridian seinen echten, ungefilterten Abend schenken.",
+      "journalNote": "Kein weiteres Zurückspulen auf sechs Uhr. Jeder Vertraute erhält einen wahren Abschied.",
+      "locationId": "herz_chronarch",
+      "npcId": "vesper",
+      "appearsWhen": { "facts": ["F097"] },
+      "solvedWhen": { "facts": ["F097", "F053"] },
+      "objectives": [
+        { "id": "qe01_1", "verb": "deduce", "target": "S04", "label": "Den wahren Erbauer des Chronarchen erkennen", "grants": "F097" },
+        { "id": "qe01_2", "verb": "examine", "target": "insp_hemmungsrad", "label": "Die Herzfeder in der Herzkammer verstehen", "locationId": "herz_chronarch", "grants": "F053" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Nur wer eine Uhr gebaut hat, besitzt das Recht, ihre Hauptfeder zu lösen." },
+        { "level": 2, "text": "Beweise deine Erbauerschaft (S04) und prüfe die Herzkammer ab 15:00 Uhr.", "targetLocationId": "herz_chronarch" },
+        { "level": 3, "text": "Sprich ab 15:00 Uhr mit F097 und F053 oben in der Herzkammer mit Anselm Vesper.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper" }
+      ],
+      "diegeticHint": "Ein einziger ruhiger Schlag aus freiem Willen.",
+      "links": { "endingId": "ende_letzter_schlag", "relatedFacts": ["F097", "F053"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QE01"
+    },
+    {
+      "id": "QE02",
+      "type": "ending",
+      "act": 5,
+      "title": "Was, wenn der schmerzlose Morgen ewig bleibt?",
+      "summary": "Den Preis des Vergessens vollständig selbst zahlen, damit Meridian weiterlächelt.",
+      "journalNote": "Keine Schuld, kein Verlust im Bewusstsein – doch ohne die Erinnerungen bin ich nicht länger ich.",
+      "locationId": "herz_chronarch",
+      "npcId": "vesper",
+      "appearsWhen": { "facts": ["F052"] },
+      "solvedWhen": { "facts": ["F052", "F079"] },
+      "objectives": [
+        { "id": "qe02_1", "verb": "deduce", "target": "S07", "label": "Den Treibstoff der Herzfeder (S07) erkennen", "grants": "F052" },
+        { "id": "qe02_2", "verb": "examine", "target": "insp_hemmungsrad", "label": "Die Splitterfeder neben der Herzfeder finden", "locationId": "herz_chronarch", "grants": "F079" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Manches Opfer kauft Frieden um den eigenen Namen." },
+        { "level": 2, "text": "Löse S07 über deine Erinnerungen und finde F079 in der Herzkammer.", "targetLocationId": "herz_chronarch" },
+        { "level": 3, "text": "Begegne Vesper ab 15:00 Uhr in der Herzkammer mit F052 und F079.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper" }
+      ],
+      "diegeticHint": "Ein leerer Bettpfosten im goldenen Licht.",
+      "links": { "endingId": "ende_ewiges_heute", "relatedFacts": ["F052", "F079"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QE02"
+    },
+    {
+      "id": "QE03",
+      "type": "ending",
+      "act": 3,
+      "title": "Was, wenn wir dem Nebel über das Wasser entkommen?",
+      "summary": "Um 17:50 öffnet sich das achtminütige Fenster vor Kai 3 für zwölf Plätze an Bord.",
+      "journalNote": "Zwölf Namen auf hölzernen Bänken – wer draußen bleibt, zählt dieselbe letzte Minute.",
+      "locationId": "nebeldock",
+      "npcId": "mags",
+      "timeWindow": ["17:30", "18:00"],
+      "appearsWhen": { "facts": ["F050"] },
+      "solvedWhen": { "facts": ["F050", "F047", "F096"], "timeRange": ["17:30", "18:00"] },
+      "objectives": [
+        { "id": "qe03_1", "verb": "ask", "target": "mags", "label": "Kutterkapazität und Passagierliste mit Mags klären", "locationId": "nebeldock", "npcId": "mags", "grants": "F050" },
+        { "id": "qe03_2", "verb": "deduce", "target": "S03", "label": "Den Takt der Schleife über S03 belegen", "grants": "F096" },
+        { "id": "qe03_3", "verb": "be_at", "target": "nebeldock", "label": "Ab 17:30 mit Mags an Kai 3 durch das Nebelfenster ablegen", "locationId": "nebeldock", "npcId": "mags", "window": ["17:30", "18:00"] }
+      ],
+      "hints": [
+        { "level": 1, "text": "Nicht jeder Ausgang liegt hoch oben im Turm." },
+        { "level": 2, "text": "Kläre Mags’ Plätze (F050), Barnabas’ Gezeiten (F047) und S03, dann gehe ab 17:30 zu Kai 3.", "targetLocationId": "nebeldock", "targetNpcId": "mags", "suggestedTime": "17:40" },
+        { "level": 3, "text": "Sprich zwischen 17:30 und 18:00 mit Mags Strand an Kai 3 (mit F050, F047, F096).", "targetLocationId": "nebeldock", "targetNpcId": "mags", "suggestedTime": "17:45" }
+      ],
+      "diegeticHint": "Zwölf Laternen schwanken über den Bohlen von Kai 3.",
+      "links": { "endingId": "ende_ueberfahrt", "relatedFacts": ["F050", "F047", "F096"] },
+      "repeatable": false,
+      "persistence": "run",
+      "i18nKey": "quest.QE03"
+    },
+    {
+      "id": "QE04",
+      "type": "ending",
+      "act": 4,
+      "title": "Was, wenn die Glocke in Stille geweiht wird?",
+      "summary": "Den Fall im Einklang mit Schwester Martas Gebet als würdevolle Zeremonie annehmen.",
+      "journalNote": "Wo Kampf aufhört, bleibt ein einzelner Vogel über klaren Wolken.",
+      "locationId": "archivturm",
+      "npcId": "marta",
+      "appearsWhen": { "facts": ["F077"] },
+      "solvedWhen": { "facts": ["F053", "F084"], "trust": { "marta": 3 } },
+      "objectives": [
+        { "id": "qe04_1", "verb": "ask", "target": "marta", "label": "Martas Vertrauen Stufe 3 durch Zuhören erlangen", "locationId": "archivturm", "npcId": "marta" },
+        { "id": "qe04_2", "verb": "examine", "target": "insp_hemmungsrad", "label": "Das Glockenseil in der Herzkammer finden", "locationId": "herz_chronarch", "grants": "F084" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Schwester des Ordens sucht weder Panik noch Gewalt." },
+        { "level": 2, "text": "Gewinne Martas Vertrauen (Stufe 3) und prüfe das Glockenseil in der Herzkammer.", "targetLocationId": "archivturm", "targetNpcId": "marta" },
+        { "level": 3, "text": "Sprich mit Marta (Vertrauen 3) und kehre mit F053 und F084 zu ihr zurück.", "targetLocationId": "archivturm", "targetNpcId": "marta" }
+      ],
+      "diegeticHint": "Kerzenschein ruht still auf dem dicken Hanfseil.",
+      "links": { "endingId": "ende_heiliges_fallen", "relatedFacts": ["F053", "F084", "F077"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QE04"
+    },
+    {
+      "id": "QE05",
+      "type": "ending",
+      "act": 5,
+      "title": "Was, wenn es einfach 18:01 Uhr wird?",
+      "summary": "Alle Hände von Meridian halten gemeinsam den Schlag auf – und bringen den echten Abend zurück.",
+      "journalNote": "Dämpfer, Eisen, Gegenton, Lenores Wahrheit und verlässliche Freunde. Nicht leicht – aber lebendig.",
+      "locationId": "herz_chronarch",
+      "npcId": "vesper",
+      "appearsWhen": { "facts": ["F097", "F098"] },
+      "solvedWhen": {
+        "facts": ["F097", "F098", "F054", "F051"],
+        "flags": ["flag_daempfer_bereit", "flag_gegenton_bereit"],
+        "trustedCount": {
+          "npcIds": ["brun", "pip", "mathilde", "fenn", "grau", "isolde", "cato", "mags", "yara", "edda", "lenore"],
+          "threshold": 3,
+          "count": 3
+        }
+      },
+      "objectives": [
+        { "id": "qe05_1", "verb": "deduce", "target": "S08", "label": "Den Rettungsweg (S08 / F054) und S09 (F051) im Gedankenpalast klären", "grants": "F054" },
+        { "id": "qe05_2", "verb": "give", "target": "flag_daempfer_bereit", "label": "Eddas Dämpfer anhand von Lenores Skizze vollenden", "locationId": "kuppel", "npcId": "edda" },
+        { "id": "qe05_3", "verb": "give", "target": "flag_gegenton_bereit", "label": "Catos Gegenakkord ab 16:00 im Zeitratssaal aktivieren", "locationId": "vorhalle_uhrwerk", "npcId": "cato", "window": ["16:00", "18:00"] }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die große Uhr lässt sich halten, wenn viele Hände denselben Takt treffen." },
+        { "level": 2, "text": "Erfülle S04, S05, S08, S09, sichere Eddas Dämpfer, Catos Gegenton und mindestens drei treue Freunde.", "targetLocationId": "herz_chronarch" },
+        { "level": 3, "text": "Sprich ab 15:00 in der Herzkammer mit Vesper, sobald Dämpfer, Gegenton, F097, F098, F054, F051 und 3 Verbündete (Vertrauen 3) stehen.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper", "suggestedTime": "17:35" }
+      ],
+      "diegeticHint": "Auf dem Zifferblatt zuckt der große Zeiger kurz vor der Zwölf.",
+      "links": { "endingId": "ende_neunzehn_uhr", "relatedFacts": ["F097", "F098", "F054", "F051", "F085"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QE05"
+    },
+    {
+      "id": "QE06",
+      "type": "ending",
+      "act": 1,
+      "title": "Was, wenn man der Uhr einfach den Rücken dreht?",
+      "summary": "Drei Tage stille Verweigerung unter der warmen Decke im Atelier.",
+      "journalNote": "Selbst der schwerste Pendelturm schlägt leerer, wenn ihm niemand mehr hinterherhastet.",
+      "locationId": "werkstatt",
+      "appearsWhen": { "facts": ["F093"] },
+      "solvedWhen": { "sleepInLoops": 3 },
+      "objectives": [
+        { "id": "qe06_1", "verb": "wait", "target": "sleep_in_3", "label": "Dreimal im Bett des Ateliers ausschlafen", "locationId": "werkstatt" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Manchmal siegt Ruhe über jede Eile." },
+        { "level": 2, "text": "Bleib in drei Schleifen morgens im Atelier liegen.", "targetLocationId": "werkstatt" },
+        { "level": 3, "text": "Nutze dreimal die Option ‚Ausschlafen‘ im Atelier.", "targetLocationId": "werkstatt" }
+      ],
+      "diegeticHint": "Eine warme Wolldecke duftet friedlicher als jede Gasse.",
+      "links": { "endingId": "ende_ausschlafen", "relatedFacts": ["F093", "F151"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QE06"
+    }
+  ]
+}

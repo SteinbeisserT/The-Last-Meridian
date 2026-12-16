@@ -1,20 +1,25 @@
 import * as THREE from 'three';
 import { Pathfinding } from 'three-pathfinding';
-import { buildDistrictNavGeometry, type DistrictDioramaLayout } from './worldLayout';
+import {
+  buildDistrictNavGeometry,
+  getSpawnPositionForLocation,
+  type DistrictDioramaLayout,
+} from './worldLayout';
 
 export class NavSystem {
   private readonly pathfinding = new Pathfinding();
   private readonly zoneId: string;
   private readonly groupId: number;
 
-  constructor(layout: DistrictDioramaLayout) {
+  constructor(layout: DistrictDioramaLayout, activeLocationId?: string) {
     this.zoneId = layout.districtId;
-    const navGeo = buildDistrictNavGeometry(layout);
-    const zone = Pathfinding.createZone(navGeo, 0.15);
+    const navGeo = buildDistrictNavGeometry(layout, activeLocationId);
+    const zone = Pathfinding.createZone(navGeo, 0.25);
     this.pathfinding.setZoneData(this.zoneId, zone);
     navGeo.dispose();
 
-    const probe = new THREE.Vector3(layout.spawnPos[0], 0, layout.spawnPos[1]);
+    const spawn = getSpawnPositionForLocation(layout, activeLocationId);
+    const probe = new THREE.Vector3(spawn.x, spawn.y, spawn.z);
     this.groupId = this.pathfinding.getGroup(this.zoneId, probe) ?? 0;
   }
 

@@ -1,0 +1,19 @@
+{
+  "id": "melody_lenore",
+  "title": "Lenores Werkbank-Lied",
+  "tempoBpm": 84,
+  "notes": [
+    { "pitch": "D4", "freqHz": 293.66, "beats": 1, "bar": 1 },
+    { "pitch": "F4", "freqHz": 349.23, "beats": 1, "bar": 1 },
+    { "pitch": "A4", "freqHz": 440.0, "beats": 2, "bar": 2 },
+    { "pitch": "G4", "freqHz": 392.0, "beats": 1, "bar": 3 },
+    { "pitch": "F4", "freqHz": 349.23, "beats": 1, "bar": 3 },
+    { "pitch": "E4", "freqHz": 329.63, "beats": 2, "bar": 4 },
+    { "pitch": "D4", "freqHz": 293.66, "beats": 4, "bar": 5 },
+    { "pitch": "A4", "freqHz": 440.0, "beats": 1, "bar": 6 },
+    { "pitch": "G4", "freqHz": 392.0, "beats": 1, "bar": 6 },
+    { "pitch": "F4", "freqHz": 349.23, "beats": 2, "bar": 7 },
+    { "pitch": "E4", "freqHz": 329.63, "beats": 2, "bar": 7 },
+    { "pitch": "D4", "freqHz": 293.66, "beats": 4, "bar": 8 }
+  ]
+}

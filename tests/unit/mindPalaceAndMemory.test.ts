@@ -9,44 +9,44 @@ import {
 } from '../../src/systems/mindPalaceEngine';
 
 describe('Mind Palace & Memory Decay', () => {
-  it('combines matching clues into a permanent conclusion', () => {
+  it('combines matching clues into a permanent conclusion (S01)', () => {
     let state = createInitialGameState();
-    state = grantFactToState(state, WORLD_INDEX.factsById['fakt_bolzen_auftrag']);
-    state = grantFactToState(state, WORLD_INDEX.factsById['fakt_bote_glasviertel']);
+    state = grantFactToState(state, WORLD_INDEX.factsById['F004']);
+    state = grantFactToState(state, WORLD_INDEX.factsById['F006']);
 
     const res = attemptDeduction(
       state,
-      'fakt_bolzen_auftrag',
-      'fakt_bote_glasviertel',
+      'F004',
+      'F006',
       WORLD_BUNDLE.deductions,
       WORLD_INDEX.factsById,
     );
 
-    expect(res.matchedDeduction?.id).toBe('ded_sabotage_spur');
-    expect(res.nextState.meta.knownFacts['fakt_sabotage_netzwerk']).toBeDefined();
-    expect(res.nextState.meta.discoveredDeductions).toContain('ded_sabotage_spur');
+    expect(res.matchedDeduction?.id).toBe('S01');
+    expect(res.nextState.meta.knownFacts['F094']).toBeDefined();
+    expect(res.nextState.meta.discoveredDeductions).toContain('S01');
   });
 
   it('decays unanchored clues across resets while preserving anchored facts', () => {
     let state = createInitialGameState();
-    state = grantFactToState(state, WORLD_INDEX.factsById['fakt_bolzen_auftrag']);
-    state = grantFactToState(state, WORLD_INDEX.factsById['fakt_bote_glasviertel']);
+    state = grantFactToState(state, WORLD_INDEX.factsById['F004']);
+    state = grantFactToState(state, WORLD_INDEX.factsById['F006']);
 
     // Anchor one of them
-    const anchored = anchorFactInState(state, 'fakt_bolzen_auftrag', WORLD_INDEX.factsById);
+    const anchored = anchorFactInState(state, 'F004', WORLD_INDEX.factsById);
     expect(anchored.success).toBe(true);
     state = anchored.nextState;
 
     // Reset 1: stability drops from 2 -> 1 for unanchored fact
     const r1 = applyMemoryDecayOnReset(state, WORLD_INDEX.factsById);
-    expect(r1.nextState.meta.knownFacts['fakt_bote_glasviertel']?.stability).toBe(1);
-    expect(r1.nextState.meta.knownFacts['fakt_bolzen_auftrag']?.anchored).toBe(true);
+    expect(r1.nextState.meta.knownFacts['F006']?.stability).toBe(1);
+    expect(r1.nextState.meta.knownFacts['F004']?.anchored).toBe(true);
 
     // Reset 2: unanchored fact fades away!
     const r2 = applyMemoryDecayOnReset(r1.nextState, WORLD_INDEX.factsById);
-    expect(r2.fadedFactIds).toContain('fakt_bote_glasviertel');
-    expect(r2.nextState.meta.knownFacts['fakt_bote_glasviertel']).toBeUndefined();
-    expect(r2.nextState.meta.knownFacts['fakt_bolzen_auftrag']).toBeDefined();
-    expect(r2.nextState.meta.knownFacts['fakt_taschenuhr']).toBeDefined();
+    expect(r2.fadedFactIds).toContain('F006');
+    expect(r2.nextState.meta.knownFacts['F006']).toBeUndefined();
+    expect(r2.nextState.meta.knownFacts['F004']).toBeDefined();
+    expect(r2.nextState.meta.knownFacts['F001']).toBeDefined();
   });
 });

@@ -1,3 +1,5 @@
+import type { DayPlanItem, GuidanceMode, PrologueState } from './quests/types';
+
 export type GenderOption = 'female' | 'male' | 'nonbinary';
 
 export type FactCategory = 'spur' | 'person' | 'mechanik' | 'geheimnis' | 'schlussfolgerung';
@@ -107,6 +109,9 @@ export interface Fact {
   isConclusion?: boolean;
 }
 
+export type InnerVoiceName = 'Präzision' | 'Mitgefühl' | 'Gedächtnis' | 'Trotz';
+export type TickCue = 'kurz' | 'lang' | 'schnell' | 'melodie';
+
 export interface Deduction {
   id: string;
   title: string;
@@ -114,6 +119,7 @@ export interface Deduction {
   resultFactId: string;
   insightText: string;
   hintText: string;
+  foreshadows?: string[];
 }
 
 export interface DialogChoice {
@@ -129,6 +135,11 @@ export interface DialogNode {
   id: string;
   speakerId: string; // npcId | 'narrator' | 'player'
   text: string;
+  innerVoice?: {
+    voice: InnerVoiceName;
+    text: string;
+  };
+  tickCue?: TickCue;
   condition?: Condition;
   effects?: Effect;
   choices: DialogChoice[];
@@ -156,7 +167,7 @@ export interface Ending {
   code: string;
   title: string;
   subtitle: string;
-  category: 'break' | 'repair' | 'secret' | 'escape' | 'sacrifice';
+  category: 'break' | 'repair' | 'secret' | 'escape' | 'sacrifice' | 'order' | 'true_end';
   condition: Condition;
   epilogueParagraphs: string[];
   fateSummary: string;
@@ -180,17 +191,26 @@ export interface RunState {
   flags: string[];
   inspectedToday: string[];
   talkedToday: string[];
+  observedTargetsToday: string[];
+  heardNpcsToday: string[];
+  followedNpcsToday: string[];
+  decidedToday: string[];
   triggeredEventsToday: string[];
   anchorChargesUsedToday: number;
   anchorChargesMaxPerLoop: number;
   dailyLog: Array<{ time: number; text: string }>;
   isPaused: boolean;
+  morningSuggestionShownToday: boolean;
+  remindedPlanItemIds: string[];
+  pendingWalkTarget: { locationId: string; label?: string; requestedAtMs: number } | null;
 }
 
 export interface MetaState {
   player: PlayerIdentity;
   hasStarted: boolean;
   loopCount: number;
+  sleepInLoops: number;
+  cutterPassengers: string[];
   knownFacts: Record<string, KnownFactState>;
   fadedFactIds: string[];
   discoveredDeductions: string[];
@@ -204,6 +224,16 @@ export interface MetaState {
     preservedFacts: string[];
   } | null;
   activeEndingId: string | null;
+  guidanceMode: GuidanceMode;
+  prologue: PrologueState;
+  dayPlanItems: DayPlanItem[];
+  conscienceChoices: Record<string, string>;
+  foundChalkMarks: string[];
+  heardClockHours: number[];
+  unproductiveLoops: number;
+  hadProgressThisLoop: boolean;
+  lastProactiveHintLoop: number;
+  solvedQuestIds: string[];
 }
 
 export interface GameSettings {
@@ -216,6 +246,9 @@ export interface GameSettings {
   showScheduleHints: boolean;
   graphicsQuality: 'auto' | 'high' | 'eco';
   touchControls: 'auto' | 'always' | 'off';
+  showMorningSuggestion: boolean;
+  showWorldMarkers: boolean;
+  showChalkMarks: boolean;
 }
 
 export interface GameState {

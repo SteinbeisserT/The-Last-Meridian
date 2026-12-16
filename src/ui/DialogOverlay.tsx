@@ -26,6 +26,12 @@ export function DialogOverlay({ session, state }: DialogOverlayProps) {
         : 'Vorsichtig';
 
   const renderedText = renderTemplateText(node.text, state.meta.player);
+  const tickCueLabels: Record<NonNullable<typeof node.tickCue>, string> = {
+    kurz: 'Tick pfeift kurz · Aufmerksamkeit',
+    lang: 'Tick pfeift lang · stiller Trost',
+    schnell: 'Tick warnt schnell · Krise nah',
+    melodie: 'Tick pfeift Lenores Werkbank-Lied',
+  };
 
   return (
     <div
@@ -54,12 +60,18 @@ export function DialogOverlay({ session, state }: DialogOverlayProps) {
               <h2 id="dialog-speaker-name" class="font-display text-2xl font-bold text-[#f4ede0]">
                 {npc.name}
               </h2>
-              <div class="flex items-center gap-2 text-xs text-[#b5ad9c]">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-[#b5ad9c]">
                 <span>{npc.role}</span>
                 <span aria-hidden="true">·</span>
                 <span>
                   {trustLabel} ({trust})
                 </span>
+                {node.tickCue && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span class="text-[#d4a84f]">{tickCueLabels[node.tickCue]}</span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -74,6 +86,13 @@ export function DialogOverlay({ session, state }: DialogOverlayProps) {
         </div>
 
         <p class="mt-5 text-base leading-relaxed text-[#ece6d8]">{renderedText}</p>
+
+        {node.innerVoice && (
+          <div class="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[#161a24] px-4 py-2.5 text-sm italic text-[#d5cbb8]">
+            <span class="font-semibold not-italic text-[#d4a84f]">[{node.innerVoice.voice}]: </span>
+            „{renderTemplateText(node.innerVoice.text, state.meta.player)}“
+          </div>
+        )}
 
         <div class="mt-6 space-y-2.5">
           {choices.map(({ choice, unlocked }) => {

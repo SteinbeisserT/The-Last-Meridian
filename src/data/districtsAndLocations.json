@@ -4,8 +4,8 @@
       "id": "zahnradgassen",
       "actNumber": 1,
       "name": "Die Zahnradgassen",
-      "subtitle": "Akt I · Messingrauch & Handwerker",
-      "description": "Verwinkelte Gassen über schnaubenden Dampfrohren. Hier ticken selbst die Teekessel im Takt des Chronarchen.",
+      "subtitle": "Akt I · Wer bin ich, und warum erinnere ich mich?",
+      "description": "Verwinkelte Gassen über schnaubenden Dampfrohren. Geborgenheit im Handwerk, mit einem leisen Grauen unter dem Pflaster.",
       "accentColor": "#d4a84f",
       "skyTint": "#2b241c"
     },
@@ -13,48 +13,48 @@
       "id": "glasviertel",
       "actNumber": 2,
       "name": "Das Glasviertel",
-      "subtitle": "Akt II · Bleiglas & Intrigen",
-      "description": "Kristallene Galerien, in denen der Rat hinter gefärbtem Glas über das Überleben anderer verfügt.",
-      "accentColor": "#7fb3c8",
+      "subtitle": "Akt II · Wer hat Interesse an diesem Absturz?",
+      "description": "Kristallene Galerien, Kandelaber-Alleen und das Aurel-Palais, in dem man hinter seidenen Masken um Schuld und Wahrheit tanzt.",
+      "accentColor": "#3FA7A0",
       "skyTint": "#1b2734",
       "unlockCondition": {
-        "requiresFacts": ["fakt_passierschein_glasviertel"]
+        "requiresFacts": ["F094", "F016"]
       }
     },
     {
       "id": "tiefenkais",
       "actNumber": 3,
       "name": "Die Tiefenkais",
-      "subtitle": "Akt III · Nebelboote & Schwüre",
-      "description": "Unterhalb der schwebenden Ankerplatten schaukeln geschmuggelte Luftboote am Rand des Abgrunds.",
+      "subtitle": "Akt III · Was bin ich bereit zu opfern?",
+      "description": "Salz, Teer und nebelnasse Stege über dem Weißmeer. Am Oststeg liegt die ‚Weiße Witwe‘ – zwölf Plätze, nicht einer mehr.",
       "accentColor": "#63a388",
       "skyTint": "#152522",
       "unlockCondition": {
-        "requiresFacts": ["fakt_tiefenkais_weg"]
+        "requiresFacts": ["F095", "F027"]
       }
     },
     {
       "id": "observatorium",
       "actNumber": 4,
       "name": "Das Observatorium",
-      "subtitle": "Akt IV · Messinglinsen & Wahrheit",
-      "description": "Die höchste Plattform unter dem Zifferblatt des Chronarchen. Hier misst man die letzten Minuten der Stadt.",
+      "subtitle": "Akt IV · Wer hat den Chronarch gebaut?",
+      "description": "Kalte Klarheit dreißig Meter über den Gassen. Unter den drehenden Messingringen des Orrery warten die Pläne der Himmelsuhr.",
       "accentColor": "#9d8cd6",
       "skyTint": "#1d1a30",
       "unlockCondition": {
-        "requiresFacts": ["fakt_observatorium_einladung"]
+        "requiresFacts": ["F096", "F048"]
       }
     },
     {
       "id": "uhrwerk",
       "actNumber": 5,
       "name": "Das Uhrwerk",
-      "subtitle": "Akt V · Das Herz des Chronarchen",
-      "description": "Im Inneren der gewaltigen Himmelsuhr schlägt das Hemmungsrad – und entscheidet über die Ewigkeit.",
-      "accentColor": "#d96b43",
+      "subtitle": "Akt V · Was tue ich mit dem, was ich weiß?",
+      "description": "Im Zentrum des Pendelturms dreht sich die Zahnradkathedrale hinauf zur Herzkammer. Kein Kampf, nur ein Gespräch über Zeit und Liebe.",
+      "accentColor": "#D4A017",
       "skyTint": "#2b1614",
       "unlockCondition": {
-        "requiresFacts": ["fakt_zugang_uhrwerk"]
+        "requiresFacts": ["F098", "F032"]
       }
     }
   ],
@@ -62,54 +62,67 @@
     {
       "id": "werkstatt",
       "districtId": "zahnradgassen",
-      "name": "Uhrmacherei „Zum Unruh-Pendel“",
-      "description": "Deine kleine, verstaubte Werkstatt. Auf dem Werktisch liegt ein unvollendetes Zahnrad-Modell, und der Spiegel trägt seltsame Kreidenotizen.",
-      "ambientHint": "Ein warmer Geruch nach Maschinenöl, Zimt und altem Papier.",
+      "name": "Atelier „Zur Letzten Stunde“ (Z01)",
+      "description": "Deine stille Werkstatt mit Dachkammer. Neben dem Werktisch steht die Standuhr ‚Die Heimkehr‘, in deren Glas vergessene Momente flackern.",
+      "ambientHint": "Milchiger Morgennebel am Fenster, Ölduft und das feine Klicken von Tick auf dem Pfosten.",
       "mapPos": { "x": 210, "y": 420 },
       "inspectables": [
         {
           "id": "insp_werktisch_notiz",
-          "name": "Kreidenotiz am Werkbank-Rand",
-          "description": "In deiner eigenen Handschrift steht dort: ‚Suche Martha in der Gießerei. Frage nach dem Bolzen ohne Namen.‘",
+          "name": "Werkbank-Kürzel & Tick-Feder",
+          "description": "Zwischen Pinzetten liegt ein echter Zettel in deiner knappen Kurzschrift (‚Z7 / G-Ton / HF‘). Tick klickt bei jeder fehlenden Erinnerung etwas heller.",
           "pos": { "x": 260, "y": 400 },
           "effects": {
-            "grantFacts": ["fakt_spur_giesserei"],
-            "journalNote": "Auf deiner Werkbank entdeckst du eine verblasste Kreidenotiz in eigener Schrift."
+            "grantFacts": ["F019", "F059"],
+            "journalNote": "Echte Notizen aus deiner eigenen Hand tragen kurze Fachkürzel – anders als Seite 1."
           }
         },
         {
           "id": "insp_gravur_lupe",
-          "name": "Gravur-Stichel & Messinguhr",
-          "description": "Du hältst deine gesprungene Taschenuhr unter die Lupe. Der 12. Zahn ihres kleinen Zahnrads wurde absichtlich abgefeilt.",
+          "name": "Uhrwerk-Spatz Tick unter der Lupe",
+          "description": "Du öffnest behutsam das Messingbauch-Scharnier des Vogels. Innen steht mit deinem eigenen Stichel fein geritzt: ‚M.‘ – und sein Werk pfeift vier vertraute Takte.",
           "pos": { "x": 520, "y": 395 },
           "effects": {
-            "grantFacts": ["fakt_zwoelfter_zahn"],
-            "journalNote": "Der zwölfte Zahn deiner Taschenuhr fehlt – genau wie auf einer Zeichnung am Spiegel."
+            "grantFacts": ["F003", "F064"],
+            "journalNote": "In Ticks Gehäuse steht ‚M.‘ – gestochen mit deinem eigenen Werkzeug."
+          }
+        },
+        {
+          "id": "insp_atelier_tresor",
+          "name": "Wandtresor & Standuhr „Die Heimkehr“",
+          "description": "Der vierstellige Messingtresor springt auf den Code 0940 auf. Darin liegt ‚Notizseite 1‘ über eine gebrochene Feder – während auf der Standuhr ‚Die Heimkehr‘ ein Glutbild flackert.",
+          "pos": { "x": 380, "y": 410 },
+          "condition": {
+            "requiresFacts": ["F004"]
+          },
+          "effects": {
+            "grantFacts": ["F005", "F058"],
+            "journalNote": "Mit Bruns Lieferzeit (09:40) öffnet sich dein Tresor und gibt Notizseite 1 frei."
           }
         }
       ],
       "anchorSpot": {
         "id": "anchor_taschenuhr_werkbank",
-        "name": "Erinnerungs-Gravur in die Messingplatte",
-        "description": "Ritzt eine Erkenntnis fein säuberlich in dein Werkbank-Messing, sodass du sie nach dem 18:00-Reset sofort wiederfindest."
+        "name": "Gedächtnis-Punze auf dem Werkbank-Messing",
+        "description": "Ritzt eine Erkenntnis tief in deine Messingplatte (oder bindet sie mit Ankerwasser), damit sie den 18:00-Atemzug überdauert."
       }
     },
     {
       "id": "zahnradplatz",
       "districtId": "zahnradgassen",
-      "name": "Zahnradplatz & Dampfbrunnen",
-      "description": "Kopfsteinpflaster über gitterrostigen Dampfschächten. Händler rufen nach Kunden, während hoch oben die Zeiger des Chronarchen schleichen.",
-      "ambientHint": "Zischende Ventile, Klappern von Holzschuhen und Zitronentee-Dampf.",
+      "name": "Marktplatz der Räder & Gassen (Z02–Z06)",
+      "description": "Das pulsierende Herz der unteren Stadt zwischen Backstube Brandt, Apotheke ‚Zum Hellen Kopf‘, Wache Nr. 4 und der Kettenhalle Z07.",
+      "ambientHint": "Duft nach warmen Kümmelbrötchen, Dampfstoß der Ventile und Hufschlag vor Z07.",
       "mapPos": { "x": 450, "y": 380 },
       "inspectables": [
         {
           "id": "insp_anschlagbrett",
-          "name": "Städtisches Anschlagsbrett",
-          "description": "Ein Dekret des Rates kündigt den ‚Maskenball der Sonnenwende‘ ab 14:00 im Glasviertel an. Darunter klebt eine Warnung vor ‚Erinnerungs-Schwindel‘.",
+          "name": "Jubiläums-Anschlag am Brunnen (Z06)",
+          "description": "Goldene Bänder kündigen ‚214 Jahre Kielweihe‘ an: Maskenball im Aurel-Palais ab 14:00 Uhr und Erstschlag der Jubiläumsglocke um 18:00. Unten klebt ein beschädigter Aurel-Auftrag.",
           "pos": { "x": 380, "y": 360 },
           "effects": {
-            "grantFacts": ["fakt_maskenball_termin"],
-            "journalNote": "Am Anschlagsbrett hängt die Ankündigung des Maskenballs im Glasviertel (ab 14:00)."
+            "grantFacts": ["F015", "F024"],
+            "journalNote": "Das Jubiläum der Kielweihe lockt ganz Meridian um 18:00 Uhr unter die neue Glocke."
           }
         }
       ]
@@ -117,44 +130,68 @@
     {
       "id": "giesserei",
       "districtId": "zahnradgassen",
-      "name": "Kesselschmiede & Messinggießerei",
-      "description": "Glühende Tiegel werfen bernsteinfarbene Schatten auf rußgeschwärzte Backsteinbögen. Hier riecht die Luft nach geschmolzenem Zinn und Geheimnissen.",
-      "ambientHint": "Rhythmische Hammerschläge klingen wie ein zweites Herz der Stadt.",
+      "name": "Schmiede „Die Glut“ (Z03)",
+      "description": "Dunkler Backstein, glühende Schmelztiegel und Bruns schwerer Amboss. Um 09:40 verlässt das Siebte Glied den Hof; um 11:15 droht hier der Funkenbrand.",
+      "ambientHint": "Metallisches Klingen, Hitze über den Zangen und das Knacken kühlender Schlacke.",
       "mapPos": { "x": 700, "y": 410 },
       "inspectables": [
         {
           "id": "insp_gussform_12",
-          "name": "Zerschlagene Gussform Nr. 12",
-          "description": "Zwischen Schlacke liegt eine frische Gussform für einen tonnenschweren Ausgleichsbolzen – mit einem weißen Siegelabdruck am Rand.",
+          "name": "Kühlbottich & Grauzinn-Späne am Siebten Glied",
+          "description": "In der frischen Abstechmulde glänzt mattes, sprödes Grauzinn statt reinem Schmiedeeisen. Eine Kälteprobe zeigt sofort mürbe Brüche.",
           "pos": { "x": 610, "y": 415 },
           "effects": {
-            "grantFacts": ["fakt_bolzen_auftrag"],
-            "journalNote": "In der Gießerei findest du die frische Gussform für den mysteriösen Ausgleichsbolzen."
+            "grantFacts": ["F006", "F022"],
+            "journalNote": "Das neue Siebte Glied enthält billiges Grauzinn, das in Kälte und Schwingung reißt."
+          }
+        },
+        {
+          "id": "insp_blasbalg_z03",
+          "name": "Überhitzter Blasbalg & Verborgene Eisenkiste",
+          "description": "Am Hauptventil zischt Druckdampf gefährlich hoch – um 11:15 droht ein Funkenbrand! In der Ecke ruht Bruns heimlicher Spannbügel aus reinem Eisen.",
+          "pos": { "x": 665, "y": 395 },
+          "effects": {
+            "grantFacts": ["F013", "F020"],
+            "setFlags": ["flag_brun_gewarnt"],
+            "journalNote": "Du sicherst das Blasbalg-Ventil gegen den 11:15-Funkenbrand und entdeckst Bruns reinen Eisenbügel."
           }
         }
       ],
       "anchorSpot": {
         "id": "anchor_schmiedefeuer",
-        "name": "Glutmarke der Schmiede",
-        "description": "Brennt einen Merksatz in ein kleines Messingplättchen am Amboß."
+        "name": "Glutmarke am Schmiede-Amboss",
+        "description": "Schlägt eine Erinnerung unverwüstlich in ein kleines Messingplättchen."
       }
     },
     {
       "id": "glashalle",
       "districtId": "glasviertel",
-      "name": "Die Glashalle des Rates",
-      "description": "Hohe Buntglasbögen brechen das trübe Nebellicht in kalte Blautöne. Schreiber huschen leise über spiegelndes Marmorparkett.",
-      "ambientHint": "Gedämpftes Flüstern und das Klingen feiner Kristallkaraffen.",
+      "name": "Rathaus & Glashalle (G01)",
+      "description": "Hohe Bleiglasfenster über spiegelndem Stein. Um 14:20 fällt das schräge Nachmittagslicht genau als Prisma auf die offenen Rechnungsbücher.",
+      "ambientHint": "Klappernde Federkiele, kühle Zugluft und das Knistern feiner Pergamente.",
       "mapPos": { "x": 320, "y": 290 },
       "inspectables": [
         {
           "id": "insp_barken_manifest",
-          "name": "Versiegeltes Frachtmanifest auf dem Schreibpult",
-          "description": "Ratsherr Dorn hat eine private Luftbarke namens ‚Albatros‘ mit Proviant für exakt acht Ratsmitglieder betanken lassen – Startzeit: 17:50.",
+          "name": "Hauptbuch & Hafenbefehl Kai 3",
+          "description": "Im Wartungstitel fehlen viertausend Goldkronen. Eine Beilage befiehlt Mags Strand die unkontrollierte Löschung von zwölf Tonnen Glockenerz sowie schwere Kandelaber an der Westkante.",
           "pos": { "x": 540, "y": 370 },
           "effects": {
-            "grantFacts": ["fakt_evakuierung_rat"],
-            "journalNote": "Der Rat plant für 17:50 eine heimliche Evakuierung nur für sich selbst."
+            "grantFacts": ["F025", "F034", "F043"],
+            "journalNote": "Die Wartungsgelder der Kielketten wurden abgezweigt, während zwölf Tonnen Bronze ohne Prüfung an Land gingen."
+          }
+        },
+        {
+          "id": "insp_prismen_licht",
+          "name": "Prismen-Licht am Südglas (ab 14:00)",
+          "description": "Im schrägen Nachmittagslicht des Glasprismas wird farblose Tinte sichtbar: Die Kassen gingen in das Jubiläum – und auf deiner Notizseite 1 schimmert unter ‚Feder‘ das radierte Wort ‚Kette‘!",
+          "pos": { "x": 420, "y": 355 },
+          "condition": {
+            "timeRange": [840, 1080]
+          },
+          "effects": {
+            "grantFacts": ["F026", "F061", "F074"],
+            "journalNote": "Der Prismen-Trick enthüllt Seraphines Buchung und die Radierspur ‚Kette‘ auf deiner Seite 1."
           }
         }
       ]
@@ -162,32 +199,33 @@
     {
       "id": "salon_vermilion",
       "districtId": "glasviertel",
-      "name": "Salon der Gräfin & Ballsaal",
-      "description": "Samtvorhänge, Sternenkarten an der Decke und ab 14:00 Uhr Dutzende verdeckte Gesichter unter goldenen Masken.",
-      "ambientHint": "Ein langsamer Streicherwalzer vermischt sich mit nervösem Lachen.",
+      "name": "Aurel-Palais & Maskenball (G02–G04)",
+      "description": "Samtvorhänge, Spiegelbrücke und Flügelmusik. Ab 14:00 füllt der Maskenball die Säle – hinter der Rabenfrau-Maske liegt das geheime Ratskabinett.",
+      "ambientHint": "Ein klagendes Fis auf dem Flügel, leises Gläserklingen und seidene Schritte.",
       "mapPos": { "x": 560, "y": 260 },
       "inspectables": [
         {
           "id": "insp_sternenglas",
-          "name": "Verhülltes Porträt im Nebenzimmer",
-          "description": "Unter dem Seidentuch hängt ein Gemälde eines jungen Menschen mit derselben Messing-Taschenuhr wie deiner – signiert ‚Für meinen ersten Konstrukteur‘.",
+          "name": "Verhülltes Porträt im Aurel-Palais",
+          "description": "Unter dem Seidentuch stehen Anselm Vesper und eine jüngere Gestalt mit deinem Gesicht an einer Turmuhr: ‚Hüter der Stunde – vor der Entlassung 211‘.",
           "pos": { "x": 300, "y": 350 },
           "effects": {
-            "grantFacts": ["fakt_portraet_glasviertel"],
-            "journalNote": "Im Salon hängt ein Porträt aus früherer Zeit – das Gesicht gleicht dir verblüffend."
+            "grantFacts": ["F039", "F060"],
+            "journalNote": "Du warst vor drei Jahren Vespers engste Partnerin im Zeitrat und wurdest nach einer Warnung entlassen."
           }
         },
         {
           "id": "insp_maskenball_gefluester",
-          "name": "Laubengang hinter den Masken",
-          "description": "Im Gedränge des Maskenballs schnappst du zwei Stimmen auf: ‚Das Passwort für das Hemmungstor lautet heute wie gestern: AUREA-XII.‘",
+          "name": "Hinterzimmer „Das Dritte Gesicht“ (Dritter Takt)",
+          "description": "Mit der Rabenfrau-Maske und der Losung ‚Dritter Takt‘ betrittst du das Kabinett: Das Protokoll vom 17. Mond trägt Anselm Vespers Gegenstimme – samt dem Abdruck seiner Taschenuhrkette im Wachs.",
           "pos": { "x": 640, "y": 385 },
           "condition": {
+            "requiresFacts": ["F028", "F029"],
             "timeRange": [840, 1080]
           },
           "effects": {
-            "grantFacts": ["fakt_maskenball_gefluester"],
-            "journalNote": "Beim Maskenball hast du das verschlüsselte Tor-Passwort ‚AUREA-XII‘ belauscht."
+            "grantFacts": ["F030", "F033", "F062"],
+            "journalNote": "Anselm Vesper selbst stimmte am 17. Mond gegen Eddas Warnung und versiegelte die Akte."
           }
         }
       ]
@@ -195,19 +233,29 @@
     {
       "id": "nebeldock",
       "districtId": "tiefenkais",
-      "name": "Nebeldock 7",
-      "description": "Rostige Ketten halten das Holzdeck über dem bodenlosen Grau. An den Pollern schwankt das schlanke Nebelboot ‚Silberkiemen‘.",
-      "ambientHint": "Knarrende Taue, kalter Wind aus der Tiefe und das Pfeifen von Druckventilen.",
+      "name": "Kai 3 & Fährhaus (T01/T04/T08/T09)",
+      "description": "Salzige Bohlen über dem Weißmeer. Am Oststeg schwankt Kapitänin Mags Strands schlanker Kutter ‚Weiße Witwe‘ vor zwölf brennenden Laternen.",
+      "ambientHint": "Stetes Schwappen von Nebel gegen Holz, knarrendes Tauwerk und der tiefe Zug von Ausleger 37°.",
       "mapPos": { "x": 280, "y": 500 },
       "inspectables": [
         {
           "id": "insp_sprengladung",
-          "name": "Verkabelte Sprengkapseln am Hauptträger",
-          "description": "Mehrere Zündkapseln sind mit einem Zeitzünder auf 17:45 gestellt. Am Gehäuse prangt das weiße Siegel des Glasviertels.",
+          "name": "Verladeliste Kai 3 & Kutter „Weiße Witwe“ (T08)",
+          "description": "Zwölf Tonnen unkontrolliertes Glockenerz kleben als roter Abrieb auf den Bohlen. Daneben liegt die ‚Weiße Witwe‘ – exakt zwölf Plätze, kein einziger mehr.",
           "pos": { "x": 420, "y": 430 },
           "effects": {
-            "grantFacts": ["fakt_sprengung_1745"],
-            "journalNote": "Am Hauptträger von Dock 7 kleben Sprengkapseln für 17:45 Uhr!"
+            "grantFacts": ["F046", "F050"],
+            "journalNote": "Die ‚Weiße Witwe‘ kann um 17:50 höchstens zwölf Seelen ins Gestade tragen."
+          }
+        },
+        {
+          "id": "insp_kielkammer_7",
+          "name": "Kielkammer Glied 7 (T09) & Seekarte (T04)",
+          "description": "Im Brückenschacht bei 37° zeigen die Grauzinn-Bolzen frische Haarrisse. Im Fährhaus daneben liegt eine alte Seekarte mit salzverkrustetem Land im Südosten.",
+          "pos": { "x": 500, "y": 440 },
+          "effects": {
+            "grantFacts": ["F056", "F055"],
+            "journalNote": "Glied 7 reißt bereits sichtbar ein – und hinter dem Weißmeer existiert tatsächlich festes Land."
           }
         }
       ]
@@ -215,19 +263,19 @@
     {
       "id": "untergrund_taverne",
       "districtId": "tiefenkais",
-      "name": "Spelunke „Zur Gesunkenen Boje“",
-      "description": "Trübes Laternenlicht, billiger Wacholderschnaps und ein provisorischer Lazarett-Tisch in der hinteren Ecke.",
-      "ambientHint": "Murmelnde Seeleute und das Klirren von Medizinfläschchen.",
+      "name": "Taverne „Zum Ertrunkenen Mond“ & Pfandhaus (T02/T03)",
+      "description": "Feuchtes Laternenglas, Seesalz und Mordecai Pells schimmernde Vitrinen voller abgezapfter Erinnerungen.",
+      "ambientHint": "Murmelnde Matrosen, gläsernes Klirren und das gleichmäßige Ticken von Yaras Quarzpendeln.",
       "mapPos": { "x": 540, "y": 520 },
       "inspectables": [
         {
           "id": "insp_krankenakte",
-          "name": "Dr. Mohns Gedächtniskartei",
-          "description": "Dutzende Namen von Arbeitern, die sich an ihre eigenen Kinder nicht mehr erinnern. Am Rand steht: ‚Resonanz-Welle löscht selektiv‘.",
+          "name": "Yaras Quarzprotokoll & Pells Phiolen-Regal",
+          "description": "Dreizehn Quarzpendel belegen: 43.200 Sekunden pro Tag, Abweichung null. Daneben stehen Pells vergessene Erinnerungsphiolen – zwei davon offensichtlich gefälscht.",
           "pos": { "x": 560, "y": 390 },
           "effects": {
-            "grantFacts": ["fakt_chrono_amnesie"],
-            "journalNote": "Dr. Mohns Aufzeichnungen belegen: Die Zeitschleife zehrt das Gedächtnis aller Bewohner auf."
+            "grantFacts": ["F048", "F049"],
+            "journalNote": "Die Zeitschleife läuft exakt auf 43.200 Sekunden getaktet – und jemand fälscht alte Erinnerungsphiolen."
           }
         }
       ]
@@ -235,19 +283,19 @@
     {
       "id": "kuppel",
       "districtId": "observatorium",
-      "name": "Die Astrolabium-Kuppel",
-      "description": "Unter einer gewölbten Messingkuppel drehen sich gläserne Ringe. Direkt über ihr droht das riesige Zifferblatt des Chronarchen.",
-      "ambientHint": "Surrende Getriebe der Teleskope und raschelnde Sternenkarten.",
+      "name": "Große Kuppel & Orrery-Saal (O01/O02)",
+      "description": "Auf +30 Metern drehen sich gläserne Planetenringe knapp unter dem riesigen Schatten des Chronarchen. Jede Schwingung wird hier sichtbar.",
+      "ambientHint": "Surrende Teleskope, trockene Kreide auf Schiefer und ferne Brise.",
       "mapPos": { "x": 420, "y": 170 },
       "inspectables": [
         {
           "id": "insp_resonanz_tafel",
-          "name": "Schwingungstafel der 18:00-Welle",
-          "description": "Clara Voss’ Kreidegleichungen belegen eindeutig: Kein Naturgesetz lässt Meridian fallen – ein interner Impuls zündet die Gravitationsbremse.",
+          "name": "Orrery-Schwingungstafel & Zifferblatt-Punze",
+          "description": "Das Modell beweist: Der Ton der neuen Jubiläumsglocke liegt auf der exakten Eigenfrequenz des Siebten Glieds. Durch das Okular siehst du auf dem Chronarch deine eigene kleine Werkzeug-Punze!",
           "pos": { "x": 360, "y": 370 },
           "effects": {
-            "grantFacts": ["fakt_resonanz_berechnung"],
-            "journalNote": "Die Messungen beweisen: Der tägliche Absturz wird künstlich aus dem Inneren der Uhr ausgelöst."
+            "grantFacts": ["F065", "F067"],
+            "journalNote": "Die Jubiläumsglocke sprengt das Siebte Glied per Resonanz – und der Chronarch trägt dein eigenes Meisterzeichen."
           }
         }
       ]
@@ -255,22 +303,19 @@
     {
       "id": "archivturm",
       "districtId": "observatorium",
-      "name": "Turm der Verbotenen Berechnungen",
-      "description": "Ein stiller Rundsaal voller Messingzylinder und verstaubter Telegramme von außerhalb des Nebelozeans.",
-      "ambientHint": "Das leise Knarzen von Automaton-Gelenken und der Geruch nach Ozon.",
+      "name": "Archiv der Messungen & Kapelle der Stunde (O03/O04)",
+      "description": "Stille Rundregale voller Konstruktionsmappen neben der steinernen Kapelle des Ordens der Letzten Stunde.",
+      "ambientHint": "Ozon, wachsweiche Gebetskerzen und das Rascheln vergilbter Blaupausen.",
       "mapPos": { "x": 630, "y": 160 },
-      "unlockCondition": {
-        "requiresFacts": ["fakt_archiv_schluessel"]
-      },
       "inspectables": [
         {
           "id": "insp_aschmeer_depesche",
-          "name": "Letzte Funk-Depesche aus dem Festland",
-          "description": "‚Tag 412 des Ätherkriegs: Die Kontinente brennen zu Asche. Meridian, haltet die Wolken geschlossen – kommt nicht herunter.‘",
+          "name": "Chronarch-Konstruktionspläne & Ordens-Inschrift",
+          "description": "Du legst deinen Zettel neben die Baupläne der Herzfeder: identische eigene Handschrift! Auf der Kapellentafel daneben steht: ‚Die Stunde richtet nicht, sie erinnert.‘",
           "pos": { "x": 590, "y": 365 },
           "effects": {
-            "grantFacts": ["fakt_krieg_draussen"],
-            "journalNote": "Draußen jenseits des Nebels tobt ein vernichtender Ätherkrieg – das Aschmeer."
+            "grantFacts": ["F066", "F068", "F078"],
+            "journalNote": "Schwarzblende: Es ist deine eigene Handschrift auf den Bauplänen des Chronarchen!"
           }
         }
       ]
@@ -278,19 +323,19 @@
     {
       "id": "vorhalle_uhrwerk",
       "districtId": "uhrwerk",
-      "name": "Der Große Aufzug & Brückenring",
-      "description": "Mächtige Zahnräder, so groß wie Marktplätze, drehen sich langsam über dem gähnenden Schlund der Stadt.",
-      "ambientHint": "Ohrenbetäubendes, erhabenes Mahlen von tausend Tonnen Messing.",
+      "name": "Zeitratssaal & Zahnradkathedrale",
+      "description": "Im Pendelturm drehen sich haushohe Zahnräder im Drei-gegen-Vier-Takt. An einer stillen Werkbank sitzt Lenore, während der große Messingspiegel seltsam flimmert.",
+      "ambientHint": "Donnerndes Mahlen von Messing, ein Tisch für zwei und Lenores leises Summen.",
       "mapPos": { "x": 440, "y": 90 },
       "inspectables": [
         {
           "id": "insp_aether_anker",
-          "name": "Gideons Äther-Anker-Logbuch",
-          "description": "‚Schleife 319: Ich habe ihren Namen aus meinem Gedächtnis geschützt, doch ihr Herz vergisst schneller als meines. Ich kann die Welt draußen nicht auf sie loslassen.‘",
+          "name": "Lenores Werkbank, Spiegel & Vespers Teetisch",
+          "description": "Auf der Werkbank liegt die halbfertige Dämpfer-Skizze. Im großen Messingspiegel dahinter fehlt Lenores Spiegelbild völlig – und in der Nische stehen zwei Tassen neben ihrem Namen.",
           "pos": { "x": 340, "y": 395 },
           "effects": {
-            "grantFacts": ["fakt_gideon_anker"],
-            "journalNote": "Gideon Falk schützt seine Erinnerungen durch einen Äther-Anker im Inneren der Uhr."
+            "grantFacts": ["F069", "F070", "F071", "F082"],
+            "journalNote": "Lenores Dämpfer-Skizze ist der Schlüssel zur Rettung – doch ihr fehlendes Spiegelbild kündigt eine grausame Wahrheit an."
           }
         }
       ]
@@ -298,22 +343,23 @@
     {
       "id": "herz_chronarch",
       "districtId": "uhrwerk",
-      "name": "Das Herz des Chronarchen",
-      "description": "Kathedralenhoch, von bernsteinfarbenem Licht durchflutet. In der Mitte schwebt die gewaltige Unruh – das zwölfte Zahnrad steht kurz vor dem Einschlag.",
-      "ambientHint": "Jedes Ticken hallt wie ein Urteilsspruch durch deine Knochen.",
+      "name": "Die Herzkammer des Chronarchen (+65 m)",
+      "description": "Hoch über dem Zeitratssaal schlägt zwischen der großen Herzfeder und dem Glockenaufzug das wahre Herz von Meridian.",
+      "ambientHint": "Atemloses Ticken, goldenes Licht auf der zwölften Rippe und zwei nebeneinander schwingende Federn.",
       "mapPos": { "x": 620, "y": 80 },
       "unlockCondition": {
-        "timeRange": [960, 1080]
+        "timeRange": [900, 1080]
       },
       "inspectables": [
         {
           "id": "insp_hemmungsrad",
-          "name": "Die Haupthemmung & das Zwölfte Zahnrad",
-          "description": "Hier greifen alle Fäden von Meridian ineinander. Mit dem richtigen Wissen und den richtigen Verbündeten lässt sich das Schicksal der Stadt hier entscheiden.",
+          "name": "Verborgenes Zählwerk (1.213), Herzfeder & Glockenseil",
+          "description": "Hinter der zwölften Rippe enthüllt das versteckte Zählwerk die unbestechliche Zahl: 1.213 Tage! Neben der Herzfeder sichert eine feine Splitterfeder Anselm Vesper vor dem Vergessen.",
           "pos": { "x": 500, "y": 350 },
           "repeatable": true,
           "effects": {
-            "journalNote": "Du stehst vor dem Kern der Himmelsuhr. Sprich mit Gideon Falk oder handle an der Hemmung."
+            "grantFacts": ["F063", "F079", "F053", "F084"],
+            "journalNote": "Die Schleife läuft bereits seit 1.213 Tagen. Sprich jetzt mit der Früheren, Lenore oder Anselm Vesper."
           }
         }
       ]

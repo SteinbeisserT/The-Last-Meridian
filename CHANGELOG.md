@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0-M0] – Quest-Datenmodell, Engine & Laufzeitmatrix (`Q-M0`)
+- **Reine Quest-Engine (`src/core/quests/`)**: Zod-Schemata, Event-Bus (`worldEventBus`), Zustandslose Projektion `deriveQuestState`, Erklärungen (`explainQuest`), Tick-Hinweise 1–3, Rückwärtsverkettungs-Planer (`planner.ts`) mit 3D-Laufzeitmatrix (`travelMatrix.ts`) aus `layout.json`.
+- **Vollständiger Quest-Katalog (`src/data/quests/`)**: 93 validierte Quests über Prolog (`QP01–03`), Hauptfaden (`QH101–505`), Perfekter Tag (`PT01–07`), optionale Spuren (`QS01–06`), 18 wiederkehrende Krisen (`QK01–18`), 19 Vertrauensgeschichten (`QV_*`), Gewissensfragen (`QM01–06`), Geheimnisse (`QG01–05`) und 6 spoilerarme Endpfade (`QE01–06`).
+- **Kanon-Ergänzungen & Zirkel-Check**: Tutorial-Deduktion `S00` (`F001 + F002 -> F156`), Lenores Messingfeder (`F157`), sekundäre Belauschen-Quellen (`eavesdropRewards.json`), `spoiler_guard.json` sowie topologische Zirkel-, Zwei-Wege-, Krisen-Zeitfenster- und Fairness-Prüfung in `scripts/checkStoryConsistency.ts`.
+
+---
+
 ## [2.1.0] – Touch-Steuerung, Vollbild & iPad-Tauglichkeit
 
 ### Multi-Touch, Virtueller Joystick & Gedankenpalast

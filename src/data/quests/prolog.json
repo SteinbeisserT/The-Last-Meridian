@@ -1,0 +1,121 @@
+{
+  "quests": [
+    {
+      "id": "QP01",
+      "type": "prologue",
+      "act": 0,
+      "title": "Wo bin ich erwacht?",
+      "summary": "Der Wecker schweigt, doch auf dem Bettpfosten wartet Tick mit einem fremden Zettel.",
+      "journalNote": "Kaltes Licht auf der Werkbank und derselbe Hammerschlag draußen. Zuerst ziehe ich den kleinen Spatz auf und lese, was unter seinem Flügel steckt.",
+      "locationId": "werkstatt",
+      "appearsWhen": {},
+      "solvedWhen": {
+        "facts": ["F001", "F002"]
+      },
+      "objectives": [
+        {
+          "id": "qp01_tick",
+          "verb": "examine",
+          "target": "prologue_tick_wind",
+          "label": "Tick am Bettpfosten aufziehen",
+          "locationId": "werkstatt"
+        },
+        {
+          "id": "qp01_note",
+          "verb": "examine",
+          "target": "prologue_note_read",
+          "label": "Den Zettel ohne Unterschrift lesen",
+          "locationId": "werkstatt"
+        }
+      ],
+      "hints": [
+        { "level": 1, "text": "Schau auf den Bettpfosten neben deiner Werkbank." },
+        { "level": 2, "text": "Ziehe den kleinen Messing-Spatz auf und lies seine Botschaft.", "targetLocationId": "werkstatt" },
+        { "level": 3, "text": "Drehe den Schlüssel auf Ticks Rücken und öffne den Zettel unter seinem Flügel.", "targetLocationId": "werkstatt" }
+      ],
+      "diegeticHint": "Tick legt den schweren Messingkopf schief, seine Feder wartet auf einen Dreh.",
+      "links": {
+        "unlocks": ["QP02"],
+        "relatedFacts": ["F001", "F002"]
+      },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QP01"
+    },
+    {
+      "id": "QP02",
+      "type": "prologue",
+      "act": 0,
+      "title": "Stimmt das wirklich?",
+      "summary": "Zwei Gewissheiten brennen im Kopf: dieses Atelier und der 18:00-Schlag des Chronarchen.",
+      "journalNote": "Im Gedankenpalast lege ich beide Erinnerungen nebeneinander. Nur eine Frage bleibt darunter leer.",
+      "locationId": "werkstatt",
+      "appearsWhen": {
+        "facts": ["F001", "F002"]
+      },
+      "solvedWhen": {
+        "deductions": ["S00"]
+      },
+      "objectives": [
+        {
+          "id": "qp02_deduce",
+          "verb": "deduce",
+          "target": "S00",
+          "label": "Atelier (F001) und 18:00-Schlag (F002) im Gedankenpalast verknüpfen",
+          "locationId": "werkstatt",
+          "grants": "F156"
+        }
+      ],
+      "hints": [
+        { "level": 1, "text": "Öffne deinen Gedankenpalast und betrachte deine ersten beiden Karten." },
+        { "level": 2, "text": "Verbinde dein Erwachen im Atelier mit dem Schlag um 18:00 Uhr.", "targetLocationId": "werkstatt" },
+        { "level": 3, "text": "Klicke oder ziehe F001 auf F002 im Gedankenpalast, um S00 zu schließen.", "targetLocationId": "werkstatt" }
+      ],
+      "diegeticHint": "Gedächtnis: „Zwei lose Fäden machen noch kein Netz. Verknüpfe sie.“",
+      "links": {
+        "unlocks": ["QP03", "QH101"],
+        "relatedFacts": ["F001", "F002", "F156", "F060"]
+      },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QP02"
+    },
+    {
+      "id": "QP03",
+      "type": "prologue",
+      "act": 0,
+      "title": "Wie lebt der Morgen draußen?",
+      "summary": "Die Tür des Ateliers führt auf die Zahnradgassen. Wähle deinen Führungsmodus und tritt hinaus.",
+      "journalNote": "Auf dem Pflaster riecht es nach Kohle und Teig. Wenn heute derselbe Tag ist, werden die ersten Stimmen draußen es mir zeigen.",
+      "locationId": "zahnradplatz",
+      "appearsWhen": {
+        "deductions": ["S00"]
+      },
+      "solvedWhen": {
+        "flags": ["flag_prolog_tuer_geoeffnet"]
+      },
+      "objectives": [
+        {
+          "id": "qp03_door",
+          "verb": "be_at",
+          "target": "zahnradplatz",
+          "label": "Die Ateliertür auf den Marktplatz der Räder hinaustreten",
+          "locationId": "zahnradplatz"
+        }
+      ],
+      "hints": [
+        { "level": 1, "text": "Wähle, wie viel Hilfe Tick dir heute geben soll, und öffne die Tür." },
+        { "level": 2, "text": "Tritt aus dem Atelier auf den Marktplatz der Räder hinaus.", "targetLocationId": "zahnradplatz" },
+        { "level": 3, "text": "Gehe zum Ausgang des Ateliers und betritt den Marktplatz (Z06).", "targetLocationId": "zahnradplatz" }
+      ],
+      "diegeticHint": "Tick flattert erwartungsvoll zur Klinke.",
+      "links": {
+        "unlocks": ["QH101", "QH104"],
+        "relatedFacts": ["F156"]
+      },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QP03"
+    }
+  ]
+}

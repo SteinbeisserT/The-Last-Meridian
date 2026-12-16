@@ -1,0 +1,481 @@
+{
+  "quests": [
+    {
+      "id": "QV_brun",
+      "type": "trust",
+      "act": 1,
+      "title": "Brun · Was hat sie geschmiedet?",
+      "summary": "Unter ihrer harten Schale versteckt Brun Kessel einen eisernen Bügel und große Scham über das Grauzinn.",
+      "journalNote": "Wenn Brun spürt, dass niemand sie verurteilt, öffnet sie ihre Kiste mit dem ehrlichen Eisen.",
+      "locationId": "giesserei",
+      "npcId": "brun",
+      "appearsWhen": { "facts": ["F004"] },
+      "solvedWhen": { "trust": { "brun": 4 }, "facts": ["F020"] },
+      "objectives": [
+        { "id": "qv_brun_1", "verb": "ask", "target": "brun", "label": "Vertrauen bei Brun gewinnen und nach dem Grauzinn fragen", "locationId": "giesserei", "npcId": "brun", "grants": "F020" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Schmiedin Brun schämt sich für ein Metall, das sie nicht gewählt hat." },
+        { "level": 2, "text": "Hilf ihr vor 11:15 am Blasbalg in Z03 und sprich danach mit ihr.", "targetLocationId": "giesserei", "targetNpcId": "brun" },
+        { "level": 3, "text": "Rette Brun beim Funkenbrand (QK02) und frage sie in Z03 nach ihrem verheimlichten Eisenbügel (F020).", "targetLocationId": "giesserei", "targetNpcId": "brun" }
+      ],
+      "diegeticHint": "Ruß auf den Fingerknöcheln verrät ihre schlaflose Nacht.",
+      "links": { "relatedFacts": ["F006", "F014", "F020"], "people": ["brun"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_brun"
+    },
+    {
+      "id": "QV_pip",
+      "type": "trust",
+      "act": 1,
+      "title": "Pip · Was hat er in der Nacht gesehen?",
+      "summary": "Der schnelle Straßenbote kennt nicht nur frühe Besucher, sondern auch heimliche Rohre hinauf bis ins Uhrwerk.",
+      "journalNote": "Mit Freundlichkeit statt Befehlen wird aus dem Straßenjungen der wachste Späher von Meridian.",
+      "locationId": "zahnradplatz",
+      "npcId": "pip",
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "trust": { "pip": 3 }, "facts": ["F032"] },
+      "objectives": [
+        { "id": "qv_pip_1", "verb": "ask", "target": "pip", "label": "Pip von dem Boten in grauer Livree berichten lassen", "locationId": "zahnradplatz", "npcId": "pip", "grants": "F007" },
+        { "id": "qv_pip_2", "verb": "ask", "target": "pip", "label": "Bei Vertrauen 3 den geheimen Schacht ins Uhrwerk erfragen", "locationId": "zahnradplatz", "npcId": "pip", "requires": { "trust": { "pip": 3 } }, "grants": "F032" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein Stück Zucker und geduldige Ohren öffnen jeden Schacht." },
+        { "level": 2, "text": "Sprich mehrmals freundlich mit Pip auf dem Marktplatz und hilf ihm um 14:05.", "targetLocationId": "zahnradplatz", "targetNpcId": "pip" },
+        { "level": 3, "text": "Schenke Pip auf Z06 Gebäck und höre ihm bis Vertrauen 3 zu, um alle Rohre (F017, F032) zu erfahren.", "targetLocationId": "zahnradplatz", "targetNpcId": "pip" }
+      ],
+      "diegeticHint": "Pip trommelt im Eifer gegen den Rand des Uhrenbrunnens.",
+      "links": { "relatedFacts": ["F007", "F016", "F017", "F032"], "people": ["pip"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_pip"
+    },
+    {
+      "id": "QV_mathilde",
+      "type": "trust",
+      "act": 1,
+      "title": "Mathilde · Wohin führt ihr Notausgang?",
+      "summary": "Bäckerin Mathilde hält hinter den Dampfrohren einen rauchfreien Gang offen – und bemerkt frühe Schatten.",
+      "journalNote": "Warmes Kümmelgebäck und offene Riegel schützen diese Gasse besser als Wachen.",
+      "locationId": "zahnradplatz",
+      "npcId": "mathilde",
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "trust": { "mathilde": 3 }, "facts": ["F008", "F023"] },
+      "objectives": [
+        { "id": "qv_ma_1", "verb": "ask", "target": "mathilde", "label": "Mathilde in der Backstube nach dem Hintergang und Vesper fragen", "locationId": "zahnradplatz", "npcId": "mathilde", "grants": "F008" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Bäckerin merkt sich jedes Gesicht vor Sonnenaufgang." },
+        { "level": 2, "text": "Sprich mit Mathilde über Z03, den frühen Spaziergang und gönn dir ein Gespräch ab Vertrauen 2.", "targetLocationId": "zahnradplatz", "targetNpcId": "mathilde" },
+        { "level": 3, "text": "Frage Mathilde in Z02/Z06 nach Hintergang (F008), Vesper (F023) und ihrem zweiten Brot.", "targetLocationId": "zahnradplatz", "targetNpcId": "mathilde" }
+      ],
+      "diegeticHint": "Der Duft von warmem Kümmel zieht von Z02 über den Platz.",
+      "links": { "relatedFacts": ["F008", "F023", "F093"], "people": ["mathilde"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_mathilde"
+    },
+    {
+      "id": "QV_fenn",
+      "type": "trust",
+      "act": 1,
+      "title": "Fenn · Wovon träumt der Apotheker?",
+      "summary": "Doktor Fenn erwacht selbst mit Erinnerungen an das Weißmeer und misst deinen kalten Ruhepuls.",
+      "journalNote": "Sein weißes Salz fesselt flüchtige Gedanken – und sein Pulsvergleich öffnet das Geheimnis der Herzfeder.",
+      "locationId": "zahnradplatz",
+      "npcId": "fenn",
+      "appearsWhen": { "facts": ["F001"] },
+      "solvedWhen": { "trust": { "fenn": 2 }, "facts": ["F018", "F057"] },
+      "objectives": [
+        { "id": "qv_fe_1", "verb": "ask", "target": "fenn", "label": "Mit Doktor Fenn über Träume, Ankerwasser und deinen Puls sprechen", "locationId": "zahnradplatz", "npcId": "fenn", "grants": "F057" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Der Apotheker verbirgt unter seinen Kamillenflaschen Angst." },
+        { "level": 2, "text": "Bitte Fenn in Z04, deinen Puls zu messen und über seine Träume zu reden.", "targetLocationId": "zahnradplatz", "targetNpcId": "fenn" },
+        { "level": 3, "text": "Besuche Fenn auf dem Marktplatz für F009, F018 und F057.", "targetLocationId": "zahnradplatz", "targetNpcId": "fenn" }
+      ],
+      "diegeticHint": "Gläser klappern fein hinter dem Fenster von Z04.",
+      "links": { "relatedFacts": ["F009", "F011", "F018", "F057"], "people": ["fenn"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_fenn"
+    },
+    {
+      "id": "QV_grau",
+      "type": "trust",
+      "act": 1,
+      "title": "Grau · Wer gab ihm den Befehl?",
+      "summary": "Wachtmeister Grau steht ohne Entlastungssiegel zwischen Pflicht und Gewissen.",
+      "journalNote": "Mit echten Beweisen über das Grauzinn stellt sich der Beamte am Ende auf die Seite der Wahrheit.",
+      "locationId": "zahnradplatz",
+      "npcId": "grau",
+      "appearsWhen": { "facts": ["F010"] },
+      "solvedWhen": { "trust": { "grau": 3 }, "facts": ["F092"] },
+      "objectives": [
+        { "id": "qv_gr_1", "verb": "ask", "target": "grau", "label": "Grau S01 vorlegen und seine amtliche Zeugenaussage gewinnen", "locationId": "zahnradplatz", "npcId": "grau", "requires": { "facts": ["F094"] }, "grants": "F092" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ohne Papier in der Hand bewegt sich Grau keinen Schritt." },
+        { "level": 2, "text": "Bringe Wachtmeister Grau Schluss S01 für das Glasviertel.", "targetLocationId": "zahnradplatz", "targetNpcId": "grau" },
+        { "level": 3, "text": "Zeige Grau auf Z06 das Ergebnis S01 (F094), um F016 und F092 zu gewinnen.", "targetLocationId": "zahnradplatz", "targetNpcId": "grau" }
+      ],
+      "diegeticHint": "Ein leerer Platz für ein rotes Siegel starrt vom Marschbefehl.",
+      "links": { "relatedFacts": ["F010", "F016", "F021", "F092"], "people": ["grau"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_grau"
+    },
+    {
+      "id": "QV_seraphine",
+      "type": "trust",
+      "act": 2,
+      "title": "Seraphine · Warum hat sie das Geld genommen?",
+      "summary": "Hinter seidenem Stolz fürchtet Gräfin Seraphine den Bankrott des Hauses Aurel.",
+      "journalNote": "Mit den gekürzten Kettengeldern kaufte sie ihren eigenen Krediten noch ein letztes Fest.",
+      "locationId": "glashalle",
+      "npcId": "seraphine",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "trust": { "seraphine": 2 }, "facts": ["F036"] },
+      "objectives": [
+        { "id": "qv_se_1", "verb": "ask", "target": "seraphine", "label": "Seraphine zum Etat im Hauptbuch und dem Prismen-Trick befragen", "locationId": "glashalle", "npcId": "seraphine", "requires": { "facts": ["F025"] }, "grants": "F036" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Hochmut schützt manchmal nur vor der Pleite." },
+        { "level": 2, "text": "Sprich mit der Gräfin, nachdem du das Hauptbuch (F025) und das Prisma (F026) gesehen hast.", "targetLocationId": "glashalle", "targetNpcId": "seraphine" },
+        { "level": 3, "text": "Frage Seraphine in der Glashalle nach den viertausend Goldkronen (F036).", "targetLocationId": "glashalle", "targetNpcId": "seraphine" }
+      ],
+      "diegeticHint": "Goldenes Geschirr klappert über hohlem Stein.",
+      "links": { "relatedFacts": ["F025", "F026", "F035", "F036"], "people": ["seraphine"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_seraphine"
+    },
+    {
+      "id": "QV_casimir",
+      "type": "trust",
+      "act": 2,
+      "title": "Casimir · Was will er wirklich?",
+      "summary": "Unter Spott und Trinksprüchen trägt Lord Casimir echte Anständigkeit.",
+      "journalNote": "Er will niemandem auf einem knappen Kutter den Platz nehmen.",
+      "locationId": "salon_vermilion",
+      "npcId": "casimir",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "trust": { "casimir": 3 }, "facts": ["F037"] },
+      "objectives": [
+        { "id": "qv_ca_1", "verb": "ask", "target": "casimir", "label": "Casimirs Schuldschein erbitten und ihm ehrlich zuhören", "locationId": "salon_vermilion", "npcId": "casimir", "grants": "F037" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Wer laut spottet, hält meistens etwas anderes versteckt." },
+        { "level": 2, "text": "Höre Lord Casimir im Palais abseits seiner Witze zu.", "targetLocationId": "salon_vermilion", "targetNpcId": "casimir" },
+        { "level": 3, "text": "Wähle im Dialog mit Casimir die aufrichtige Frage über seine Familie (F037).", "targetLocationId": "salon_vermilion", "targetNpcId": "casimir" }
+      ],
+      "diegeticHint": "Das Weinglas ruht unberührt auf dem samtenen Rand.",
+      "links": { "relatedFacts": ["F027", "F037"], "people": ["casimir"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_casimir"
+    },
+    {
+      "id": "QV_isolde",
+      "type": "trust",
+      "act": 2,
+      "title": "Isolde · Was kostet ihre Loyalität?",
+      "summary": "Maskenmacherin Isolde verkauft jedes Geheimnis – außer meinen namenlosen Skizzen.",
+      "journalNote": "Irgendetwas verbindet sie mit meinem früheren Ich. Sie weist mich weiter hinab in das Pfandhaus.",
+      "locationId": "salon_vermilion",
+      "npcId": "isolde",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "trust": { "isolde": 3 }, "facts": ["F044"] },
+      "objectives": [
+        { "id": "qv_is_1", "verb": "ask", "target": "isolde", "label": "Mit Isolde über Masken, Steckbriefe und Pell sprechen", "locationId": "salon_vermilion", "npcId": "isolde", "grants": "F044" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Frau hinter den Masken schützt eine einzige Schublade besonders." },
+        { "level": 2, "text": "Besuche Isolde mehrmals und frage nach den abgezapften Erinnerungen.", "targetLocationId": "salon_vermilion", "targetNpcId": "isolde" },
+        { "level": 3, "text": "Erfrage bei Isolde zuerst F028/F029 und ab Vertrauen 1 ihren Hinweis auf Pell (F044).", "targetLocationId": "salon_vermilion", "targetNpcId": "isolde" }
+      ],
+      "diegeticHint": "Federn einer schwarzen Maske glänzen im Kerzenlicht.",
+      "links": { "relatedFacts": ["F028", "F029", "F038", "F044"], "people": ["isolde"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_isolde"
+    },
+    {
+      "id": "QV_cato",
+      "type": "trust",
+      "act": 2,
+      "title": "Cato · Welchen Ton hört er sinken?",
+      "summary": "Cato erkennt Ticks Werkbank-Lied und berechnet einen Gegenakkord gegen die Glocke.",
+      "journalNote": "Ohne seine drei Stimmgabeln schlägt die Glocke um sechs Uhr ungehindert auf die Kette.",
+      "locationId": "salon_vermilion",
+      "npcId": "cato",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "trust": { "cato": 3 }, "facts": ["F031", "F042"] },
+      "objectives": [
+        { "id": "qv_ct_1", "verb": "ask", "target": "cato", "label": "Cato auf Ticks Melodie und seine Partitur ansprechen", "locationId": "salon_vermilion", "npcId": "cato", "grants": "F031" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ein Echo-Träger am Flügel hält die Musik der Stadt im Ohr." },
+        { "level": 2, "text": "Sprich mit Cato im Palais und später im Zeitratssaal.", "targetLocationId": "salon_vermilion", "targetNpcId": "cato" },
+        { "level": 3, "text": "Lass Cato Ticks Melodie hören (F031) und bringe ihm ab 16:00 Eddas Werte im Uhrwerk.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "cato" }
+      ],
+      "diegeticHint": "Zwei Stimmgabeln klingen in seiner Brusttasche mit.",
+      "links": { "relatedFacts": ["F031", "F040", "F042"], "people": ["cato"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_cato"
+    },
+    {
+      "id": "QV_roth",
+      "type": "trust",
+      "act": 2,
+      "title": "Roth · Wovor fürchtet sich der Bürgermeister?",
+      "summary": "Solange keine Akte seinen Schrank öffnet, versteckt sich Roth hinter Formularen.",
+      "journalNote": "Konfrontiert mit dem 17.-Mond-Protokoll weicht seine Ausrede dem zitternden Amtssiegel.",
+      "locationId": "glashalle",
+      "npcId": "roth",
+      "appearsWhen": { "facts": ["F094", "F016"] },
+      "solvedWhen": { "trust": { "roth": 2 }, "facts": ["F032"] },
+      "objectives": [
+        { "id": "qv_ro_1", "verb": "ask", "target": "roth", "label": "Bürgermeister Roth mit S02 das Turmsiegel abringen", "locationId": "glashalle", "npcId": "roth", "requires": { "facts": ["F095"] }, "grants": "F032" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Aktenangst ist stärker als gute Vorsätze – bis man das Siegel selbst vorweist." },
+        { "level": 2, "text": "Zeige Bürgermeister Roth Schluss S02.", "targetLocationId": "glashalle", "targetNpcId": "roth" },
+        { "level": 3, "text": "Überbringe Roth in G01 das 17.-Mond-Protokoll (F095) für sein Amtssiegel (F032).", "targetLocationId": "glashalle", "targetNpcId": "roth" }
+      ],
+      "diegeticHint": "Ein zitternder Federkiel scharrt über leeres Pergament.",
+      "links": { "relatedFacts": ["F032", "F041"], "people": ["roth"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_roth"
+    },
+    {
+      "id": "QV_mags",
+      "type": "trust",
+      "act": 3,
+      "title": "Mags · Welche Fracht belastet ihr Gewissen?",
+      "summary": "Kapitänin Mags Strand löschte zwölf Tonnen Glockenerz gegen ihr Gewissen und hält die ‚Weiße Witwe‘ bereit.",
+      "journalNote": "Zwölf Laternen für zwölf Seelen – aber nur ohne Lügen auf den Planken.",
+      "locationId": "nebeldock",
+      "npcId": "mags",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "trust": { "mags": 3 }, "facts": ["F046", "F050"] },
+      "objectives": [
+        { "id": "qv_mg_1", "verb": "ask", "target": "mags", "label": "Mit Mags offen über Kai 3 und ihre zwölf Bänke reden", "locationId": "nebeldock", "npcId": "mags", "requires": { "facts": ["F034"] }, "grants": "F046" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Kapitänin trägt eine schwere Schuld von heute Morgen." },
+        { "level": 2, "text": "Sprich an Kai 3 über den Hafenbefehl (F034) und die Plätze auf dem Kutter.", "targetLocationId": "nebeldock", "targetNpcId": "mags" },
+        { "level": 3, "text": "Begegne Mags ehrlich mit F034, bis ihr Vertrauen Stufe 3 erreicht.", "targetLocationId": "nebeldock", "targetNpcId": "mags" }
+      ],
+      "diegeticHint": "Die Buglaternen spiegeln sich fest auf der nebelnassen Reling.",
+      "links": { "relatedFacts": ["F046", "F050", "F086"], "people": ["mags"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_mags"
+    },
+    {
+      "id": "QV_barnabas",
+      "type": "trust",
+      "act": 3,
+      "title": "Barnabas · Was weiß er über das Weißmeer?",
+      "summary": "Der alte Lotse kennt das achtminütige Atemfenster des Nebels und echtes Gras jenseits der Wand.",
+      "journalNote": "Er zählt jede Minute zwischen den Fluten – wie ein Uhrwerk, das nicht ganz aus Wasser besteht.",
+      "locationId": "nebeldock",
+      "npcId": "barnabas",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "trust": { "barnabas": 2 }, "facts": ["F047", "F055"] },
+      "objectives": [
+        { "id": "qv_ba_1", "verb": "ask", "target": "barnabas", "label": "Barnabas nach dem 17:50-Fenster und seiner Seekarte fragen", "locationId": "nebeldock", "npcId": "barnabas", "grants": "F047" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Auf einer Salzkiste am Dock sitzt jemand mit langen Augen." },
+        { "level": 2, "text": "Setz dich am Kai zu Lotse Barnabas.", "targetLocationId": "nebeldock", "targetNpcId": "barnabas" },
+        { "level": 3, "text": "Frage Barnabas an Kai 3 nach dem Nebelfenster um 17:50 und seiner Karte.", "targetLocationId": "nebeldock", "targetNpcId": "barnabas" }
+      ],
+      "diegeticHint": "Ein Kompass liegt ohne Zittern in der rauen Handfläche.",
+      "links": { "relatedFacts": ["F047", "F055"], "people": ["barnabas"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_barnabas"
+    },
+    {
+      "id": "QV_yara",
+      "type": "trust",
+      "act": 3,
+      "title": "Yara · Wem traut die stille Rechnerin?",
+      "summary": "Yara Selk misst jede Sekunde zwischen sechs und sechs und hütet ihre Quarzpendel vor fremden Händen.",
+      "journalNote": "Erst wenn sie merkt, dass ihre Daten nicht verraten werden, öffnet sie ihr Vertrauen.",
+      "locationId": "untergrund_taverne",
+      "npcId": "yara",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "trust": { "yara": 3 }, "facts": ["F048"] },
+      "objectives": [
+        { "id": "qv_ya_1", "verb": "ask", "target": "yara", "label": "Yara nach ihren 13 Quarzpendeln und dem Gestern fragen", "locationId": "untergrund_taverne", "npcId": "yara", "grants": "F048" }
+      ],
+      "hints": [
+        { "level": 1, "text": "In der Hafenkneipe misstraut eine Physikerin jedem vom Rat." },
+        { "level": 2, "text": "Sprich im ‚Ertrunkenen Mond‘ offen mit Yara Selk.", "targetLocationId": "untergrund_taverne", "targetNpcId": "yara" },
+        { "level": 3, "text": "Erfrage Yaras 43.200-Sekunden-Messung und teile ihr deine Gewissheit mit (Vertrauen 3).", "targetLocationId": "untergrund_taverne", "targetNpcId": "yara" }
+      ],
+      "diegeticHint": "Dreizehn kleine Quarzpendel schwingen starr im Gleichtakt.",
+      "links": { "relatedFacts": ["F048"], "people": ["yara"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_yara"
+    },
+    {
+      "id": "QV_pell",
+      "type": "trust",
+      "act": 3,
+      "title": "Pell · Was gibt der Pfandleiher zurück?",
+      "summary": "Mordecai Pell verkauft falsche Köder – aber gegen den echten Stempel öffnet sich das alte Fach.",
+      "journalNote": "Selbst unter dickem Brillenglas hält er eine einzige Minute meiner Vergangenheit verschlossen.",
+      "locationId": "untergrund_taverne",
+      "npcId": "pell",
+      "appearsWhen": { "facts": ["F095", "F027"] },
+      "solvedWhen": { "trust": { "pell": 3 }, "facts": ["F081"] },
+      "objectives": [
+        { "id": "qv_pl_1", "verb": "ask", "target": "pell", "label": "Pell mit Casimirs Schuldschein auf das echte Glasfach ansprechen", "locationId": "untergrund_taverne", "npcId": "pell", "requires": { "facts": ["F027"] }, "grants": "F081" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Bei einem Pfandleiher zählt nur ein gestempeltes Pfand." },
+        { "level": 2, "text": "Nutze Casimirs Schuldschein im ‚Ertrunkenen Mond‘.", "targetLocationId": "untergrund_taverne", "targetNpcId": "pell" },
+        { "level": 3, "text": "Lege Mordecai Pell F027 vor, um deine verpfändete Erinnerung F081 freizukaufen.", "targetLocationId": "untergrund_taverne", "targetNpcId": "pell" }
+      ],
+      "diegeticHint": "Unter der Theke klemmt ein schweres Eisenschloss.",
+      "links": { "relatedFacts": ["F049", "F081", "F091"], "people": ["pell", "casimir"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_pell"
+    },
+    {
+      "id": "QV_edda",
+      "type": "trust",
+      "act": 4,
+      "title": "Edda · Wann hörte man ihr zuletzt zu?",
+      "summary": "Professorin Edda kämpft in der Kuppel einsam gegen Taubheit – bis jemand Lenores Skizze zu ihr bringt.",
+      "journalNote": "Zwei Denkerinnen über Generationen hinweg verbinden Theorie und Praxis für 18:01 Uhr.",
+      "locationId": "kuppel",
+      "npcId": "edda",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "trust": { "edda": 3 }, "facts": ["F085"] },
+      "objectives": [
+        { "id": "qv_ed_1", "verb": "ask", "target": "edda", "label": "Edda mit Lenores Dämpfer-Skizze (F069) unterstützen", "locationId": "kuppel", "npcId": "edda", "requires": { "facts": ["F069", "F065"] }, "grants": "F085" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Die Professorin braucht ein praktisches Gegenstück zu ihrer Formel." },
+        { "level": 2, "text": "Hole Lenores Skizze im Uhrwerk (F069) und bringe sie Edda in der Kuppel.", "targetLocationId": "kuppel", "targetNpcId": "edda" },
+        { "level": 3, "text": "Sprich mit Edda in O01/O02 über Eigenfrequenz (F065) und Lenores Skizze (F069).", "targetLocationId": "kuppel", "targetNpcId": "edda" }
+      ],
+      "diegeticHint": "Kreide staubt hell unter den Messingringen des Orrery.",
+      "links": { "relatedFacts": ["F065", "F085"], "people": ["edda", "lenore"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_edda"
+    },
+    {
+      "id": "QV_fenwick",
+      "type": "trust",
+      "act": 4,
+      "title": "Fenwick · Für wen schrieb er ab?",
+      "summary": "Assistent Fenwick fürchtete Wut und verriet dabei ungewollt Eddas Messungen an Vesper.",
+      "journalNote": "Mit Milde wird der stille Schreiber zum Hüter des Archivs O03.",
+      "locationId": "archivturm",
+      "npcId": "fenwick",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "trust": { "fenwick": 3 }, "facts": ["F090"] },
+      "objectives": [
+        { "id": "qv_fw_1", "verb": "ask", "target": "fenwick", "label": "Fenwick Mut zusprechen und Vertrauen Stufe 3 aufbauen", "locationId": "archivturm", "npcId": "fenwick", "grants": "F090" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Drohungen treiben den Jungen nur tiefer in die Enge." },
+        { "level": 2, "text": "Sprich freundlich mit Fenwick im Archivturm O03.", "targetLocationId": "archivturm", "targetNpcId": "fenwick" },
+        { "level": 3, "text": "Verzeihe Fenwick seine Zwölf-Uhr-Abschriften und höre ihm bis Vertrauen 3 zu.", "targetLocationId": "archivturm", "targetNpcId": "fenwick" }
+      ],
+      "diegeticHint": "Ein Messingschlüssel baumelt unruhig an seiner Westentasche.",
+      "links": { "relatedFacts": ["F072", "F090"], "people": ["fenwick"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_fenwick"
+    },
+    {
+      "id": "QV_marta",
+      "type": "trust",
+      "act": 4,
+      "title": "Marta · Was erkennt die Schwester in den Kerzen?",
+      "summary": "Schwester Marta Wend spürt jede Wiederholung im Gebet und sucht Frieden für die Stadt.",
+      "journalNote": "Ob Vergebung, Rettung oder stille Übergabe – ihre Augen richten nicht.",
+      "locationId": "archivturm",
+      "npcId": "marta",
+      "appearsWhen": { "facts": ["F096", "F048"] },
+      "solvedWhen": { "trust": { "marta": 3 }, "facts": ["F077"] },
+      "objectives": [
+        { "id": "qv_mr_1", "verb": "ask", "target": "marta", "label": "Mit Schwester Marta über Echo-Visionen und Würde sprechen", "locationId": "archivturm", "npcId": "marta", "grants": "F077" }
+      ],
+      "hints": [
+        { "level": 1, "text": "In der Kapelle brennen Kerzen für tausend gleiche Morgen." },
+        { "level": 2, "text": "Sprich mit Marta über ihre Visionen und bleibe ruhig an ihrer Seite.", "targetLocationId": "archivturm", "targetNpcId": "marta" },
+        { "level": 3, "text": "Frage Marta in O04 nach tausend Morgenröten und bestätige den Trost der Stunde (Vertrauen 3).", "targetLocationId": "archivturm", "targetNpcId": "marta" }
+      ],
+      "diegeticHint": "Wachs tropft langsam neben die Inschrift der Stunde.",
+      "links": { "relatedFacts": ["F077", "F078", "F084"], "people": ["marta"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_marta"
+    },
+    {
+      "id": "QV_vesper",
+      "type": "trust",
+      "act": 5,
+      "title": "Vesper · Warum lächelt er so müde?",
+      "summary": "Mein alter Lehrmeister trägt 1.213 Schleifen lückenlos im Gedächtnis – um Lenore im Licht zu halten.",
+      "journalNote": "Seine Wärme ist kein bloßes Theater, sondern verzweifelter Trotz gegen den Schmerz eines Vaters.",
+      "locationId": "herz_chronarch",
+      "npcId": "vesper",
+      "appearsWhen": { "facts": ["F045"] },
+      "solvedWhen": { "trust": { "vesper": 2 }, "facts": ["F073"] },
+      "objectives": [
+        { "id": "qv_ve_1", "verb": "ask", "target": "vesper", "label": "Mit Anselm Vesper über Lenore und seine Splitterfeder sprechen", "locationId": "herz_chronarch", "npcId": "vesper", "grants": "F073" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Hinter seinem väterlichen Ton liegt eine Erschöpfung von drei Jahren." },
+        { "level": 2, "text": "Frage Anselm Vesper nach Lenore und sprich ihn in der Herzkammer an.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper" },
+        { "level": 3, "text": "Wähle im Gespräch mit Vesper die Frage nach Lenore (F073) und suche ihn ab 15:00 oben auf.", "targetLocationId": "herz_chronarch", "targetNpcId": "vesper" }
+      ],
+      "diegeticHint": "Zwei Porzellantassen stehen unberührt an seiner Nische.",
+      "links": { "relatedFacts": ["F045", "F073", "F079", "F087"], "people": ["vesper"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_vesper"
+    },
+    {
+      "id": "QV_lenore",
+      "type": "trust",
+      "act": 5,
+      "title": "Lenore · Was möchte sie selbst bauen?",
+      "summary": "An ihrer Werkbank zeichnet das Mädchen einen Dämpfer – und will lieber ehrlich erinnert bleiben als ewig stillstehen.",
+      "journalNote": "Wenn sie mir völlig vertraut, bricht ihre eigene ruhige Bitte den Bann ihres Vaters.",
+      "locationId": "vorhalle_uhrwerk",
+      "npcId": "lenore",
+      "appearsWhen": { "facts": ["F098", "F032"] },
+      "solvedWhen": { "trust": { "lenore": 5 }, "facts": ["F069"] },
+      "objectives": [
+        { "id": "qv_le_1", "verb": "ask", "target": "lenore", "label": "Lenore an ihrer Werkbank nach Skizze, Datum und Lied fragen", "locationId": "vorhalle_uhrwerk", "npcId": "lenore", "grants": "F069" },
+        { "id": "qv_le_2", "verb": "ask", "target": "lenore", "label": "Mit Vertrauen 4 behutsam die Wahrheit teilen, bis Vertrauen 5 steht", "locationId": "vorhalle_uhrwerk", "npcId": "lenore", "requires": { "facts": ["F051"], "trust": { "lenore": 4 } }, "grants": "F087" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Sie möchte ernst genommen werden wie an der echten Werkbank damals." },
+        { "level": 2, "text": "Frage Lenore im Zeitratssaal nach ihrer Skizze (F069) und sprich mit ihr über euer Lied.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore" },
+        { "level": 3, "text": "Baue Vertrauen 4 auf, dann teile behutsam S09 (F051), damit Lenore Vertrauen 5 erreicht.", "targetLocationId": "vorhalle_uhrwerk", "targetNpcId": "lenore" }
+      ],
+      "diegeticHint": "Auf ihrer Handfläche liegt noch das Gefühl einer kleinen Messingfeder.",
+      "links": { "relatedFacts": ["F069", "F075", "F083", "F087"], "people": ["lenore"] },
+      "repeatable": false,
+      "persistence": "meta",
+      "i18nKey": "quest.QV_lenore"
+    }
+  ]
+}
