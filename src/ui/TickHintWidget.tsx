@@ -24,7 +24,7 @@ export function TickHintWidget({ state, activeHint }: TickHintWidgetProps) {
       class="pointer-events-none fixed z-20 flex max-w-md flex-col items-center gap-2 px-3"
     >
       {activeHint && (
-        <aside
+        <div
           role="status"
           aria-live="polite"
           class="pointer-events-auto w-full rounded-xl border border-[var(--border-brass)] bg-[#10141e]/95 p-3.5 shadow-2xl"
@@ -72,7 +72,7 @@ export function TickHintWidget({ state, activeHint }: TickHintWidgetProps) {
               </button>
             )}
           </div>
-        </aside>
+        </div>
       )}
 
       <button

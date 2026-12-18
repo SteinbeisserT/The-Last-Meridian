@@ -19,6 +19,7 @@ class AudioEngine {
   private volume = 0.45;
   private initialized = false;
   private isTickPhaseOdd = false;
+  private clockTickEnabled = true;
 
   public unlockAndStart(): void {
     if (typeof window === 'undefined') return;
@@ -99,8 +100,23 @@ class AudioEngine {
     }, intervalMs);
   }
 
+  public setClockTickEnabled(enabled: boolean): void {
+    this.clockTickEnabled = enabled;
+    if (this.droneGain && this.ctx) {
+      this.droneGain.gain.setTargetAtTime(enabled ? 0.07 : 0.015, this.ctx.currentTime, 0.35);
+    }
+  }
+
   private playWatchTick(dread: number): void {
-    if (!this.ctx || !this.masterGain || this.isMuted || this.ctx.state !== 'running') return;
+    if (
+      !this.clockTickEnabled ||
+      !this.ctx ||
+      !this.masterGain ||
+      this.isMuted ||
+      this.ctx.state !== 'running'
+    ) {
+      return;
+    }
     const now = this.ctx.currentTime;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
@@ -175,6 +191,22 @@ class AudioEngine {
     }
     // schnell
     this.playToneSequence([1396.91, 1567.98, 1760, 1975.53], 0.06, 0.08, 'triangle');
+  }
+
+  /**
+   * Plays a gentle note from Lenore's melody scale when hovering/dragging across dial marks.
+   */
+  public playMenuNote(markIndex: number): void {
+    this.unlockAndStart();
+    // Scale anchored in D minor / Dorian from melody_lenore.json: D4, E4, F4, G4, A4, D5
+    const scaleHz = [293.66, 329.63, 349.23, 392.0, 440.0, 587.33];
+    const freq = scaleHz[((markIndex % scaleHz.length) + scaleHz.length) % scaleHz.length];
+    this.playToneSequence([freq], 0.04, 0.22, 'triangle');
+  }
+
+  public playPocketWatchOpen(): void {
+    this.unlockAndStart();
+    this.playToneSequence([783.99, 1046.5], 0.045, 0.12, 'sine');
   }
 
   public playLenoreMelody(fragmentOnly = false): void {

@@ -210,6 +210,8 @@ export const SaveGameV1Schema = z.object({
       })
       .nullable()
       .default(null),
+    factsGainedCount: z.number().int().min(0).default(0),
+    trustGainedCount: z.number().int().min(0).default(0),
   }),
   meta: z.object({
     player: z.object({
@@ -239,6 +241,8 @@ export const SaveGameV1Schema = z.object({
         loopEnded: z.number(),
         fadedFacts: z.array(z.string()),
         preservedFacts: z.array(z.string()),
+        newFactsCount: z.number().int().min(0).optional(),
+        trustGainedCount: z.number().int().min(0).optional(),
       })
       .nullable(),
     activeEndingId: z.string().nullable(),

@@ -1,0 +1,19 @@
+{
+  "id": "catastrophe_1800",
+  "title": "Der Chronarch schlägt zwölfmal",
+  "skippable": false,
+  "shortVersionDurationSec": 3,
+  "steps": [
+    {
+      "id": "cat_1800_strike",
+      "durationSec": 2.8,
+      "cameraPos": [-40, 48, 88],
+      "cameraLookAt": [0, 320, 0],
+      "titleCard": "18:00 UHR",
+      "subtitle": "Zwölf Schläge. Die Anker lösen sich. Meridian sinkt in das Weißmeer…",
+      "audioCue": "bell_1800",
+      "atmospherePreset": "whiteout",
+      "lockInput": true
+    }
+  ]
+}

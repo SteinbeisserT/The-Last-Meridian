@@ -84,11 +84,12 @@ export function HudBar({ state, activeModal, fullscreen }: HudBarProps) {
           </div>
           <button
             type="button"
-            onClick={() => gameStore.togglePause()}
+            onClick={() => gameStore.openPauseWatch()}
             class="min-h-[44px] sm:min-h-[40px] rounded-lg border border-[var(--border-subtle)] bg-[#151922] px-3 py-1.5 text-xs font-medium text-[#e8e2d5] transition-colors hover:border-[#d4a84f] whitespace-nowrap shrink-0"
-            aria-pressed={state.run.isPaused}
+            aria-label="Taschenuhr-Pausenmenü öffnen"
+            aria-pressed={activeModal === 'pause_watch' || state.run.isPaused}
           >
-            {state.run.isPaused ? 'Fortsetzen' : 'Pause'}
+            {activeModal === 'pause_watch' ? 'Taschenuhr' : 'Pause'}
           </button>
         </div>
 

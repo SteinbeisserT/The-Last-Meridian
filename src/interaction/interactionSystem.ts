@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { evaluateCondition } from '../core/conditions';
 import { gameStore, WORLD_INDEX, type NearbyFocus } from '../core/store';
 import type { GameState, Inspectable } from '../core/types';
+import { CHALK_CLOCK_MARKS } from '../data/chalkMarks';
 import { WORLD_BUNDLE } from '../data/world';
 import type { NpcAgent, NpcAgentManager } from '../actors/npcAgent';
 import type { PlayerController } from '../actors/playerController';
@@ -13,6 +14,7 @@ const EAVESDROP_RADIUS = 8.2;
 export class InteractionSystem {
   private focusedNpc: NpcAgent | null = null;
   private focusedPropId: string | null = null;
+  private focusedChalkId: string | null = null;
   private focusedGateTarget: string | null = null;
   private focusedGateMinutes: number | undefined = undefined;
   private readonly raycaster = new THREE.Raycaster();
@@ -46,6 +48,7 @@ export class InteractionSystem {
     if (blocked) {
       this.focusedNpc = null;
       this.focusedPropId = null;
+      this.focusedChalkId = null;
       this.focusedGateTarget = null;
       this.focusedGateMinutes = undefined;
       gameStore.setNearbyFocus(null);
@@ -57,6 +60,7 @@ export class InteractionSystem {
     let bestFocus: NearbyFocus | null = null;
     this.focusedNpc = null;
     this.focusedPropId = null;
+    this.focusedChalkId = null;
     this.focusedGateTarget = null;
     this.focusedGateMinutes = undefined;
 
@@ -127,6 +131,7 @@ export class InteractionSystem {
         bestScore = dist;
         this.focusedNpc = null;
         this.focusedPropId = null;
+        this.focusedChalkId = null;
         this.focusedGateTarget = gate.targetLocationId;
         this.focusedGateMinutes = gate.travelMinutes;
         bestFocus = {
@@ -141,6 +146,30 @@ export class InteractionSystem {
           canInteract: allowed,
           lockedReason: allowed ? undefined : 'Dir fehlt ein Zugangshinweis.',
         };
+      }
+    }
+
+    // 4. Chalk clock marks of the Frühere (QG03)
+    if (state.settings.showChalkMarks) {
+      for (const mark of CHALK_CLOCK_MARKS) {
+        if (!this.isPropOnActiveTerrace(mark.districtId, mark.deckY)) continue;
+        const dist = Math.hypot(pPos.x - mark.pos[0], pPos.z - mark.pos[1]);
+        if (dist <= INTERACT_RADIUS && dist < bestScore) {
+          const collected = state.meta.foundChalkMarks.includes(mark.id);
+          bestScore = dist;
+          this.focusedNpc = null;
+          this.focusedPropId = null;
+          this.focusedChalkId = mark.id;
+          this.focusedGateTarget = null;
+          this.focusedGateMinutes = undefined;
+          bestFocus = {
+            kind: 'chalk',
+            id: mark.id,
+            label: mark.label,
+            sublabel: collected ? mark.note : 'Kreidezeichen der Früheren lesen',
+            canInteract: true,
+          };
+        }
       }
     }
 
@@ -168,6 +197,11 @@ export class InteractionSystem {
 
     if (this.focusedPropId) {
       gameStore.inspectObject(this.focusedPropId);
+      return;
+    }
+
+    if (this.focusedChalkId) {
+      gameStore.recordFoundChalkMark(this.focusedChalkId);
       return;
     }
 

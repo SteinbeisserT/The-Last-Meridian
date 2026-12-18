@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.0-M2 bis M5] – Spielbarer Prolog, 3D-Markierungen, Gewissens-Epiloge & Quest-Bots (`Q-M2`–`Q-M5`)
+- **Cutscene-System & Spielbarer Prolog (`Q-M2`, `src/core/cutscene/`, `src/ui/PrologueOverlay.tsx`, `RecapModal.tsx`)**: Datengetriebene Kamera-Skripte (`prologue_p1..p3`, `catastrophe_1800`) mit Lerp/Orbit-Fahrten, 18:00-Weißblende, Rückblende Jahr 211 in T09 (3 Inspektionen + Haltungswahl, Kontrollpunkt 1), Ticks Aufzieh-Interaktion am Bettpfosten (`F001`, `F002`, `S00`) und dem „Was bisher geschah“-Rückblick beim Fortsetzen nach einer Schleife.
+- **3D-Weltmarkierungen, 12 Kreide-Uhren & Auto-Walk (`Q-M3`, `src/world/markers/`, `src/data/chalkMarks.ts`)**: Eigenes `WorldMarkersSystem` für goldene NPC-Quest-Ringe, 12 auffindbare Kreide-Uhren der Früheren (`QG03` + Zusatzbelohnung im Archiv `dlg_fruehere`) über alle fünf Bezirke, Ticks vorfliegenden Messingspatz sowie laufzeitgestützten Auto-Walk (inkl. Seilbahn/Aufzug-Übergängen) und Zeit-Chips in der Stadtkarte.
+- **Akte 2–5, Gewissensfragen & Personalisierte Epiloge (`Q-M4`, `dialogs_part1/2.json`, `store.ts`, `EndingModal.tsx`)**: Ausgebaute moralische Abzweigungen (`QM01`–`QM06`: Fenn-Beistand, Seraphine-Diskretion vs. Erpressung, Pells verpfändete Phiolen, Fenwicks Entlastung, Kutterwahl, Vespers Urteil) mit eigener Auswertung unter „Spuren deines Gewissens“ im Enddialog.
+- **Headless Quest-Bots & Erweiterte E2E-Suite (`Q-M5`, `tools/quest-bot/`, `tests/unit/questBot.test.ts`, `tests/e2e/questFlow.spec.ts`)**: Drei reine Node-Bots (*OptimalBot* beweist alle 6 Enden und `PT01–PT07`; *HintBot* erreicht das Wahre Ende rein über `getNextSteps` & Tick-Hinweise; *ForgetfulBot* beweist Soft-Lock-Freiheit trotz Gedächtnisverlust) sowie Desktop- & iPad-Touch-E2E-Tests (`>= 48 px` Ziele & Wischgesten).
+- **Kanon- & Planer-Feinschliff**: Prologsätze (`QP01–03`) bleiben nach Abschluss über Schleifen hinweg gelöst; `give`-Ziele (`PT06`/`PT07`/`QH505`) prüfen je Schleife echte Laufzeit-Flags statt vererbter Erinnerungsfakten; der Planer löst aktuelle NPC-Aufenthaltsorte dynamisch aus dem Zeitplan auf.
+
+---
+
+## [2.2.0-M1] – 5-Reiter-Journal, Tagesplan & Tick-Hinweise (`Q-M1`)
+- **Neues 5-Reiter-Journal (`src/ui/journal/`)**: Touch-wischbare und tastaturbedienbare (`1–5`, Pfeiltasten, `>= 48 px` Ziele) Reiter *Faden* (Akt-Leitfrage, 5-Segment-Zifferblatt, Uhrmacher-Karten), *Spuren* („Heute möglich“ zuerst, Lücken-Hinweise bei verblasstem Wissen), *Heute* (vereinheitlichter 06:00–18:00 Tagesplan + Perfekter-Tag-Fahrplan-Tafel mit Laufzeit-Aufbruchwarnungen), *Menschen* (20 Figuren mit Vertrauen `0–5`, `QV`-Frage & „Wen brauche ich heute?“) und *Enden* (6 spoilerfreie Silhouetten).
+- **Tick-Hinweissystem & Führungsmodi (`src/ui/TickHintWidget.tsx`, `SettingsModal.tsx`)**: Taste `[H]` oder Tippen auf Tick durchläuft Stufen 1–3 mit Pfeifen-Untertiteln; auswählbare Modi *Entdecker*, *Standard* und *Geführt*, Morgenvorschlag um 06:00 sowie Erinnerungen 5 Minuten vor geplanten Aufbrüchen.
+- **Bidirektionaler Gedankenpalast (`src/ui/MindPalaceModal.tsx`)**: Klickbare „Hängt an Quest…“-Marken je Karte, Rücksprung per „Im Palast zeigen“ und Geisterkarte `F060` („Warum bin ich gegangen?“).
+
+---
+
 ## [2.2.0-M0] – Quest-Datenmodell, Engine & Laufzeitmatrix (`Q-M0`)
 - **Reine Quest-Engine (`src/core/quests/`)**: Zod-Schemata, Event-Bus (`worldEventBus`), Zustandslose Projektion `deriveQuestState`, Erklärungen (`explainQuest`), Tick-Hinweise 1–3, Rückwärtsverkettungs-Planer (`planner.ts`) mit 3D-Laufzeitmatrix (`travelMatrix.ts`) aus `layout.json`.
 - **Vollständiger Quest-Katalog (`src/data/quests/`)**: 93 validierte Quests über Prolog (`QP01–03`), Hauptfaden (`QH101–505`), Perfekter Tag (`PT01–07`), optionale Spuren (`QS01–06`), 18 wiederkehrende Krisen (`QK01–18`), 19 Vertrauensgeschichten (`QV_*`), Gewissensfragen (`QM01–06`), Geheimnisse (`QG01–05`) und 6 spoilerarme Endpfade (`QE01–06`).

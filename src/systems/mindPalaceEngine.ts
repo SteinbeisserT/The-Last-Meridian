@@ -31,6 +31,10 @@ export function grantFactToState(state: GameState, fact: Fact): GameState {
 
   return {
     ...state,
+    run: {
+      ...state.run,
+      factsGainedCount: (state.run.factsGainedCount ?? 0) + 1,
+    },
     meta: {
       ...state.meta,
       knownFacts: nextKnown,
@@ -188,6 +192,8 @@ export function applyMemoryDecayOnReset(
         loopEnded: state.meta.loopCount,
         fadedFacts: fadedFactIds,
         preservedFacts: preservedFactIds,
+        newFactsCount: state.run.factsGainedCount ?? 0,
+        trustGainedCount: state.run.trustGainedCount ?? 0,
       },
     },
   };

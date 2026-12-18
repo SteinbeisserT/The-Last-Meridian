@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks';
+import type { CutsceneCameraState } from '../core/cutscene';
 import { DioramaRenderer } from './dioramaRenderer';
 
 export interface MeridianCanvasHandle {
@@ -6,6 +7,7 @@ export interface MeridianCanvasHandle {
   triggerPrimaryInteract: () => void;
   triggerEavesdrop: () => void;
   triggerFollow: () => void;
+  setCutsceneOverride: (override: CutsceneCameraState | null) => void;
   getPlayerMapPose: () => {
     x: number;
     z: number;
@@ -31,6 +33,7 @@ export function MeridianCanvas({ onReady }: MeridianCanvasProps) {
       triggerPrimaryInteract: () => renderer.triggerPrimaryInteract(),
       triggerEavesdrop: () => renderer.triggerEavesdrop(),
       triggerFollow: () => renderer.triggerFollow(),
+      setCutsceneOverride: (override) => renderer.setCutsceneOverride(override),
       getPlayerMapPose: () => renderer.getPlayerMapPose(),
     });
 

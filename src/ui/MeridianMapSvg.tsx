@@ -1,8 +1,10 @@
 import { useMemo } from 'preact/hooks';
 import { evaluateCondition } from '../core/conditions';
+import { deriveQuestState } from '../core/quests';
 import { WorldLayoutSchema } from '../core/schemas';
 import { WORLD_INDEX } from '../core/store';
 import type { GameState } from '../core/types';
+import { QUEST_BUNDLE } from '../data/quests';
 import { WORLD_BUNDLE } from '../data/world';
 import rawLayout from '../data/world/layout.json';
 import { getNpcsAtLocation } from '../systems/scheduleEngine';
@@ -146,7 +148,29 @@ export function MeridianMapSvg({
       unlocked: boolean;
       isHere: boolean;
       npcCount: number;
+      timeChip?: string;
     }> = [];
+
+    const timeChipByLoc = new Map<string, string>();
+    if (!compact && state.meta.guidanceMode !== 'explorer' && state.settings.showWorldMarkers) {
+      const derived = deriveQuestState(state, QUEST_BUNDLE, WORLD_INDEX.factsById);
+      for (const dq of derived) {
+        if ((dq.status === 'open' || dq.status === 'faded') && dq.quest.locationId && dq.quest.timeWindow) {
+          if (!timeChipByLoc.has(dq.quest.locationId)) {
+            timeChipByLoc.set(dq.quest.locationId, dq.quest.timeWindow[0]);
+          }
+        }
+      }
+      if (state.meta.observedSchedules['brun']?.length || state.meta.guidanceMode === 'guided') {
+        if (!timeChipByLoc.has('zahnradplatz')) timeChipByLoc.set('zahnradplatz', '09:40');
+      }
+      if (state.meta.observedSchedules['seraphine']?.length || state.meta.knownFacts['F033']) {
+        if (!timeChipByLoc.has('salon_vermilion')) timeChipByLoc.set('salon_vermilion', '14:20');
+      }
+      if (state.meta.knownFacts['F050'] || state.meta.observedSchedules['mags']?.length) {
+        if (!timeChipByLoc.has('nebeldock')) timeChipByLoc.set('nebeldock', '17:30');
+      }
+    }
 
     for (const district of CITY_LAYOUT.districts) {
       const districtData = WORLD_INDEX.districtsById[district.districtId];
@@ -173,12 +197,13 @@ export function MeridianMapSvg({
           unlocked,
           isHere,
           npcCount: getNpcsAtLocation(WORLD_BUNDLE.npcs, loc.id, state).length,
+          timeChip: unlocked ? timeChipByLoc.get(loc.id) : undefined,
         });
       }
     }
 
     return { districtUnlockMap: unlockMap, zonePins: pins };
-  }, [state]);
+  }, [state, compact]);
 
   const uhrwerkUnlocked = Boolean(districtUnlockMap['uhrwerk']);
   const currentPin = zonePins.find((p) => p.isHere);
@@ -456,6 +481,30 @@ export function MeridianMapSvg({
                   stroke-width="2.2"
                 />
                 <rect x="-6" y="-1" width="12" height="9" rx="2" fill="#9ca4b3" />
+              </g>
+            )}
+            {pin.timeChip && !compact && (
+              <g transform={`translate(${pin.x + 12}, ${pin.y - 11})`} pointer-events="none">
+                <rect
+                  x="-15"
+                  y="-7"
+                  width="30"
+                  height="13"
+                  rx="4"
+                  fill="#0d1017"
+                  stroke="#d4a84f"
+                  stroke-width="0.9"
+                />
+                <text
+                  x="0"
+                  y="2.5"
+                  text-anchor="middle"
+                  fill="#f2d388"
+                  font-size="7.5"
+                  font-weight="700"
+                >
+                  {pin.timeChip}
+                </text>
               </g>
             )}
             <title>

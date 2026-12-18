@@ -1,4 +1,5 @@
 import { WORLD_BUNDLE } from '../../data/world';
+import { resolveNpcScheduleSlot } from '../../systems/scheduleEngine';
 import { evaluateCondition } from '../conditions';
 import { formatGameTime } from '../time';
 import type { Fact, GameState } from '../types';
@@ -16,6 +17,7 @@ import type {
 const DISTRICT_BY_ID = new Map(WORLD_BUNDLE.districts.map((d) => [d.id, d]));
 const LOCATION_BY_ID = new Map(WORLD_BUNDLE.locations.map((l) => [l.id, l]));
 const DEDUCTION_BY_ID = new Map(WORLD_BUNDLE.deductions.map((d) => [d.id, d]));
+const NPC_BY_ID = new Map(WORLD_BUNDLE.npcs.map((n) => [n.id, n]));
 
 interface ResolvedAction {
   actionLabel: string;
@@ -46,14 +48,35 @@ function resolveFactChain(
   const sources = getFactSources(factId);
   if (sources.length === 0) return null;
 
-  // Prefer sources in already-unlocked districts and currently open time windows
+  // Prefer sources in unlocked districts, whose trust/flag prerequisites are already met, and with fewer missing facts
   const sorted = [...sources].sort((a, b) => {
     const aDistOpen = isDistrictUnlockedForPlanner(a.districtId, state) ? 0 : 1;
     const bDistOpen = isDistrictUnlockedForPlanner(b.districtId, state) ? 0 : 1;
     if (aDistOpen !== bDistOpen) return aDistOpen - bDistOpen;
-    const aNeeds = (a.requiresFacts?.length ?? 0) + (a.requiredPair ? 1 : 0);
-    const bNeeds = (b.requiresFacts?.length ?? 0) + (b.requiredPair ? 1 : 0);
-    return aNeeds - bNeeds;
+
+    const aTrustMet = Object.entries(a.minTrust ?? {}).every(
+      ([id, req]) => (state.meta.npcTrust[id] ?? 0) >= req,
+    )
+      ? 0
+      : 1;
+    const bTrustMet = Object.entries(b.minTrust ?? {}).every(
+      ([id, req]) => (state.meta.npcTrust[id] ?? 0) >= req,
+    )
+      ? 0
+      : 1;
+    if (aTrustMet !== bTrustMet) return aTrustMet - bTrustMet;
+
+    const aFlagsMet = (a.requiresFlags ?? []).every((f) => state.run.flags.includes(f)) ? 0 : 1;
+    const bFlagsMet = (b.requiresFlags ?? []).every((f) => state.run.flags.includes(f)) ? 0 : 1;
+    if (aFlagsMet !== bFlagsMet) return aFlagsMet - bFlagsMet;
+
+    const aMissing =
+      (a.requiresFacts ?? []).filter((f) => !state.meta.knownFacts[f]).length +
+      (a.requiredPair ? a.requiredPair.filter((f) => !state.meta.knownFacts[f]).length : 0);
+    const bMissing =
+      (b.requiresFacts ?? []).filter((f) => !state.meta.knownFacts[f]).length +
+      (b.requiredPair ? b.requiredPair.filter((f) => !state.meta.knownFacts[f]).length : 0);
+    return aMissing - bMissing;
   });
 
   for (const src of sorted) {
@@ -90,6 +113,14 @@ function resolveFactChain(
       continue;
     }
 
+    // Skip dialog/source entries whose trust gate is unmet when another path might work
+    if (
+      src.minTrust &&
+      Object.entries(src.minTrust).some(([id, req]) => (state.meta.npcTrust[id] ?? 0) < req)
+    ) {
+      continue;
+    }
+
     // 3. Check prerequisite facts on the source itself
     const missingPre = (src.requiresFacts ?? []).find((f) => !state.meta.knownFacts[f]);
     if (missingPre) {
@@ -98,18 +129,28 @@ function resolveFactChain(
     }
 
     // 4. Check location lock (like Herz der Chronarch 15:00..18:00)
-    const loc = LOCATION_BY_ID.get(src.locationId);
+    const npcObj = src.npcId ? NPC_BY_ID.get(src.npcId) : undefined;
+    const liveLocId = npcObj
+      ? (resolveNpcScheduleSlot(npcObj, state)?.locationId ?? src.locationId)
+      : src.locationId;
+    const liveDistId = LOCATION_BY_ID.get(liveLocId)?.districtId ?? src.districtId;
+    if (!isDistrictUnlockedForPlanner(liveDistId, state)) {
+      // Fall back to canonical location if live NPC is temporarily in a locked district
+      if (!isDistrictUnlockedForPlanner(src.districtId, state)) continue;
+    }
+    const chosenLocId = isDistrictUnlockedForPlanner(liveDistId, state) ? liveLocId : src.locationId;
+    const loc = LOCATION_BY_ID.get(chosenLocId);
     const locTime = loc?.unlockCondition?.timeRange;
     const effRange = src.timeRange ?? locTime;
     const winEnd = effRange ? effRange[1] : 1080;
-    const travel = getTravelMinutes(state.run.currentLocationId, src.locationId);
+    const travel = getTravelMinutes(state.run.currentLocationId, chosenLocId);
     if (state.run.minutesOfDay + travel > winEnd) {
       continue;
     }
 
     return {
       actionLabel: src.label,
-      locationId: src.locationId,
+      locationId: chosenLocId,
       npcId: src.npcId,
       window: effRange
         ? [formatGameTime(effRange[0]), formatGameTime(effRange[1])]
@@ -243,12 +284,12 @@ export function getNextSteps(
   const typeWeight: Record<string, number> = {
     prologue: 120,
     main: 100,
-    crisis: 85,
+    ending: 92,
+    crisis: 88,
     lead: 75,
     trust: 60,
     moral: 55,
     secret: 45,
-    ending: 40,
   };
 
   const candidates = derivedQuests

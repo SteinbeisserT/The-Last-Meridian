@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { evaluateCondition } from '../core/conditions';
 import { gameStore, WORLD_INDEX, type NearbyFocus } from '../core/store';
 import type { GameState } from '../core/types';
+import { CHALK_CLOCK_MARKS } from '../data/chalkMarks';
 import { WORLD_BUNDLE } from '../data/world';
 import type { MeridianCanvasHandle } from '../render/MeridianCanvas';
 import { getNpcsAtLocation } from '../systems/scheduleEngine';
@@ -31,6 +32,9 @@ export function LocationPanel({
   const visibleInspectables = location.inspectables.filter((item) =>
     evaluateCondition(item.condition, state),
   );
+  const chalkMarksHere = state.settings.showChalkMarks
+    ? CHALK_CLOCK_MARKS.filter((m) => m.locationId === location.id)
+    : [];
   const trackedNpc = trackedNpcId ? WORLD_INDEX.npcsById[trackedNpcId] : null;
   const showJoystick =
     state.settings.touchControls === 'always' ||
@@ -189,6 +193,24 @@ export function LocationPanel({
                   }`}
                 >
                   {item.name}
+                </button>
+              );
+            })}
+            {chalkMarksHere.map((mark) => {
+              const found = state.meta.foundChalkMarks.includes(mark.id);
+              return (
+                <button
+                  key={mark.id}
+                  type="button"
+                  onClick={() => gameStore.recordFoundChalkMark(mark.id)}
+                  title={mark.note}
+                  class={`min-h-[44px] sm:min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    found
+                      ? 'border-[#63a388]/50 bg-[#13221d] text-[#9ad0c2]'
+                      : 'border-[var(--border-subtle)] bg-[#171b24] text-[#e8e2d5] hover:border-[#d4a84f]'
+                  }`}
+                >
+                  {mark.label}
                 </button>
               );
             })}

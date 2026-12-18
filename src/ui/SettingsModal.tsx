@@ -12,7 +12,7 @@ export function SettingsModal({ state }: SettingsModalProps) {
 
   return (
     <div
-      class="fixed inset-0 z-30 flex items-center justify-center bg-[#06070a]/82 p-4"
+      class="fixed inset-0 z-40 flex items-center justify-center bg-[#06070a]/82 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-title"

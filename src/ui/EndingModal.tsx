@@ -35,6 +35,105 @@ export function EndingModal({ state }: EndingModalProps) {
       ? 'Epilog-Variante · Abrechnung: Meridian atmet weiter in den Abend. Wachtmeister Grau nimmt Anselm Vesper auf Grund der gesicherten Akten in Gewahrsam – Gerechtigkeit ohne Hass, während alle deine Erinnerungen zurückkehren.'
       : 'Epilog-Variante · Vergebung: Meridian schlägt 18:01 Uhr. Am nächsten Tag steht ihr gemeinsam am leeren Geländer des Pendelturms; der Schmerz über Lenore bleibt, doch zum ersten Mal trägt ihr ihn zu zweit in eine echte Zukunft.';
 
+  const conscience = state.meta.conscienceChoices;
+  const conscienceLines: Array<{ label: string; text: string }> = [];
+
+  if (conscience.prolog_p2 === 'truth') {
+    conscienceLines.push({
+      label: 'Jahr 211 · Haltung',
+      text: 'Du hast Anselm Vesper schon in der Kielkammer offen gewarnt – lieber Wahrheit unter Trümmern als Schweigen.',
+    });
+  } else if (conscience.prolog_p2 === 'caution') {
+    conscienceLines.push({
+      label: 'Jahr 211 · Haltung',
+      text: 'Du wolltest zuerst die Belastung des Siebten Glieds prüfen, ehe ein schnelles Wort fiel.',
+    });
+  } else if (conscience.prolog_p2 === 'silence') {
+    conscienceLines.push({
+      label: 'Jahr 211 · Haltung',
+      text: 'Du hast in der Kielkammer geschwiegen, um Anselm Vesper im entscheidenden Augenblick nicht abzulenken.',
+    });
+  }
+
+  if (conscience.qm05_fenn === 'beistand') {
+    conscienceLines.push({
+      label: 'Apotheke · Doktor Fenn',
+      text: 'Zwischen Salz und Schläfenschmerz hast du dir für den alten Apotheker kostbare Minuten genommen.',
+    });
+  } else if (conscience.qm05_fenn === 'eilig') {
+    conscienceLines.push({
+      label: 'Apotheke · Doktor Fenn',
+      text: 'Die Uhr trieb dich vorwärts – Doktor Fenn blieb mit seinen zitternden Händen hinter der Theke allein.',
+    });
+  }
+
+  if (conscience.qm03_seraphine === 'geschont') {
+    conscienceLines.push({
+      label: 'Glashalle · Gräfin Seraphine',
+      text: 'Du hast die Gräfin nicht öffentlich bloßgestellt und damit still den Weg für das Siebte Glied geebnet.',
+    });
+  } else if (conscience.qm03_seraphine === 'erpresst') {
+    conscienceLines.push({
+      label: 'Glashalle · Gräfin Seraphine',
+      text: 'Mit ihren Krediten hast du Gräfin Seraphine zum Gegensiegel gezwungen – Recht auf Kosten des Stolzes.',
+    });
+  }
+
+  if (conscience.qm01_kutter) {
+    conscienceLines.push({
+      label: 'Nebeldock · Zwölf Bänke',
+      text: `Auf der Kutterliste der „Weißen Witwe“ hast du dich der Wahl über ${conscience.qm01_kutter} Plätze gestellt.`,
+    });
+  }
+
+  if (conscience.qm02_pell === 'verziehen') {
+    conscienceLines.push({
+      label: 'Pfandhaus · Mordecai Pell',
+      text: 'Du verlangtest, dass die verpfändeten Erinnerungen still zu ihren Eigentümern in die Gassen zurückkehren.',
+    });
+  } else if (conscience.qm02_pell === 'entlarvt') {
+    conscienceLines.push({
+      label: 'Pfandhaus · Mordecai Pell',
+      text: 'Du hast Pells Handel mit gestohlenen Minuten und falschen Etiketten ohne Schonung beim Namen genannt.',
+    });
+  }
+
+  if (conscience.qm04_fenwick === 'verziehen') {
+    conscienceLines.push({
+      label: 'Observatorium · Fenwick Aldous',
+      text: 'Güte brach Fenwicks Furcht – mit ruhiger Hand reichte er dir den Schlüssel zum Nebenarchiv.',
+    });
+  } else if (conscience.qm04_fenwick === 'streng') {
+    conscienceLines.push({
+      label: 'Observatorium · Fenwick Aldous',
+      text: 'Mit Strenge fordertest du den Archivschlüssel ein, doch zwischen euch blieb kühles Misstrauen.',
+    });
+  }
+
+  if (conscience.qm06_vesper === 'vergebung') {
+    conscienceLines.push({
+      label: 'Herzkammer · Anselm Vesper',
+      text: 'Am Ende siegte Vergebung über Bitterkeit – ihr tragt Lenores Abschied gemeinsam in die siebte Stunde.',
+    });
+  } else if (conscience.qm06_vesper === 'abrechnung') {
+    conscienceLines.push({
+      label: 'Herzkammer · Anselm Vesper',
+      text: 'Die Stadt lebt weiter, und Anselm Vesper verantwortet vor Wachtmeister Grau jede verschwiegene Akte.',
+    });
+  } else if (conscience.qm06_vesper === 'opfer') {
+    conscienceLines.push({
+      label: 'Herzkammer · Lenores Bitte',
+      text: 'Lenores eigenes Wort löste Vespers Starre, bis jedes vergessene Stück deines Lebens zurückkehrte.',
+    });
+  }
+
+  if (state.run.flags.includes('flag_qg03_bonus_archiv')) {
+    conscienceLines.push({
+      label: 'Nebenarchiv · Zwölf Kreide-Uhren',
+      text: 'Alle zwölf Zeichen der Früheren wurden gesammelt – das Gedächtnis des Steins blieb stärker als der Nebel.',
+    });
+  }
+
   return (
     <div
       class="fixed inset-0 z-40 flex items-center justify-center bg-[#06070a]/92 p-4"
@@ -84,6 +183,21 @@ export function EndingModal({ state }: EndingModalProps) {
           {ending.id === 'ende_neunzehn_uhr' && (
             <div class="rounded-lg border border-[var(--border-brass)] bg-[#171c28] p-4 text-sm leading-relaxed text-[#f1e7d2]">
               {neunzehnVariant}
+            </div>
+          )}
+
+          {conscienceLines.length > 0 && (
+            <div class="rounded-lg border border-[var(--border-subtle)] bg-[#141822] p-4 text-sm">
+              <h3 class="text-xs font-semibold tracking-[0.14em] text-[#d4a84f] uppercase">
+                Spuren deines Gewissens
+              </h3>
+              <ul class="mt-2.5 space-y-2 text-[#dfd7c7]">
+                {conscienceLines.map((entry) => (
+                  <li key={entry.label}>
+                    <span class="font-semibold text-[#f3ead9]">{entry.label}:</span> {entry.text}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>

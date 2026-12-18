@@ -63,6 +63,7 @@ export class PlayerController {
     if (Math.abs(x) > 0.05 || Math.abs(z) > 0.05) {
       this.walkTarget = null;
       this.onArriveAction = null;
+      gameStore.clearPendingWalkTarget();
     }
   }
 
@@ -119,6 +120,7 @@ export class PlayerController {
     if (hasManualInput) {
       this.walkTarget = null;
       this.onArriveAction = null;
+      gameStore.clearPendingWalkTarget();
     }
 
     let isMoving = false;

@@ -1,3 +1,4 @@
+import { createPendelturm, createSkyChronarch } from '../../src/procgen/architecture';
 import { describe, expect, it } from 'vitest';
 import { WORLD_BUNDLE } from '../../src/data/world';
 import {
@@ -22,6 +23,22 @@ describe('3D diorama world layouts (SPEC-WELT-3D)', () => {
     expect(WORLD_LAYOUT.keel.brokenChainAngleDeg).toBe(37);
     expect(WORLD_LAYOUT.keel.buoyancyCount).toBe(6);
     expect(WORLD_LAYOUT.cableCars.map((c) => c.travelMinutes)).toEqual([12, 15, 40, 15]);
+
+    const stubTex = { isTexture: true, dispose: () => {} };
+    const dummyTex = {
+      chronarchDial: stubTex,
+      toonGradient: stubTex,
+      paperGrain: stubTex,
+      terraceCobble: stubTex,
+      dispose: () => {},
+    } as unknown as Parameters<typeof createSkyChronarch>[1];
+    const chronarch = createSkyChronarch(WORLD_LAYOUT.chronarch, dummyTex);
+    expect(chronarch.pendulumPivot.children.length).toBe(0);
+    chronarch.dispose();
+
+    const tower = createPendelturm(WORLD_LAYOUT.tower, dummyTex);
+    expect(tower.towerPendulum.children.length).toBeGreaterThanOrEqual(2);
+    tower.dispose();
   });
 
   it('provides a valid terraced 3D layout for every district and location', () => {

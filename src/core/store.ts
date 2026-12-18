@@ -18,8 +18,12 @@ import {
   CURRENT_SAVE_VERSION,
   exportSaveJson,
   importSaveJson,
+  inspectAutosave,
+  listValidBackupSlots,
   loadGameFromSlot,
+  loadStandaloneSettings,
   saveGameToSlot,
+  saveStandaloneSettings,
 } from './storage';
 import { DAY_END_MINUTES, DAY_START_MINUTES, formatGameTime } from './time';
 import type {
@@ -56,7 +60,23 @@ export type ActiveModal =
   | 'loop_reset'
   | 'ending'
   | 'recap'
+  | 'pause_watch'
+  | 'endings_gallery'
+  | 'credits'
   | 'debug';
+
+export interface MainMenuSummary {
+  mode: 'fresh' | 'resume' | 'true_end' | 'corrupted';
+  day: number;
+  act: number;
+  minutesOfDay: number;
+  locationName: string;
+  memoryRatio: number;
+  knownFactsCount: number;
+  fadedFactsCount: number;
+  unlockedEndings: string[];
+  backupSlotsCount: number;
+}
 
 export type JournalTabId = 'faden' | 'spuren' | 'heute' | 'menschen' | 'enden';
 
@@ -172,6 +192,8 @@ export function createInitialGameState(
       morningSuggestionShownToday: false,
       remindedPlanItemIds: [],
       pendingWalkTarget: null,
+      factsGainedCount: 0,
+      trustGainedCount: 0,
     },
     meta: {
       player: identity,
@@ -207,7 +229,7 @@ export function createInitialGameState(
       lastProactiveHintLoop: 0,
       solvedQuestIds: [],
     },
-    settings: {
+    settings: loadStandaloneSettings({
       timeScale: 1,
       fontScale: 1,
       highContrast: false,
@@ -220,7 +242,7 @@ export function createInitialGameState(
       showMorningSuggestion: true,
       showWorldMarkers: true,
       showChalkMarks: true,
-    },
+    }),
   };
 
   // Core starter facts (F001: Atelier & Tresor, F002: Der 18:00-Schlag des Chronarchen)
@@ -229,6 +251,14 @@ export function createInitialGameState(
     const f = WORLD_INDEX.factsById[fId];
     if (f) state = grantFactToState(state, f);
   }
+  state = {
+    ...state,
+    run: {
+      ...state.run,
+      factsGainedCount: 0,
+      trustGainedCount: 0,
+    },
+  };
 
   return state;
 }
@@ -333,6 +363,10 @@ class GameStore {
     this.syncDocumentAccessibility();
     audioEngine.updateTime(this.state.run.minutesOfDay);
     audioEngine.setSettings(this.state.settings.masterVolume, this.state.settings.muted);
+    const trueEndSilent =
+      !this.state.meta.hasStarted &&
+      this.getMainMenuSummary().mode === 'true_end';
+    audioEngine.setClockTickEnabled(!trueEndSilent);
     for (const listener of this.listeners) {
       listener();
     }
@@ -436,30 +470,135 @@ class GameStore {
 
   public startNewGame(identity: PlayerIdentity): void {
     audioEngine.unlockAndStart();
-    this.state = createInitialGameState(identity, true);
+    audioEngine.setClockTickEnabled(true);
+    const preservedSettings = { ...this.state.settings };
+    const preservedEndings = [...this.state.meta.unlockedEndings];
+    const initial = createInitialGameState(identity, true);
+    this.state = {
+      ...initial,
+      settings: preservedSettings,
+      meta: {
+        ...initial.meta,
+        knownFacts: {},
+        unlockedEndings: preservedEndings,
+        prologue: {
+          completed: false,
+          currentBeat: 'P0',
+          skippedCutscenes: [],
+          p2Examined: [],
+          tickWound: false,
+          noteRead: false,
+          recapShownForLoop: 1,
+        },
+      },
+    };
     this.activeModal = null;
     this.activeDialog = null;
     this.catastrophePending = false;
     this.activeTickHint = null;
     this.tickHintLevelsByQuest = {};
     this.syncQuestStatusBaseline();
-    this.maybeTriggerMorningSuggestion();
     this.saveToSlot('autosave', 'Automatischer Spielstand');
     this.emit();
   }
 
   public tryResumeAutosave(): boolean {
     const fallback = createInitialGameState();
-    const loaded = loadGameFromSlot('autosave', fallback);
-    if (!loaded || !loaded.meta.hasStarted) return false;
+    const inspection = inspectAutosave(fallback);
+    if (!inspection.valid || !inspection.state) return false;
+    const loaded = inspection.state;
     audioEngine.unlockAndStart();
-    this.state = loaded;
-    this.activeModal = null;
+    audioEngine.setClockTickEnabled(true);
+    this.state = {
+      ...loaded,
+      settings: {
+        ...loaded.settings,
+        ...this.state.settings,
+      },
+    };
     this.activeDialog = null;
     this.activeTickHint = null;
     this.syncQuestStatusBaseline();
+    if (
+      loaded.meta.prologue.completed &&
+      loaded.meta.prologue.recapShownForLoop < loaded.meta.loopCount
+    ) {
+      this.activeModal = 'recap';
+    } else {
+      this.activeModal = null;
+    }
     this.emit();
     return true;
+  }
+
+  public getMainMenuSummary(): MainMenuSummary {
+    const fallback = createInitialGameState();
+    const inspection = inspectAutosave(fallback);
+    const backupSlots = listValidBackupSlots(fallback);
+
+    if (inspection.corrupted) {
+      return {
+        mode: 'corrupted',
+        day: inspection.meta?.loopCount ?? 1,
+        act: 1,
+        minutesOfDay: inspection.meta?.minutesOfDay ?? DAY_START_MINUTES,
+        locationName: inspection.meta?.locationName ?? 'Unbekannter Ort',
+        memoryRatio: 0.25,
+        knownFactsCount: inspection.meta?.factsCount ?? 0,
+        fadedFactsCount: 0,
+        unlockedEndings: this.state.meta.unlockedEndings,
+        backupSlotsCount: backupSlots.length,
+      };
+    }
+
+    if (!inspection.valid || !inspection.state) {
+      const hasTrueEnd = this.state.meta.unlockedEndings.includes('ende_neunzehn_uhr');
+      return {
+        mode: hasTrueEnd ? 'true_end' : 'fresh',
+        day: 1,
+        act: hasTrueEnd ? 5 : 1,
+        minutesOfDay: hasTrueEnd ? 1081 : DAY_START_MINUTES,
+        locationName: hasTrueEnd ? 'Pendelturm · 18:01 Uhr' : 'Atelier „Zur Letzten Stunde“',
+        memoryRatio: 1,
+        knownFactsCount: 0,
+        fadedFactsCount: 0,
+        unlockedEndings: this.state.meta.unlockedEndings,
+        backupSlotsCount: backupSlots.length,
+      };
+    }
+
+    const saved = inspection.state;
+    const isTrueEnd = saved.meta.unlockedEndings.includes('ende_neunzehn_uhr');
+    const knownCount = Object.keys(saved.meta.knownFacts).length;
+    const fadedCount = saved.meta.fadedFactIds.length;
+    const totalMemory = knownCount + fadedCount;
+    const memoryRatio =
+      totalMemory > 0 ? Math.max(0.08, Math.min(1, knownCount / totalMemory)) : 1;
+
+    const derived = deriveQuestState(saved, QUEST_BUNDLE, WORLD_INDEX.factsById);
+    let act = 1;
+    for (const d of derived) {
+      if (d.quest.type === 'main' && (d.status === 'open' || d.status === 'faded' || d.status === 'solved')) {
+        act = Math.max(act, d.quest.act ?? 1);
+      }
+    }
+
+    const locName = WORLD_INDEX.locationsById[saved.run.currentLocationId]?.name ?? 'Meridian';
+
+    return {
+      mode: isTrueEnd ? 'true_end' : 'resume',
+      day: saved.meta.loopCount,
+      act,
+      minutesOfDay: isTrueEnd ? 1081 : saved.run.minutesOfDay,
+      locationName: locName,
+      memoryRatio,
+      knownFactsCount: knownCount,
+      fadedFactsCount: fadedCount,
+      unlockedEndings: Array.from(
+        new Set([...this.state.meta.unlockedEndings, ...saved.meta.unlockedEndings]),
+      ),
+      backupSlotsCount: backupSlots.length,
+    };
   }
 
   public setModal(modal: ActiveModal): void {
@@ -467,6 +606,59 @@ class GameStore {
     if (modal !== 'mind_palace') {
       this.focusedMindPalaceFactId = null;
     }
+    this.emit();
+  }
+
+  public openPauseWatch(): void {
+    if (!this.state.meta.hasStarted || this.catastrophePending || this.state.meta.activeEndingId) {
+      return;
+    }
+    audioEngine.playPocketWatchOpen();
+    this.activeModal = 'pause_watch';
+    this.state = {
+      ...this.state,
+      run: {
+        ...this.state.run,
+        isPaused: true,
+      },
+    };
+    this.emit();
+  }
+
+  public closePauseWatch(): void {
+    if (this.activeModal === 'pause_watch') {
+      this.activeModal = null;
+    }
+    if (this.state.run.isPaused) {
+      this.state = {
+        ...this.state,
+        run: {
+          ...this.state.run,
+          isPaused: false,
+        },
+      };
+    }
+    this.emit();
+  }
+
+  public returnToTitleMenu(): void {
+    if (this.state.meta.hasStarted && !this.catastrophePending) {
+      this.saveToSlot('autosave', 'Automatischer Spielstand');
+    }
+    this.activeModal = null;
+    this.activeDialog = null;
+    this.activeTickHint = null;
+    this.state = {
+      ...this.state,
+      run: {
+        ...this.state.run,
+        isPaused: false,
+      },
+      meta: {
+        ...this.state.meta,
+        hasStarted: false,
+      },
+    };
     this.emit();
   }
 
@@ -522,6 +714,7 @@ class GameStore {
   public advanceTime(deltaMinutes: number): void {
     if (
       !this.state.meta.hasStarted ||
+      !this.state.meta.prologue.completed ||
       this.state.run.isPaused ||
       this.activeDialog !== null ||
       this.activeModal !== null ||
@@ -1132,11 +1325,13 @@ class GameStore {
     if (effects.deltaTrust) {
       const nextTrust = { ...this.state.meta.npcTrust };
       let positiveGain = false;
+      let trustGainDelta = 0;
       for (const [npcId, delta] of Object.entries(effects.deltaTrust)) {
         nextTrust[npcId] = (nextTrust[npcId] ?? 0) + delta;
         const npcName = WORLD_INDEX.npcsById[npcId]?.name ?? npcId;
         if (delta > 0) {
           positiveGain = true;
+          trustGainDelta += delta;
           this.pushToastWithoutEmit(
             'Vertrauen gewachsen',
             `${npcName} vertraut dir mehr (+${delta}).`,
@@ -1157,6 +1352,10 @@ class GameStore {
       }
       this.state = {
         ...this.state,
+        run: {
+          ...this.state.run,
+          trustGainedCount: (this.state.run.trustGainedCount ?? 0) + trustGainDelta,
+        },
         meta: {
           ...this.state.meta,
           npcTrust: nextTrust,
@@ -1167,9 +1366,45 @@ class GameStore {
 
     if (effects.setFlags) {
       const merged = Array.from(new Set([...this.state.run.flags, ...effects.setFlags]));
+      const nextConscience = { ...this.state.meta.conscienceChoices };
+      const decidedSet = new Set(this.state.run.decidedToday);
+      const flagToConscience: Record<string, { key: string; value: string; decidedKey?: string }> = {
+        flag_qm02_pell_verziehen: { key: 'qm02_pell', value: 'verziehen' },
+        flag_qm02_pell_entlarvt: { key: 'qm02_pell', value: 'entlarvt' },
+        flag_qm03_seraphine_geschont: { key: 'qm03_seraphine', value: 'geschont' },
+        flag_qm03_seraphine_erpresst: { key: 'qm03_seraphine', value: 'erpresst' },
+        flag_qm04_fenwick_verziehen: { key: 'qm04_fenwick', value: 'verziehen' },
+        flag_qm04_fenwick_streng: { key: 'qm04_fenwick', value: 'streng' },
+        flag_qm05_fenn_beistand: { key: 'qm05_fenn', value: 'beistand' },
+        flag_qm05_fenn_eilig: { key: 'qm05_fenn', value: 'eilig' },
+        flag_neunzehn_vergebung: {
+          key: 'qm06_vesper',
+          value: 'vergebung',
+          decidedKey: 'qm06_vesper_urteil',
+        },
+        flag_neunzehn_abrechnung: {
+          key: 'qm06_vesper',
+          value: 'abrechnung',
+          decidedKey: 'qm06_vesper_urteil',
+        },
+        flag_neunzehn_opfer: {
+          key: 'qm06_vesper',
+          value: 'opfer',
+          decidedKey: 'qm06_vesper_urteil',
+        },
+      };
+      for (const flag of effects.setFlags) {
+        const mapped = flagToConscience[flag];
+        if (mapped) {
+          nextConscience[mapped.key] = mapped.value;
+          decidedSet.add(mapped.key);
+          if (mapped.decidedKey) decidedSet.add(mapped.decidedKey);
+        }
+      }
       this.state = {
         ...this.state,
-        run: { ...this.state.run, flags: merged },
+        run: { ...this.state.run, flags: merged, decidedToday: Array.from(decidedSet) },
+        meta: { ...this.state.meta, conscienceChoices: nextConscience },
       };
       for (const flag of effects.setFlags) {
         worldEventBus.emit('flagSet', { flag });
@@ -1491,6 +1726,235 @@ class GameStore {
     this.emit();
   }
 
+  public advancePrologueBeat(nextBeat: PrologueState['currentBeat']): void {
+    const completed = nextBeat === 'done' ? true : this.state.meta.prologue.completed;
+    this.state = {
+      ...this.state,
+      meta: {
+        ...this.state.meta,
+        prologue: {
+          ...this.state.meta.prologue,
+          currentBeat: nextBeat,
+          completed,
+        },
+      },
+    };
+    if (nextBeat === 'P3') {
+      // Checkpoint 1 after flashback P2
+      this.addDailyLog('Erinnerungslücke Jahr 211: In der Kielkammer bricht das Bild bei Vesper ab.');
+      this.saveToSlot('autosave', 'Kontrollpunkt: Nach Jahr-211-Rückblende');
+    } else if (nextBeat === 'done') {
+      this.maybeTriggerMorningSuggestion();
+      this.saveToSlot('autosave', 'Kontrollpunkt: Beginn auf dem Marktplatz');
+    } else {
+      this.saveToSlot('autosave', 'Automatischer Spielstand');
+    }
+    this.emit();
+  }
+
+  public skipPrologueCutscene(cutsceneId: string, nextBeat: PrologueState['currentBeat']): void {
+    const skipped = Array.from(
+      new Set([...this.state.meta.prologue.skippedCutscenes, cutsceneId]),
+    );
+    this.state = {
+      ...this.state,
+      meta: {
+        ...this.state.meta,
+        prologue: {
+          ...this.state.meta.prologue,
+          skippedCutscenes: skipped,
+        },
+      },
+    };
+    this.advancePrologueBeat(nextBeat);
+  }
+
+  public recordP2Examine(itemId: string): void {
+    if (this.state.meta.prologue.p2Examined.includes(itemId)) return;
+    this.state = {
+      ...this.state,
+      meta: {
+        ...this.state.meta,
+        prologue: {
+          ...this.state.meta.prologue,
+          p2Examined: [...this.state.meta.prologue.p2Examined, itemId],
+        },
+      },
+    };
+    audioEngine.playClueChime();
+    worldEventBus.emit('examined', { inspectableId: itemId, locationId: 'werkstatt' });
+    this.emit();
+  }
+
+  public chooseP2Option(choice: 'truth' | 'caution' | 'silence'): void {
+    this.state = {
+      ...this.state,
+      meta: {
+        ...this.state.meta,
+        prologue: {
+          ...this.state.meta.prologue,
+          p2Choice: choice,
+        },
+        conscienceChoices: {
+          ...this.state.meta.conscienceChoices,
+          prolog_p2: choice,
+        },
+      },
+    };
+    this.saveToSlot('autosave', 'Automatischer Spielstand');
+    this.emit();
+  }
+
+  public windTickPrologue(): void {
+    if (this.state.meta.prologue.tickWound) return;
+    let nextState = this.state;
+    const f001 = WORLD_INDEX.factsById['F001'];
+    if (f001 && !nextState.meta.knownFacts['F001']) {
+      nextState = grantFactToState(nextState, f001);
+    }
+    const nextFlags = nextState.run.flags.includes('flag_prolog_tick_aufgezogen')
+      ? nextState.run.flags
+      : [...nextState.run.flags, 'flag_prolog_tick_aufgezogen'];
+    this.state = {
+      ...nextState,
+      run: { ...nextState.run, flags: nextFlags },
+      meta: {
+        ...nextState.meta,
+        prologue: { ...nextState.meta.prologue, tickWound: true },
+        hadProgressThisLoop: true,
+      },
+    };
+    audioEngine.playTickWhistle('kurz');
+    this.addDailyLog('Tick auf dem Bettpfosten aufgezogen – unter dem rechten Flügel steckt ein Zettel.');
+    worldEventBus.emit('examined', { inspectableId: 'prologue_tick_wind', locationId: 'werkstatt' });
+    this.saveToSlot('autosave', 'Automatischer Spielstand');
+    this.emit();
+  }
+
+  public readPrologueNote(): void {
+    if (this.state.meta.prologue.noteRead) return;
+    let nextState = this.state;
+    const f002 = WORLD_INDEX.factsById['F002'];
+    if (f002 && !nextState.meta.knownFacts['F002']) {
+      nextState = grantFactToState(nextState, f002);
+    }
+    const nextFlags = nextState.run.flags.includes('flag_prolog_zettel_gelesen')
+      ? nextState.run.flags
+      : [...nextState.run.flags, 'flag_prolog_zettel_gelesen'];
+    this.state = {
+      ...nextState,
+      run: { ...nextState.run, flags: nextFlags },
+      meta: {
+        ...nextState.meta,
+        prologue: { ...nextState.meta.prologue, noteRead: true },
+        hadProgressThisLoop: true,
+      },
+    };
+    audioEngine.playClueChime();
+    this.addDailyLog('Zettel gelesen: „Um Punkt 18:00 Uhr stürzt Meridian. Finde die Ursache. Vergiss nicht wieder.“');
+    worldEventBus.emit('examined', { inspectableId: 'prologue_note_read', locationId: 'werkstatt' });
+    this.saveToSlot('autosave', 'Automatischer Spielstand');
+    this.emit();
+  }
+
+  public completePrologueAtDoor(selectedMode?: GuidanceMode): void {
+    if (selectedMode) {
+      this.setGuidanceMode(selectedMode);
+    }
+    const nextFlags = this.state.run.flags.includes('flag_prolog_tuer_geoeffnet')
+      ? this.state.run.flags
+      : [...this.state.run.flags, 'flag_prolog_tuer_geoeffnet'];
+    this.state = {
+      ...this.state,
+      run: {
+        ...this.state.run,
+        currentDistrictId: 'zahnradgassen',
+        currentLocationId: 'zahnradplatz',
+        flags: nextFlags,
+      },
+      meta: {
+        ...this.state.meta,
+        prologue: {
+          ...this.state.meta.prologue,
+          completed: true,
+          currentBeat: 'done',
+          tickWound: true,
+          noteRead: true,
+        },
+      },
+    };
+    worldEventBus.emit('enteredPlace', { districtId: 'zahnradgassen', locationId: 'zahnradplatz' });
+    this.recordCurrentLocationObservations();
+    this.addDailyLog('Die Ateliertür öffnet sich auf den Marktplatz der Räder.');
+    this.maybeTriggerMorningSuggestion();
+    this.saveToSlot('autosave', 'Kontrollpunkt: Erster Schritt in die Stadt');
+    this.emit();
+  }
+
+  public dismissRecapModal(): void {
+    this.state = {
+      ...this.state,
+      meta: {
+        ...this.state.meta,
+        prologue: {
+          ...this.state.meta.prologue,
+          recapShownForLoop: this.state.meta.loopCount,
+        },
+      },
+    };
+    this.activeModal = null;
+    this.saveToSlot('autosave', 'Automatischer Spielstand');
+    this.emit();
+  }
+
+  public getRecapCards(): Array<{ category: string; title: string; detail: string }> {
+    const knownEntries = Object.keys(this.state.meta.knownFacts);
+    const anchoredCount = Object.values(this.state.meta.knownFacts).filter((k) => k.anchored).length;
+    const derived = this.getDerivedQuests();
+    const solvedQuests = derived.filter((d) => d.status === 'solved' && d.quest.type !== 'ending');
+    const latestSolved = solvedQuests.slice(-2).map((q) => q.quest.title);
+    const activeLead = derived.find(
+      (d) => (d.status === 'open' || d.status === 'faded') && d.quest.type !== 'ending',
+    );
+    const trustedCount = WORLD_BUNDLE.npcs.filter(
+      (n) => (this.state.meta.npcTrust[n.id] ?? 0) >= n.trustThresholds.friendly,
+    ).length;
+
+    const latestFactTitles = knownEntries
+      .slice(-3)
+      .map((fId) => WORLD_INDEX.factsById[fId]?.title)
+      .filter(Boolean);
+
+    return [
+      {
+        category: `Schleife ${this.state.meta.loopCount}`,
+        title: 'Was du bereits sicher weißt',
+        detail:
+          latestFactTitles.length > 0
+            ? `${knownEntries.length} Erkenntnisse gesichert (${anchoredCount} dauerhaft verankert), darunter: ${latestFactTitles.join(' · ')}.`
+            : 'Du stehst noch ganz am Anfang deiner Aufzeichnungen in Meridian.',
+      },
+      {
+        category: 'Geklärte Fragen',
+        title:
+          latestSolved.length > 0
+            ? `${solvedQuests.length} Fragen beantwortet`
+            : 'Erste Fäden in der Hand',
+        detail:
+          latestSolved.length > 0
+            ? `Zuletzt geklärt: ${latestSolved.join(' · ')}. Vertraute Stimmen in der Stadt: ${trustedCount}.`
+            : 'Tick und dein Notizbuch halten deine ersten Spuren fest, sobald du die Gassen betrittst.',
+      },
+      {
+        category: 'Nächster Faden',
+        title: activeLead ? activeLead.quest.title : 'Die Stadt beobachten',
+        detail: activeLead
+          ? activeLead.quest.summary
+          : 'Sprich auf den Plätzen von Meridian mit den Menschen und prüfe deinen Gedankenpalast.',
+      },
+    ];
+  }
+
   private maybeTriggerMorningSuggestion(): void {
     if (
       !this.state.meta.hasStarted ||
@@ -1581,6 +2045,10 @@ class GameStore {
     }
     this.state = {
       ...this.state,
+      run: {
+        ...this.state.run,
+        decidedToday: Array.from(new Set([...this.state.run.decidedToday, 'qm01_passagiere'])),
+      },
       meta: {
         ...this.state.meta,
         cutterPassengers: next,
@@ -1656,6 +2124,8 @@ class GameStore {
         morningSuggestionShownToday: false,
         remindedPlanItemIds: [],
         pendingWalkTarget: null,
+        factsGainedCount: 0,
+        trustGainedCount: 0,
       },
       meta: {
         ...decayed.nextState.meta,
@@ -1724,12 +2194,14 @@ class GameStore {
   }
 
   public updateSettings(partial: Partial<GameSettings>): void {
+    const nextSettings = {
+      ...this.state.settings,
+      ...partial,
+    };
+    saveStandaloneSettings(nextSettings);
     this.state = {
       ...this.state,
-      settings: {
-        ...this.state.settings,
-        ...partial,
-      },
+      settings: nextSettings,
     };
     this.emit();
   }
@@ -1747,7 +2219,13 @@ class GameStore {
     const loaded = loadGameFromSlot(slotId, createInitialGameState());
     if (!loaded) return false;
     audioEngine.unlockAndStart();
-    this.state = loaded;
+    this.state = {
+      ...loaded,
+      meta: {
+        ...loaded.meta,
+        hasStarted: true,
+      },
+    };
     this.activeModal = null;
     this.activeDialog = null;
     this.catastrophePending = false;
@@ -1771,7 +2249,14 @@ class GameStore {
       );
       return false;
     }
-    this.state = imported;
+    audioEngine.unlockAndStart();
+    this.state = {
+      ...imported,
+      meta: {
+        ...imported.meta,
+        hasStarted: true,
+      },
+    };
     this.activeModal = null;
     this.activeDialog = null;
     this.activeTickHint = null;

@@ -414,17 +414,34 @@
           "choices": [
             {
               "id": "f_aw_probe",
-              "text": "Geben Sie mir eine kleine Phiole davon für den Abend.",
+              "text": "Geben Sie mir eine kleine Phiole davon für den Abend – ich bleibe einen Moment bei Ihnen, bis Sie ruhiger atmen.",
               "condition": { "requiresFacts": ["F004"] },
               "effects": {
                 "anchorFacts": ["F004"],
-                "deltaTrust": { "fenn": 1 }
+                "deltaTrust": { "fenn": 1 },
+                "setFlags": ["flag_qm05_fenn_beistand"],
+                "journalNote": "Doktor Fenn zwischen seinen Fläschchen beigestanden und eine Phiole Ankerwasser erhalten."
+              },
+              "nextNodeId": null
+            },
+            {
+              "id": "f_aw_beistand",
+              "text": "Nehmen Sie sich fünf ruhige Minuten, Doktor. Sie tragen diese Träume heute nicht allein.",
+              "effects": {
+                "deltaTrust": { "fenn": 1 },
+                "advanceMinutes": 5,
+                "setFlags": ["flag_qm05_fenn_beistand"],
+                "journalNote": "Doktor Fenn Zeit geschenkt, bevor der Nachmittag in der Apotheke drängt."
               },
               "nextNodeId": null
             },
             {
               "id": "f_aw_end",
-              "text": "Das Rezept bewahre ich gut im Gedächtnis.",
+              "text": "Meine Zeit drängt heute zu sehr, Doktor. Schließen Sie die Tür ab, wenn um vier die Ratsherren klopfen.",
+              "effects": {
+                "setFlags": ["flag_qm05_fenn_eilig"],
+                "journalNote": "Doktor Fenn aus Zeitnot allein in seiner Apotheke zurückgelassen."
+              },
               "nextNodeId": null
             }
           ]
@@ -597,10 +614,41 @@
           "text": "Senken Sie die Stimme! Vesper selbst versicherte mir, bis sechs Uhr halte jede Kette. Wenn Sie fallen, fallen wir beide – also wagen Sie keinen Skandal vor dem Ball.",
           "choices": [
             {
+              "id": "s_br_schonen",
+              "text": "Ich trage Ihren Namen nicht auf die Straßen, Gräfin – öffnen Sie dafür still die Kassen für das Siebte Glied.",
+              "effects": {
+                "setFlags": ["flag_qm03_seraphine_geschont"],
+                "deltaTrust": { "seraphine": 2 },
+                "journalNote": "Gräfin Seraphine öffentlich geschont; sie gewährt im Stillen Rückhalt."
+              },
+              "nextNodeId": "seraphine_geschont"
+            },
+            {
               "id": "s_br_end",
-              "text": "Ich decke die Wahrheit nicht mit Samt zu.",
-              "nextNodeId": null
+              "text": "Zeichnen Sie sofort meinen Hafenbefehl gegen, oder noch vor dem Geläut erfährt das Viertel von Ihren Schulden.",
+              "effects": {
+                "setFlags": ["flag_qm03_seraphine_erpresst"],
+                "deltaTrust": { "seraphine": -1 },
+                "journalNote": "Gräfin Seraphine mit ihren verpfändeten Krediten unter Druck gesetzt."
+              },
+              "nextNodeId": "seraphine_erpresst"
             }
+          ]
+        },
+        "seraphine_geschont": {
+          "id": "seraphine_geschont",
+          "speakerId": "seraphine",
+          "text": "Sie besitzen mehr Größe als dieser ganze Rat, {name}. Nehmen Sie mein Gegensiegel für die Kais – solange Meridian steht, wird mein Haus Ihre Arbeit nie wieder kürzen.",
+          "choices": [
+            { "id": "s_gs_end", "text": "Handeln Sie ab heute nach diesem Wort, Gräfin.", "nextNodeId": null }
+          ]
+        },
+        "seraphine_erpresst": {
+          "id": "seraphine_erpresst",
+          "speakerId": "seraphine",
+          "text": "Sie kaltherzige Uhrmacherin… Hier ist Ihre Unterschrift. Aber glauben Sie nicht, dass man unter Zwang Treue kauft.",
+          "choices": [
+            { "id": "s_ep_end", "text": "Hauptsache, das Eisen zählt am Ende mehr als Ihr Wappen.", "nextNodeId": null }
           ]
         },
         "seraphine_ahnung": {

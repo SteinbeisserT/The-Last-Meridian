@@ -87,7 +87,8 @@ export function createGearGeometry(
 
 /**
  * Builds the colossal double-sided Sky Chronarch at (0, 430, 0) from layout.json.
- * Features radius 150m, 190m swinging pendulum with 14m golden bob, and suspension chain to Y=900.
+ * Features radius 150m double-sided dials, outer gear ring, and suspension chain to Y=900
+ * (without any pendulum inside the Chronarch; the city pendulum swings on the central Pendelturm).
  */
 export function createSkyChronarch(
   cfg: WorldLayoutConfig['chronarch'],
@@ -203,17 +204,9 @@ export function createSkyChronarch(
 
   group.add(frontHands, backHands);
 
-  // Pendulum hanging from center (length 190m, bob radius 14m)
+  // Pendulum kept off the Sky Chronarch so the celestial dial remains unobstructed;
+  // an empty pivot group preserves the ChronarchRig interface.
   const pendulumPivot = new THREE.Group();
-  pendulumPivot.position.set(0, 0, -10);
-  const rod = new THREE.Mesh(
-    track(new THREE.CylinderGeometry(1.6, 1.6, cfg.pendulumLength, 10)),
-    brassMat,
-  );
-  rod.position.y = -cfg.pendulumLength / 2;
-  const bob = new THREE.Mesh(track(new THREE.SphereGeometry(cfg.bobRadius, 24, 18)), brassMat);
-  bob.position.y = -cfg.pendulumLength;
-  pendulumPivot.add(rod, bob);
   group.add(pendulumPivot);
 
   // Suspension chain rising from top of Chronarch up into upper sky (Y ≈ 900)
@@ -232,8 +225,6 @@ export function createSkyChronarch(
   );
   chainRod.position.y = cfg.radius + chainHeight / 2;
   group.add(chainRod);
-
-  const omega = (Math.PI * 2) / cfg.pendulumPeriodSec;
 
   const update = (
     minutesOfDay: number,
@@ -260,8 +251,6 @@ export function createSkyChronarch(
 
     if (!reduceMotion) {
       outerGear.rotation.z = elapsedSec * (0.035 + dread * 0.07);
-      pendulumPivot.rotation.z =
-        Math.sin(elapsedSec * omega * (1 + dread * 0.25)) * cfg.pendulumMaxAngleRad;
     }
 
     sunMat.color.setHex(dread > 0.35 ? 0xe06443 : 0xf4cf7c);
@@ -441,12 +430,14 @@ export function createPendelturm(
     }
   }
 
-  // Internal/balcony swinging tower pendulum visible at Y=95
+  // Internal/balcony swinging tower pendulum visible at Y=90..110 on the Pendelturm
   const towerPendulum = new THREE.Group();
   towerPendulum.position.set(0, 110, 0);
+  const tRod = new THREE.Mesh(track(new THREE.CylinderGeometry(0.42, 0.42, 20, 8)), brassMat);
+  tRod.position.set(0, -10, tower.shaftRadius + 2.5);
   const tBob = new THREE.Mesh(track(new THREE.SphereGeometry(4.5, 16, 12)), brassMat);
   tBob.position.set(0, -20, tower.shaftRadius + 2.5);
-  towerPendulum.add(tBob);
+  towerPendulum.add(tRod, tBob);
   group.add(towerPendulum);
 
   // 5. Cone Roof (radius 36, height 24 at Y=+134)
@@ -598,7 +589,14 @@ export function createKeelAndBuoyancy(
     brassMat,
   );
   kkFrame.position.set(kielkammer.x, kielkammer.yMax, kielkammer.z);
-  group.add(kkBox, kkFrame);
+  const kkCatwalk = new THREE.Mesh(
+    track(new THREE.BoxGeometry(kielkammer.width * 0.72, 0.55, kielkammer.depth * 0.68)),
+    ironMat,
+  );
+  kkCatwalk.position.set(kielkammer.x, -44.28, kielkammer.z);
+  const kkCrate = new THREE.Mesh(track(new THREE.BoxGeometry(1.5, 0.75, 1.3)), brassMat);
+  kkCrate.position.set(122, -43.62, 92);
+  group.add(kkBox, kkFrame, kkCatwalk, kkCrate);
 
   // 6 Buoyancy Floats (radius 30, vertically squashed 70%, orbit radius 95, Y = -62)
   const floatSphereGeo = track(new THREE.SphereGeometry(keel.buoyancyRadius, 24, 18));

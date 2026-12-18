@@ -145,3 +145,83 @@ export function importSaveJson(jsonText: string, fallbackState: GameState): Game
     return null;
   }
 }
+
+export interface AutosaveInspection {
+  exists: boolean;
+  valid: boolean;
+  corrupted: boolean;
+  state: GameState | null;
+  meta: SaveSlotMeta | null;
+}
+
+export function inspectAutosave(
+  fallbackState: GameState,
+  storage: StorageLike | null = getDefaultStorage(),
+): AutosaveInspection {
+  if (!storage) {
+    return { exists: false, valid: false, corrupted: false, state: null, meta: null };
+  }
+  const slotMeta = listSaveSlots(storage).find((s) => s.slotId === 'autosave') ?? null;
+  const rawText = storage.getItem(`${STORAGE_PREFIX}autosave`);
+  if (!rawText) {
+    if (slotMeta) {
+      return { exists: true, valid: false, corrupted: true, state: null, meta: slotMeta };
+    }
+    return { exists: false, valid: false, corrupted: false, state: null, meta: null };
+  }
+  try {
+    const parsed = JSON.parse(rawText) as unknown;
+    const migrated = migrateSavePayload(parsed, fallbackState);
+    if (!migrated) {
+      return { exists: true, valid: false, corrupted: true, state: null, meta: slotMeta };
+    }
+    if (!migrated.meta.hasStarted) {
+      return { exists: false, valid: false, corrupted: false, state: null, meta: slotMeta };
+    }
+    return { exists: true, valid: true, corrupted: false, state: migrated, meta: slotMeta };
+  } catch {
+    return { exists: true, valid: false, corrupted: true, state: null, meta: slotMeta };
+  }
+}
+
+export function listValidBackupSlots(
+  fallbackState: GameState,
+  storage: StorageLike | null = getDefaultStorage(),
+): SaveSlotMeta[] {
+  if (!storage) return [];
+  return listSaveSlots(storage).filter((slot) => {
+    if (slot.slotId === 'autosave') return false;
+    const loaded = loadGameFromSlot(slot.slotId, fallbackState, storage);
+    return Boolean(loaded && loaded.meta.hasStarted);
+  });
+}
+
+const STANDALONE_SETTINGS_KEY = 'meridian_settings_v1';
+
+export function saveStandaloneSettings(
+  settings: GameState['settings'],
+  storage: StorageLike | null = getDefaultStorage(),
+): void {
+  if (!storage) return;
+  try {
+    storage.setItem(STANDALONE_SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // ignore storage quota failures for preferences
+  }
+}
+
+export function loadStandaloneSettings(
+  fallback: GameState['settings'],
+  storage: StorageLike | null = getDefaultStorage(),
+): GameState['settings'] {
+  if (!storage) return fallback;
+  try {
+    const raw = storage.getItem(STANDALONE_SETTINGS_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<GameState['settings']>;
+    if (!parsed || typeof parsed !== 'object') return fallback;
+    return { ...fallback, ...parsed };
+  } catch {
+    return fallback;
+  }
+}

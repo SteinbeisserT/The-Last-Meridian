@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import { gameStore } from './core/store';
+import { CUTSCENE_SCRIPTS } from './data/cutscenes';
 import { MeridianCanvas, type MeridianCanvasHandle } from './render/MeridianCanvas';
 import { audioEngine } from './systems/audioEngine';
 import { fullscreenManager, type FullscreenState } from './systems/fullscreen';
+import { CreditsModal } from './ui/CreditsModal';
 import { DebugOverlay } from './ui/DebugOverlay';
 import { DialogOverlay } from './ui/DialogOverlay';
 import { EndingModal } from './ui/EndingModal';
+import { EndingsGalleryModal } from './ui/EndingsGalleryModal';
 import { HudBar } from './ui/HudBar';
 import { JournalModal } from './ui/journal/JournalModal';
 import { LocationPanel } from './ui/LocationPanel';
@@ -13,6 +16,9 @@ import { LoopResetModal } from './ui/LoopResetModal';
 import { MapModal } from './ui/MapModal';
 import { MindPalaceModal } from './ui/MindPalaceModal';
 import { Minimap } from './ui/Minimap';
+import { PauseWatchModal } from './ui/PauseWatchModal';
+import { PrologueOverlay } from './ui/PrologueOverlay';
+import { RecapModal } from './ui/RecapModal';
 import { SaveLoadModal } from './ui/SaveLoadModal';
 import { SettingsModal } from './ui/SettingsModal';
 import { TickHintWidget } from './ui/TickHintWidget';
@@ -44,21 +50,31 @@ export default function App() {
       }
 
       const state = gameStore.getState();
-      if (!state.meta.hasStarted) return;
 
       if (e.key === 'Escape') {
+        if (!state.meta.hasStarted) {
+          if (gameStore.getActiveModal()) {
+            gameStore.setModal(null);
+          }
+          return;
+        }
         if (gameStore.getActiveDialog()) {
           gameStore.closeDialog();
+        } else if (gameStore.getActiveModal() === 'pause_watch') {
+          gameStore.closePauseWatch();
         } else if (gameStore.getActiveModal()) {
           gameStore.setModal(null);
         } else if (gameStore.getActiveTickHint()) {
           gameStore.dismissTickHint();
         } else if (fullscreenManager.getState().isZenMode) {
           fullscreenManager.exitZen();
+        } else {
+          gameStore.openPauseWatch();
         }
         return;
       }
 
+      if (!state.meta.hasStarted) return;
       if (gameStore.getActiveDialog()) return;
 
       switch (e.key.toLowerCase()) {
@@ -111,33 +127,63 @@ export default function App() {
   const nearbyFocus = gameStore.getNearbyFocus();
   const trackedNpcId = gameStore.getTrackedNpcId();
   const activeTickHint = gameStore.getActiveTickHint();
+  const inPrologueCutscene =
+    state.meta.hasStarted &&
+    !state.meta.prologue.completed &&
+    state.meta.prologue.currentBeat !== 'P4' &&
+    state.meta.prologue.currentBeat !== 'done';
+
+  useEffect(() => {
+    if (!canvasHandle) return;
+    if (catastrophePending) {
+      const catStep = CUTSCENE_SCRIPTS.catastrophe_1800.steps[0];
+      canvasHandle.setCutsceneOverride({
+        cameraPos: catStep.cameraPos ?? [-40, 48, 88],
+        cameraLookAt: catStep.cameraLookAt ?? [0, 320, 0],
+        orbitYawOffset: 0,
+        atmospherePreset: 'whiteout',
+        allowFreeLook: false,
+      });
+    } else if (!inPrologueCutscene) {
+      canvasHandle.setCutsceneOverride(null);
+    }
+  }, [catastrophePending, inPrologueCutscene, canvasHandle]);
 
   return (
     <div class="relative min-h-dvh w-full overflow-x-hidden">
       <MeridianCanvas onReady={setCanvasHandle} />
+      <ToastStack toasts={toasts} />
 
       {!state.meta.hasStarted ? (
-        <TitleScreen />
+        <TitleScreen state={state} fullscreen={fsState} />
       ) : (
         <>
-          {!fsState.isZenMode ? (
-            <HudBar state={state} activeModal={activeModal} fullscreen={fsState} />
-          ) : (
-            <button
-              type="button"
-              onClick={() => fullscreenManager.exitZen()}
-              style={{
-                top: 'max(0.75rem, var(--safe-top))',
-                right: 'max(0.75rem, var(--safe-right))',
-              }}
-              class="fixed z-30 min-h-[44px] rounded-lg border border-[var(--border-brass)] bg-[#0d0f14]/90 px-3.5 py-2 text-xs font-medium text-[#f2d388] shadow-lg hover:bg-[#181d28]"
-            >
-              Vollbild beenden
-            </button>
-          )}
+          {!inPrologueCutscene &&
+            (!fsState.isZenMode ? (
+              <HudBar state={state} activeModal={activeModal} fullscreen={fsState} />
+            ) : (
+              <button
+                type="button"
+                onClick={() => fullscreenManager.exitZen()}
+                style={{
+                  top: 'max(0.75rem, var(--safe-top))',
+                  right: 'max(0.75rem, var(--safe-right))',
+                }}
+                class="fixed z-30 min-h-[44px] rounded-lg border border-[var(--border-brass)] bg-[#0d0f14]/90 px-3.5 py-2 text-xs font-medium text-[#f2d388] shadow-lg hover:bg-[#181d28]"
+              >
+                Vollbild beenden
+              </button>
+            ))}
 
-          <ToastStack toasts={toasts} />
           <DebugOverlay />
+
+          {!state.meta.prologue.completed && (
+            <PrologueOverlay
+              state={state}
+              canvasHandle={canvasHandle}
+              hasActiveModal={activeModal !== null || activeDialog !== null}
+            />
+          )}
 
           {catastrophePending && (
             <div
@@ -156,30 +202,40 @@ export default function App() {
             </div>
           )}
 
-          {!activeModal && !activeDialog && !catastrophePending && (
-            <>
-              <Minimap state={state} canvasHandle={canvasHandle} isZenMode={fsState.isZenMode} />
-              <LocationPanel
-                state={state}
-                nearbyFocus={nearbyFocus}
-                trackedNpcId={trackedNpcId}
-                canvasHandle={canvasHandle}
-                isTouchEnvironment={fsState.isTouchEnvironment}
-              />
-              <TickHintWidget state={state} activeHint={activeTickHint} />
-            </>
-          )}
+          {!inPrologueCutscene &&
+            state.meta.prologue.completed &&
+            !activeModal &&
+            !activeDialog &&
+            !catastrophePending && (
+              <>
+                <Minimap state={state} canvasHandle={canvasHandle} isZenMode={fsState.isZenMode} />
+                <LocationPanel
+                  state={state}
+                  nearbyFocus={nearbyFocus}
+                  trackedNpcId={trackedNpcId}
+                  canvasHandle={canvasHandle}
+                  isTouchEnvironment={fsState.isTouchEnvironment}
+                />
+                <TickHintWidget state={state} activeHint={activeTickHint} />
+              </>
+            )}
 
           {activeDialog && <DialogOverlay session={activeDialog} state={state} />}
           {activeModal === 'mind_palace' && <MindPalaceModal state={state} />}
           {activeModal === 'map' && <MapModal state={state} canvasHandle={canvasHandle} />}
           {activeModal === 'journal' && <JournalModal state={state} />}
-          {activeModal === 'saves' && <SaveLoadModal />}
-          {activeModal === 'settings' && <SettingsModal state={state} />}
+          {activeModal === 'recap' && <RecapModal state={state} />}
+          {activeModal === 'pause_watch' && <PauseWatchModal state={state} />}
           {activeModal === 'loop_reset' && <LoopResetModal state={state} />}
           {activeModal === 'ending' && <EndingModal state={state} />}
         </>
       )}
+
+      {/* Modals shared between Main Menu Zifferblatt and Gameplay */}
+      {activeModal === 'saves' && <SaveLoadModal />}
+      {activeModal === 'settings' && <SettingsModal state={state} />}
+      {activeModal === 'endings_gallery' && <EndingsGalleryModal state={state} />}
+      {activeModal === 'credits' && <CreditsModal />}
     </div>
   );
 }

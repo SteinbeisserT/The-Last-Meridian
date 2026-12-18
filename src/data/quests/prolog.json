@@ -10,7 +10,8 @@
       "locationId": "werkstatt",
       "appearsWhen": {},
       "solvedWhen": {
-        "facts": ["F001", "F002"]
+        "facts": ["F001", "F002"],
+        "flags": ["flag_prolog_tick_aufgezogen", "flag_prolog_zettel_gelesen"]
       },
       "objectives": [
         {

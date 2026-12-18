@@ -1,0 +1,133 @@
+export interface ChalkClockMark {
+  id: string;
+  hour: number;
+  districtId: string;
+  locationId: string;
+  deckY: number;
+  pos: [number, number];
+  label: string;
+  note: string;
+}
+
+export const CHALK_CLOCK_MARKS: ChalkClockMark[] = [
+  {
+    id: 'kreide_01',
+    hour: 1,
+    districtId: 'zahnradgassen',
+    locationId: 'werkstatt',
+    deckY: 0,
+    pos: [-61, 69],
+    label: 'Kreide-Uhr I (Atelier-Mauer)',
+    note: 'Ein schmaler Strich zeigt auf eins – darunter eingeritzt: „Prüfe den Kassenstrich zuerst.“',
+  },
+  {
+    id: 'kreide_02',
+    hour: 2,
+    districtId: 'zahnradgassen',
+    locationId: 'zahnradplatz',
+    deckY: 0,
+    pos: [-103, 88],
+    label: 'Kreide-Uhr II (Brunnensockel)',
+    note: 'Die Zahl zwei im Kalkstaub: „09:40 – Zinn klingt dumpfer als Eisen.“',
+  },
+  {
+    id: 'kreide_03',
+    hour: 3,
+    districtId: 'zahnradgassen',
+    locationId: 'giesserei',
+    deckY: 0,
+    pos: [-131, 99],
+    label: 'Kreide-Uhr III (Schmiedetor)',
+    note: 'Ziffer drei neben dem Blasebalg: „Kein Tiegel trägt zwölf Schichten allein.“',
+  },
+  {
+    id: 'kreide_04',
+    hour: 4,
+    districtId: 'glasviertel',
+    locationId: 'glashalle',
+    deckY: 14,
+    pos: [-66, -54],
+    label: 'Kreide-Uhr IV (Rathauspfeiler)',
+    note: 'Ziffer vier am Marmor: „Der Stempel wartet auf die stille Seite der Straße.“',
+  },
+  {
+    id: 'kreide_05',
+    hour: 5,
+    districtId: 'glasviertel',
+    locationId: 'salon_vermilion',
+    deckY: 14,
+    pos: [-86, -88],
+    label: 'Kreide-Uhr V (Palais-Treppe)',
+    note: 'Ziffer fünf hinter dem Kandelaber: „Aurel zählt Löffel, während Spindeln reißen.“',
+  },
+  {
+    id: 'kreide_06',
+    hour: 6,
+    districtId: 'glasviertel',
+    locationId: 'maskenladen',
+    deckY: 14,
+    pos: [-132, -62],
+    label: 'Kreide-Uhr VI (Maskensims)',
+    note: 'Ziffer sechs in weißer Kreide: „Dritter Takt öffnet das Dritte Gesicht.“',
+  },
+  {
+    id: 'kreide_07',
+    hour: 7,
+    districtId: 'observatorium',
+    locationId: 'kuppel',
+    deckY: 30,
+    pos: [85, -83],
+    label: 'Kreide-Uhr VII (Kuppel-Pfeiler)',
+    note: 'Ziffer sieben neben dem Fernrohr: „Siebtes Glied, siebter Schlag – kein Zufall.“',
+  },
+  {
+    id: 'kreide_08',
+    hour: 8,
+    districtId: 'observatorium',
+    locationId: 'archiv_turm',
+    deckY: 30,
+    pos: [130, -64],
+    label: 'Kreide-Uhr VIII (Archiv-Stufe)',
+    note: 'Ziffer acht im Kreidekreis: „Die Zahl der Tage steht hinter dem Stein von 211.“',
+  },
+  {
+    id: 'kreide_09',
+    hour: 9,
+    districtId: 'tiefenkais',
+    locationId: 'nebeldock',
+    deckY: -8,
+    pos: [120, 108],
+    label: 'Kreide-Uhr IX (Kai-Poller)',
+    note: 'Ziffer neun am feuchten Poller: „Unter Kai 3 hängt die Erinnerung noch am Bolzen.“',
+  },
+  {
+    id: 'kreide_10',
+    hour: 10,
+    districtId: 'tiefenkais',
+    locationId: 'untergrund_taverne',
+    deckY: -8,
+    pos: [84, 96],
+    label: 'Kreide-Uhr X (Tavernenbalken)',
+    note: 'Ziffer zehn unter dem Fensterbrett: „Vergessen wird hier in Glas und Münze bezahlt.“',
+  },
+  {
+    id: 'kreide_11',
+    hour: 11,
+    districtId: 'uhrwerk',
+    locationId: 'vorhalle_uhrwerk',
+    deckY: 14,
+    pos: [-8, 34],
+    label: 'Kreide-Uhr XI (Zeitratssaal)',
+    note: 'Ziffer elf am Sockel des Aufzugs: „Nicht nach unten schauen, bevor das Lied stimmt.“',
+  },
+  {
+    id: 'kreide_12',
+    hour: 12,
+    districtId: 'uhrwerk',
+    locationId: 'herz_chronarch',
+    deckY: 65,
+    pos: [5, 19],
+    label: 'Kreide-Uhr XII (Herzkammer-Bogen)',
+    note: 'Ziffer zwölf – rund geschlossen: „Du hast diese zwölf Stunden schon so oft gezeichnet. Diesmal halten wir sie.“',
+  },
+];

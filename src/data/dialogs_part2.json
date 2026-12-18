@@ -273,8 +273,23 @@
           "text": "Der Stempel des Hauses Dray ist gültige Währung. Hier – dies ist keine von Vespers gefälschten Köder-Phiolen, sondern deine echte verpfändete Minute: Siebzehn Uhr neunundfünfzig am Tag Null. Ihr beide habt die Herzfeder gemeinsam geschraubt.",
           "choices": [
             {
+              "id": "pl_ep_verzeihen",
+              "text": "Gib den Leuten aus den Zahnradgassen still ihre übrigen Phiolen zurück, Mordecai – dann bleibt diese Tür zwischen uns zu.",
+              "effects": {
+                "setFlags": ["flag_qm02_pell_verziehen"],
+                "deltaTrust": { "pell": 1 },
+                "journalNote": "Mordecai Pell verziehen unter der Bedingung, die fremden Erinnerungen still zurückzugeben."
+              },
+              "nextNodeId": null
+            },
+            {
               "id": "pl_ep_end",
-              "text": "Das ist mehr wert als jedes Gold der Gräfin.",
+              "text": "Du hast fremden Schmerz als Pfand verkauft und Köder geduldet. Noch vor sechs Uhr lege ich deine Regale vor dem Kai offen.",
+              "effects": {
+                "setFlags": ["flag_qm02_pell_entlarvt"],
+                "deltaTrust": { "pell": -1 },
+                "journalNote": "Mordecai Pells Geschäft mit gestohlenen Erinnerungen offen angeprangert."
+              },
               "nextNodeId": null
             }
           ]
@@ -402,9 +417,22 @@
               "text": "Ich klage dich nicht an, Fenwick. Warum verlangte Anselm Vesper deine täglichen Abschriften um zwölf Uhr?",
               "effects": {
                 "grantFacts": ["F072", "F090"],
-                "deltaTrust": { "fenwick": 2 }
+                "deltaTrust": { "fenwick": 2 },
+                "setFlags": ["flag_qm04_fenwick_verziehen"],
+                "journalNote": "Fenwick Aldous mit Ruhe begegnet; sein Vertrauen öffnete das Nebenarchiv O03."
               },
               "nextNodeId": "fenwick_vertrauen"
+            },
+            {
+              "id": "fw_streng",
+              "text": "Ausrede oder nicht, Fenwick: Wer ohne Prüfung Zahlen an den Vorsitzenden weitergibt, trägt Mitschuld am Zittern der Stadt.",
+              "effects": {
+                "grantFacts": ["F072", "F090"],
+                "deltaTrust": { "fenwick": -1 },
+                "setFlags": ["flag_qm04_fenwick_streng"],
+                "journalNote": "Fenwick Aldous hart zur Rede gestellt und seinen Archivschlüssel eingefordert."
+              },
+              "nextNodeId": "fenwick_streng_antwort"
             },
             {
               "id": "fw_ahnung_call",
@@ -427,6 +455,18 @@
             {
               "id": "fw_v_end",
               "text": "Du hast heute Mut bewiesen, Fenwick. Danke.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "fenwick_streng_antwort": {
+          "id": "fenwick_streng_antwort",
+          "speakerId": "fenwick",
+          "text": "Sie klingen genau wie Professorin Edda, wenn sie eine falsche Spalte findet… Hier liegt der Messingschlüssel zum Nebenarchiv O03. Nehmen Sie ihn meinetwegen – aber halten Sie mich künftig aus Ihren Verhören heraus.",
+          "choices": [
+            {
+              "id": "fw_sa_end",
+              "text": "Der Schlüssel liegt jetzt bei mir, Fenwick.",
               "nextNodeId": null
             }
           ]
@@ -924,6 +964,18 @@
               "nextNodeId": "fruehere_beides"
             },
             {
+              "id": "fr_kreide_bonus",
+              "text": "Ich habe alle zwölf Kreide-Uhren wiedergefunden, die du an die Steine von Meridian gezeichnet hast.",
+              "condition": { "requiresFlags": ["flag_qg03_kreide_komplett"] },
+              "effects": {
+                "grantFacts": ["F088"],
+                "deltaTrust": { "fruehere": 2 },
+                "setFlags": ["flag_qg03_bonus_archiv"],
+                "journalNote": "Alle zwölf Kreide-Uhren mit der Früheren im Nebenarchiv geteilt."
+              },
+              "nextNodeId": "fruehere_kreide_bonus"
+            },
+            {
               "id": "fr_ahnung_call",
               "text": "Hast du keine Angst gehabt, dich Stück für Stück auszulöschen?",
               "condition": { "minTrust": { "fruehere": 2 } },
@@ -932,6 +984,19 @@
             {
               "id": "fr_bye",
               "text": "Ich danke dir – und mir – für jedes zurückgelassene Wort.",
+              "nextNodeId": null
+            }
+          ]
+        },
+        "fruehere_kreide_bonus": {
+          "id": "fruehere_kreide_bonus",
+          "speakerId": "fruehere",
+          "tickCue": "melodie",
+          "text": "Alle zwölf Marken… Selbst als meine Handschrift auf dem Papier zu zittern begann, hielt der Stein jeden stillen Winkel fest. Im geheimen Fach unter meinen Rollen liegt mein letztes Lob an dich: Du bist weiter gegangen als in fast tausend Tagen davor.",
+          "choices": [
+            {
+              "id": "fr_kb_end",
+              "text": "Keine einzige Kreidelinie war umsonst.",
               "nextNodeId": null
             }
           ]

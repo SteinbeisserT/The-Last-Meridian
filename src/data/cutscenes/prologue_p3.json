@@ -1,0 +1,53 @@
+{
+  "id": "prologue_p3",
+  "title": "Gestern Abend",
+  "skippable": true,
+  "shortVersionDurationSec": 8,
+  "steps": [
+    {
+      "id": "p3_1759_fenster",
+      "durationSec": 9,
+      "cameraPos": [-66, 13.5, 63],
+      "cameraEndPos": [-61.5, 14.5, 58.5],
+      "cameraLookAt": [0, 145, 0],
+      "cameraEndLookAt": [0, 225, 0],
+      "fov": 48,
+      "endFov": 46,
+      "cutOnEnter": true,
+      "titleCard": "Gestern Abend · 17:59 Uhr",
+      "subtitle": "Durch das Dachfenster des Ateliers ragt der Chronarch in das rote Zwielicht. Drehe den Blick – der Zeiger steht kurz vor sechs.",
+      "audioCue": "tick_pulse",
+      "atmospherePreset": "dusk_1759",
+      "lockInput": false
+    },
+    {
+      "id": "p3_175950_stille",
+      "durationSec": 4,
+      "cameraPos": [-61.5, 14.5, 58.5],
+      "cameraEndPos": [-59.5, 15.2, 56.5],
+      "cameraLookAt": [0, 240, 0],
+      "cameraEndLookAt": [0, 340, 0],
+      "fov": 46,
+      "endFov": 42,
+      "subtitle": "17:59:50 Uhr. Jede Straßenlaterne und jeder Herzschlag der Stadt hält den Atem an.",
+      "audioCue": "silence",
+      "atmospherePreset": "dusk_1759",
+      "lockInput": false
+    },
+    {
+      "id": "p3_1800_schlag",
+      "durationSec": 4.2,
+      "cameraPos": [-59.5, 15.2, 56.5],
+      "cameraEndPos": [-56, 18, 52],
+      "cameraLookAt": [0, 415, 0],
+      "cameraEndLookAt": [0, 435, 0],
+      "fov": 42,
+      "endFov": 54,
+      "titleCard": "18:00 Uhr",
+      "subtitle": "Zwölf Schläge. Weißes Licht spült die Konturen fort – und im Rauschen fällt Meridian.",
+      "audioCue": "bell_1800",
+      "atmospherePreset": "whiteout",
+      "lockInput": true
+    }
+  ]
+}

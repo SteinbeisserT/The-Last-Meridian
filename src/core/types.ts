@@ -203,6 +203,8 @@ export interface RunState {
   morningSuggestionShownToday: boolean;
   remindedPlanItemIds: string[];
   pendingWalkTarget: { locationId: string; label?: string; requestedAtMs: number } | null;
+  factsGainedCount?: number;
+  trustGainedCount?: number;
 }
 
 export interface MetaState {
@@ -222,6 +224,8 @@ export interface MetaState {
     loopEnded: number;
     fadedFacts: string[];
     preservedFacts: string[];
+    newFactsCount?: number;
+    trustGainedCount?: number;
   } | null;
   activeEndingId: string | null;
   guidanceMode: GuidanceMode;

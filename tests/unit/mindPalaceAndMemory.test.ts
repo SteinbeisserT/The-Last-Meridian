@@ -49,4 +49,17 @@ describe('Mind Palace & Memory Decay', () => {
     expect(r2.nextState.meta.knownFacts['F004']).toBeDefined();
     expect(r2.nextState.meta.knownFacts['F001']).toBeDefined();
   });
+
+  it('tracks newFactsCount and trustGainedCount in lastResetReport', () => {
+    let state = createInitialGameState();
+    state = grantFactToState(state, WORLD_INDEX.factsById['F004']);
+    state = grantFactToState(state, WORLD_INDEX.factsById['F006']);
+    state.run.trustGainedCount = 3;
+
+    expect(state.run.factsGainedCount).toBe(2);
+    const reset = applyMemoryDecayOnReset(state, WORLD_INDEX.factsById);
+    expect(reset.nextState.meta.lastResetReport?.newFactsCount).toBe(2);
+    expect(reset.nextState.meta.lastResetReport?.trustGainedCount).toBe(3);
+  });
 });
+

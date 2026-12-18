@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   FACT_SOURCE_INDEX,
+  MelodyLenoreSchema,
   SpoilerGuardSchema,
   deriveQuestState,
   getNextSteps,
@@ -9,6 +10,8 @@ import {
   parseTimeToMinutes,
 } from '../src/core/quests';
 import { createInitialGameState, WORLD_INDEX } from '../src/core/store';
+import melodyLenoreRaw from '../src/data/audio/melody_lenore.json';
+import { ALL_CUTSCENE_LIST, CUTSCENE_SCRIPTS } from '../src/data/cutscenes';
 import { QUEST_BUNDLE } from '../src/data/quests';
 import spoilerGuardRaw from '../src/data/spoiler_guard.json';
 import { WORLD_BUNDLE } from '../src/data/world';
@@ -426,7 +429,26 @@ if (
   fail('Fairness-Fehler: getNextSteps liefert um 17:00 Uhr keinen Schritt.');
 }
 
-// 9. Modern slang / tone guard across all story & quest files
+// 9. Cutscene & Melody schema + prologue cutscene spoiler guard check
+MelodyLenoreSchema.parse(melodyLenoreRaw);
+if (ALL_CUTSCENE_LIST.length < 4) {
+  fail(`Erwartet mindestens 4 Cutscene-Skripte, gefunden: ${ALL_CUTSCENE_LIST.length}`);
+}
+for (const csId of ['prologue_p1', 'prologue_p2', 'prologue_p3']) {
+  const cs = CUTSCENE_SCRIPTS[csId];
+  if (!cs) {
+    fail(`Prolog-Cutscene fehlt: ${csId}`);
+    continue;
+  }
+  const csText = `${cs.title} ${cs.steps.map((s) => `${s.titleCard ?? ''} ${s.speaker ?? ''} ${s.subtitle ?? ''}`).join(' ')}`.toLowerCase();
+  for (const forbidden of spoilerGuard.forbiddenInPrologueTerms) {
+    if (csText.includes(forbidden.toLowerCase())) {
+      fail(`Spoiler-Verstoß in Cutscene ${csId}: "${forbidden}"`);
+    }
+  }
+}
+
+// 10. Modern slang / tone guard across all story, cutscene & quest files
 const dataFiles = [
   'src/data/factsAndDeductions.json',
   'src/data/npcs.json',
@@ -436,6 +458,10 @@ const dataFiles = [
   'src/data/dialogs_part2.json',
   'src/data/eavesdropRewards.json',
   'src/data/spoiler_guard.json',
+  'src/data/cutscenes/prologue_p1.json',
+  'src/data/cutscenes/prologue_p2.json',
+  'src/data/cutscenes/prologue_p3.json',
+  'src/data/cutscenes/catastrophe_1800.json',
   'src/data/quests/prolog.json',
   'src/data/quests/main.json',
   'src/data/quests/crises.json',

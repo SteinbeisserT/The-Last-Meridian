@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   exportSaveJson,
   importSaveJson,
+  inspectAutosave,
   listSaveSlots,
+  listValidBackupSlots,
   loadGameFromSlot,
+  loadStandaloneSettings,
   migrateSavePayload,
   saveGameToSlot,
+  saveStandaloneSettings,
   type StorageLike,
 } from '../../src/core/storage';
 import { createInitialGameState } from '../../src/core/store';
@@ -65,4 +69,40 @@ describe('Save Storage & Migrations', () => {
 
     expect(importSaveJson('{invalid-json', fallback)).toBeNull();
   });
+
+  it('detects corrupted autosaves and lists valid backup slots', () => {
+    const storage = createMemoryStorage();
+    const fallback = createInitialGameState();
+
+    // Fresh storage -> not present, not corrupted
+    const fresh = inspectAutosave(fallback, storage);
+    expect(fresh.exists).toBe(false);
+    expect(fresh.corrupted).toBe(false);
+
+    // Save a valid manual backup slot
+    const validState = createInitialGameState({ name: 'Elena', gender: 'female' }, true);
+    validState.meta.loopCount = 5;
+    saveGameToSlot('slot_1', 'Backup 1', validState, 'Glashalle', storage);
+
+    // Write corrupted JSON into autosave key
+    storage.setItem('meridian_save_v1_autosave', '{broken_json');
+    const broken = inspectAutosave(fallback, storage);
+    expect(broken.exists).toBe(true);
+    expect(broken.valid).toBe(false);
+    expect(broken.corrupted).toBe(true);
+
+    const backups = listValidBackupSlots(fallback, storage);
+    expect(backups).toHaveLength(1);
+    expect(backups[0]?.slotId).toBe('slot_1');
+  });
+
+  it('persists standalone settings cleanly across menu sessions', () => {
+    const storage = createMemoryStorage();
+    const defaults = createInitialGameState().settings;
+    saveStandaloneSettings({ ...defaults, muted: true, fontScale: 1.15 }, storage);
+    const loaded = loadStandaloneSettings(defaults, storage);
+    expect(loaded.muted).toBe(true);
+    expect(loaded.fontScale).toBe(1.15);
+  });
 });
+

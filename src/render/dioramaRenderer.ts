@@ -15,13 +15,17 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { NpcAgentManager } from '../actors/npcAgent';
 import { PlayerController } from '../actors/playerController';
-import { gameStore } from '../core/store';
+import type { CutsceneCameraState } from '../core/cutscene';
+import type { DerivedQuestState } from '../core/quests';
+import { gameStore, WORLD_INDEX } from '../core/store';
 import { getDreadLevel } from '../core/time';
 import type { GameSettings } from '../core/types';
 import { InteractionSystem } from '../interaction/interactionSystem';
 import { createSkyChronarch, type ChronarchRig } from '../procgen/architecture';
+import { createMarionette, getMarionetteSpec, type MarionetteRig } from '../procgen/marionette';
 import { createProceduralTextures, type ProceduralTexturePack } from '../procgen/textures';
 import { fullscreenManager } from '../systems/fullscreen';
+import { WorldMarkersSystem } from '../world/markers/worldMarkers';
 import { NavSystem } from '../world/navSystem';
 import { PhysicsWorld } from '../world/physicsWorld';
 import {
@@ -61,11 +65,14 @@ export class DioramaRenderer {
 
   private composer: EffectComposer | null = null;
   private dofEffect: DepthOfFieldEffect | null = null;
+  private dofPass: EffectPass | null = null;
+  private godRaysPass: EffectPass | null = null;
   private appliedQualitySetting: GameSettings['graphicsQuality'] | null = null;
   private activeTier: RenderTier = 'high';
   private adaptiveDownscaled = false;
   private frameTimeSumMs = 0;
   private frameSampleCount = 0;
+  private hasCompiledOnce = false;
 
   private activeDistrictId = '';
   private activeLocationId = '';
@@ -105,6 +112,18 @@ export class DioramaRenderer {
   private readonly _sunDusk = new THREE.Color('#ff7a4d');
   private readonly _desiredCamTarget = new THREE.Vector3();
   private readonly _desiredCamPos = new THREE.Vector3();
+  private cutsceneOverride: CutsceneCameraState | null = null;
+  private lastCutsceneStepId: string | null = null;
+  private readonly p2FlashbackLight: THREE.PointLight;
+  private p2Stage: {
+    group: THREE.Group;
+    vesper: MarionetteRig;
+    lenore: MarionetteRig;
+  } | null = null;
+  private readonly worldMarkers: WorldMarkersSystem;
+  private cachedDerivedQuests: DerivedQuestState[] = [];
+  private lastDerivedRefreshSec = -1;
+  private activeWalkReqMs = 0;
 
   constructor(private readonly container: HTMLElement) {
     const width = Math.max(1, container.clientWidth);
@@ -171,6 +190,11 @@ export class DioramaRenderer {
     this.rimLight.position.set(-48, 36, -54);
     this.scene.add(this.rimLight);
 
+    // Pre-register P2 Kielkammer accent light so toggling intensity causes zero shader recompiles
+    this.p2FlashbackLight = new THREE.PointLight(0xffb85c, 0, 46, 1.3);
+    this.p2FlashbackLight.position.set(125, -37.5, 95);
+    this.scene.add(this.p2FlashbackLight);
+
     // Procedural textures, unified circular Meridian city, and monumental sky Chronarch
     this.textures = createProceduralTextures();
     this.chronarch = createSkyChronarch(WORLD_LAYOUT.chronarch, this.textures);
@@ -178,6 +202,10 @@ export class DioramaRenderer {
 
     this.cityScene = buildCityWorldScene(WORLD_LAYOUT, this.textures);
     this.scene.add(this.cityScene.group);
+
+    this.worldMarkers = new WorldMarkersSystem();
+    this.scene.add(this.worldMarkers.group);
+    this.cachedDerivedQuests = gameStore.getDerivedQuests();
 
     const state = gameStore.getState();
     this.applyGraphicsTier(state.settings.graphicsQuality);
@@ -218,6 +246,8 @@ export class DioramaRenderer {
     this.composer?.dispose();
     this.composer = null;
     this.dofEffect = null;
+    this.dofPass = null;
+    this.godRaysPass = null;
 
     if (this.isSoftwareGl || tier === 'eco') {
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -239,27 +269,29 @@ export class DioramaRenderer {
 
     if (tier === 'high') {
       const godRays = new GodRaysEffect(this.camera, this.chronarch.sunMesh, {
-        resolutionScale: 0.45,
-        density: 0.68,
+        resolutionScale: 0.35,
+        density: 0.65,
         decay: 0.92,
-        weight: 0.22,
-        exposure: 0.42,
-        samples: 36,
+        weight: 0.2,
+        exposure: 0.4,
+        samples: 20,
       });
-      composer.addPass(new EffectPass(this.camera, godRays));
+      this.godRaysPass = new EffectPass(this.camera, godRays);
+      composer.addPass(this.godRaysPass);
 
       this.dofEffect = new DepthOfFieldEffect(this.camera, {
         focusDistance: 15,
         focusRange: 28,
-        bokehScale: 1.25,
-        resolutionScale: 0.5,
+        bokehScale: 1.15,
+        resolutionScale: 0.42,
       });
-      composer.addPass(new EffectPass(this.camera, this.dofEffect));
+      this.dofPass = new EffectPass(this.camera, this.dofEffect);
+      composer.addPass(this.dofPass);
     }
 
     const noise = new NoiseEffect({ blendFunction: BlendFunction.SOFT_LIGHT });
-    noise.blendMode.opacity.value = 0.07;
-    const vignette = new VignetteEffect({ offset: 0.28, darkness: 0.48 });
+    noise.blendMode.opacity.value = 0.06;
+    const vignette = new VignetteEffect({ offset: 0.28, darkness: 0.44 });
     const toneMapping = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
     composer.addPass(new EffectPass(this.camera, noise, vignette, toneMapping));
 
@@ -545,6 +577,57 @@ export class DioramaRenderer {
     this.interaction?.triggerFollow();
   }
 
+  public setCutsceneOverride(override: CutsceneCameraState | null): void {
+    this.cutsceneOverride = override;
+    if (!override) {
+      this.lastCutsceneStepId = null;
+      this.p2FlashbackLight.intensity = 0;
+      if (this.p2Stage) {
+        this.p2Stage.group.visible = false;
+      }
+    }
+  }
+
+  private ensureP2FlashbackStage(): void {
+    if (this.p2Stage) {
+      this.p2Stage.group.visible = true;
+      return;
+    }
+    const group = new THREE.Group();
+    const lenore = createMarionette(
+      getMarionetteSpec('lenore'),
+      this.textures.toonGradient,
+      this.textures.paperGrain,
+      this.textures.contactShadow,
+    );
+    lenore.root.position.set(122, -43.2, 92);
+    lenore.root.rotation.y = 0.45;
+    lenore.setExpression('curious');
+
+    const vesper = createMarionette(
+      getMarionetteSpec('vesper'),
+      this.textures.toonGradient,
+      this.textures.paperGrain,
+      this.textures.contactShadow,
+    );
+    vesper.root.position.set(125.4, -44.0, 95.2);
+    vesper.root.rotation.y = 0.72;
+    vesper.setExpression('stern');
+
+    group.add(lenore.root, vesper.root);
+    this.scene.add(group);
+    this.p2Stage = { group, vesper, lenore };
+  }
+
+  private disposeP2FlashbackStage(): void {
+    this.p2FlashbackLight.intensity = 0;
+    if (!this.p2Stage) return;
+    this.scene.remove(this.p2Stage.group);
+    this.p2Stage.vesper.dispose();
+    this.p2Stage.lenore.dispose();
+    this.p2Stage = null;
+  }
+
   public getPlayerMapPose(): {
     x: number;
     z: number;
@@ -629,6 +712,24 @@ export class DioramaRenderer {
     }
 
     const updatedState = gameStore.getState();
+
+    // Warm up shaders once on hardware WebGL, then pause heavy rendering while opaque TitleScreen or P0 covers the canvas
+    const isOpaqueBlockedScreen =
+      !updatedState.meta.hasStarted ||
+      (!updatedState.meta.prologue.completed && updatedState.meta.prologue.currentBeat === 'P0');
+    if (isOpaqueBlockedScreen && this.hasCompiledOnce) {
+      this.timerId = window.setTimeout(() => {
+        if (!this.disposed && !this.isHiddenPaused) {
+          this.rafId = requestAnimationFrame(this.tick);
+        }
+      }, 140);
+      return;
+    }
+    if (!this.hasCompiledOnce && !this.isSoftwareGl) {
+      this.renderer.compile(this.scene, this.camera);
+    }
+    this.hasCompiledOnce = true;
+
     const targetLayout = getLayoutForDistrict(updatedState.run.currentDistrictId);
     const targetDeckY = getActiveDeckY(targetLayout, updatedState.run.currentLocationId);
 
@@ -670,9 +771,15 @@ export class DioramaRenderer {
       activeDialog !== null ||
       isCatastrophe;
 
-    const dread = getDreadLevel(updatedState.run.minutesOfDay);
+    const effectiveMinutes =
+      this.cutsceneOverride?.atmospherePreset === 'dusk_1759'
+        ? 1075
+        : this.cutsceneOverride?.atmospherePreset === 'whiteout'
+          ? 1080
+          : updatedState.run.minutesOfDay;
+    const dread = getDreadLevel(effectiveMinutes);
     this.updateAtmosphere(
-      updatedState.run.minutesOfDay,
+      effectiveMinutes,
       dread,
       updatedState.meta.loopCount,
       updatedState.settings.reduceMotion,
@@ -683,31 +790,125 @@ export class DioramaRenderer {
       dt,
       dread,
       this._skyColor,
-      isCatastrophe,
+      isCatastrophe || this.cutsceneOverride?.atmospherePreset === 'whiteout',
       updatedState.settings.reduceMotion,
     );
 
-    if (this.player && this.physics && this.npcManager && this.interaction) {
-      this.player.update(
-        dt,
-        this.cameraYaw,
-        this.physics,
-        this.currentLayout,
-        !blocked,
-        isCatastrophe,
-      );
+    const inPrologueCutscene =
+      updatedState.meta.hasStarted &&
+      !updatedState.meta.prologue.completed &&
+      updatedState.meta.prologue.currentBeat !== 'P4' &&
+      updatedState.meta.prologue.currentBeat !== 'done';
 
-      const focusedNpcId = this.interaction.update(updatedState, blocked);
-      this.npcManager.update(
-        dt,
-        this.elapsedSec,
-        updatedState,
-        this.player.position,
-        activeDialog?.npcId ?? null,
-        focusedNpcId,
-        gameStore.getTrackedNpcId(),
-        isCatastrophe,
-      );
+    // Stage Year-211 Kielkammer marionettes only during P2
+    if (
+      inPrologueCutscene &&
+      updatedState.meta.prologue.currentBeat === 'P2' &&
+      this.cutsceneOverride
+    ) {
+      this.ensureP2FlashbackStage();
+      this.p2FlashbackLight.intensity = 4.2;
+      if (this.p2Stage) {
+        const animDt = updatedState.settings.reduceMotion ? 0 : dt;
+        this.p2Stage.lenore.updateAnimation('sit', animDt, 0.2);
+        this.p2Stage.vesper.updateAnimation('talk', animDt, 1.4);
+      }
+    } else {
+      this.p2FlashbackLight.intensity = 0;
+      if (this.p2Stage && !inPrologueCutscene) {
+        this.disposeP2FlashbackStage();
+      } else if (this.p2Stage) {
+        this.p2Stage.group.visible = false;
+      }
+    }
+
+    if (this.player && this.physics && this.npcManager && this.interaction) {
+      if (!this.cutsceneOverride && !inPrologueCutscene) {
+        // Handle live Auto-Walk target requested from Journal / Tick Hints
+        const walkReq = updatedState.run.pendingWalkTarget;
+        if (walkReq && walkReq.requestedAtMs !== this.activeWalkReqMs && !blocked) {
+          this.activeWalkReqMs = walkReq.requestedAtMs;
+          const targetLoc = WORLD_INDEX.locationsById[walkReq.locationId];
+          if (targetLoc) {
+            const destLayout = getLayoutForDistrict(targetLoc.districtId);
+            const destDeckY = getActiveDeckY(destLayout, targetLoc.id);
+            const sameTerrace =
+              targetLoc.districtId === this.activeDistrictId &&
+              Math.abs(destDeckY - this.activeDeckY) < 2;
+            if (sameTerrace) {
+              const zone = this.currentLayout.zones.find((z) => z.locationId === targetLoc.id);
+              const destX = zone ? zone.center[0] : getSpawnPositionForLocation(destLayout, targetLoc.id).x;
+              const destZ = zone ? zone.center[1] : getSpawnPositionForLocation(destLayout, targetLoc.id).z;
+              this.player.setWalkTarget(new THREE.Vector3(destX, this.activeDeckY, destZ), () => {
+                gameStore.syncWalkedLocation(targetLoc.id);
+                gameStore.clearPendingWalkTarget();
+              });
+            } else {
+              const matchingGate =
+                this.currentLayout.gates.find(
+                  (g) => g.targetLocationId === targetLoc.id && Math.abs((g.deckY ?? this.activeDeckY) - this.activeDeckY) < 2,
+                ) ??
+                this.currentLayout.gates.find(
+                  (g) =>
+                    WORLD_INDEX.locationsById[g.targetLocationId]?.districtId === targetLoc.districtId &&
+                    Math.abs((g.deckY ?? this.activeDeckY) - this.activeDeckY) < 2,
+                ) ??
+                this.currentLayout.gates[0];
+              if (matchingGate) {
+                this.player.setWalkTarget(
+                  new THREE.Vector3(matchingGate.pos[0], this.activeDeckY, matchingGate.pos[1]),
+                  () => {
+                    gameStore.travelToLocation(targetLoc.id);
+                  },
+                );
+              } else {
+                gameStore.travelToLocation(targetLoc.id);
+              }
+            }
+          }
+        } else if (!walkReq) {
+          this.activeWalkReqMs = 0;
+        }
+
+        this.player.update(
+          dt,
+          this.cameraYaw,
+          this.physics,
+          this.currentLayout,
+          !blocked,
+          isCatastrophe,
+        );
+
+        const focusedNpcId = this.interaction.update(updatedState, blocked);
+        this.npcManager.update(
+          dt,
+          this.elapsedSec,
+          updatedState,
+          this.player.position,
+          activeDialog?.npcId ?? null,
+          focusedNpcId,
+          gameStore.getTrackedNpcId(),
+          isCatastrophe,
+        );
+
+        if (this.elapsedSec - this.lastDerivedRefreshSec > 0.35) {
+          this.lastDerivedRefreshSec = this.elapsedSec;
+          this.cachedDerivedQuests = gameStore.getDerivedQuests();
+        }
+        this.worldMarkers.group.visible = true;
+        this.worldMarkers.update(
+          this.elapsedSec,
+          updatedState,
+          this.cachedDerivedQuests,
+          this.npcManager,
+          this.currentLayout,
+          this.activeDeckY,
+          this.player.position,
+          gameStore.getActiveWalkCue(),
+        );
+      } else {
+        this.worldMarkers.group.visible = false;
+      }
 
       this.updateCamera(
         dt,
@@ -715,6 +916,17 @@ export class DioramaRenderer {
         isCatastrophe,
         updatedState.settings.reduceMotion,
       );
+    }
+
+    // Dynamically toggle expensive post-processing passes based on camera shot
+    const camTargetDist = this.camPos.distanceTo(this.camLookAt);
+    const shadowsEnabled = !this.isSoftwareGl && this.activeTier !== 'eco' && camTargetDist < 120;
+    this.sunLight.castShadow = shadowsEnabled;
+    if (this.dofPass) {
+      this.dofPass.enabled = !this.cutsceneOverride && camTargetDist < 42;
+    }
+    if (this.godRaysPass) {
+      this.godRaysPass.enabled = this.cutsceneOverride?.atmospherePreset !== 'sepia_211';
     }
 
     if (this.composer && !this.isSoftwareGl) {
@@ -744,9 +956,36 @@ export class DioramaRenderer {
       this.sunLight.color.copy(this._sunNoon).lerp(this._sunDusk, k);
     }
 
+    if (this.cutsceneOverride?.atmospherePreset === 'sepia_211') {
+      this._skyColor.set('#2c2116');
+      this.fog.density = 0.0022;
+      this.sunLight.color.set('#e5b472');
+      this.sunLight.intensity = 1.65;
+      this.hemiLight.color.set('#d9b88c');
+      this.renderer.toneMappingExposure = 0.96;
+    } else if (this.cutsceneOverride?.atmospherePreset === 'whiteout') {
+      this._skyColor.set('#d8d3c9');
+      this.fog.density = 0.0032;
+      this.sunLight.color.set('#fff6e8');
+      this.sunLight.intensity = 2.6;
+      this.hemiLight.color.set('#f5f1e8');
+      this.renderer.toneMappingExposure = 1.24;
+    } else if (this.cutsceneOverride?.atmospherePreset === 'cold_start') {
+      this._skyColor.set('#202836');
+      this.fog.density = 0.0016;
+      this.sunLight.color.set('#c7d9f0');
+      this.sunLight.intensity = 1.75;
+      this.hemiLight.color.set('#b8cbe6');
+      this.renderer.toneMappingExposure = 0.98;
+    } else {
+      this.fog.density = 0.0012 + dread * 0.0011;
+      this.sunLight.intensity = THREE.MathUtils.lerp(2.25, 1.55, dread);
+      this.hemiLight.color.set('#cfe0ff');
+      this.renderer.toneMappingExposure = 1.05;
+    }
+
     this.scene.background = this._skyColor;
     this.fog.color.copy(this._skyColor);
-    this.fog.density = 0.0012 + dread * 0.0011;
 
     // Follow camLookAt with directional shadow camera so shadows stay crisp across the 190m city
     const sunAngle = THREE.MathUtils.lerp(0.35, Math.PI - 0.35, t);
@@ -759,7 +998,6 @@ export class DioramaRenderer {
       this.camLookAt.z + sunOffZ,
     );
     this.sunLight.target.position.copy(this.camLookAt);
-    this.sunLight.intensity = THREE.MathUtils.lerp(2.25, 1.55, dread);
 
     this.chronarch.update(minutesOfDay, this.elapsedSec, dread, loopCount, reduceMotion);
   }
@@ -772,7 +1010,46 @@ export class DioramaRenderer {
   ): void {
     if (!this.player) return;
 
-    if (!hasStarted) {
+    let desiredFov = 46;
+    let shouldSnapCut = false;
+
+    if (this.cutsceneOverride) {
+      const [cx, cy, cz] = this.cutsceneOverride.cameraPos;
+      const [lx, ly, lz] = this.cutsceneOverride.cameraLookAt;
+      desiredFov = this.cutsceneOverride.fov ?? 46;
+
+      if (this.cutsceneOverride.stepId !== this.lastCutsceneStepId) {
+        const prevStepId = this.lastCutsceneStepId;
+        this.lastCutsceneStepId = this.cutsceneOverride.stepId ?? null;
+        if (prevStepId === null || this.cutsceneOverride.cutOnEnter) {
+          shouldSnapCut = true;
+        }
+      }
+
+      if (this.cutsceneOverride.allowFreeLook) {
+        const dx = lx - cx;
+        const dy = ly - cy;
+        const dz = lz - cz;
+        const dist = Math.max(10, Math.hypot(dx, dy, dz));
+        const baseYaw = Math.atan2(dx, dz);
+        const yaw = baseYaw + (this.cameraYaw - 0.45) * 0.65;
+        const pitch = THREE.MathUtils.clamp(0.35 + (this.cameraPitch - 0.52) * 0.55, -0.35, 0.95);
+        this._desiredCamPos.set(cx, cy, cz);
+        this._desiredCamTarget.set(
+          cx + Math.sin(yaw) * Math.cos(pitch) * dist,
+          cy + Math.sin(pitch) * dist,
+          cz + Math.cos(yaw) * Math.cos(pitch) * dist,
+        );
+      } else {
+        const dx = cx - lx;
+        const dz = cz - lz;
+        const yaw = this.cutsceneOverride.orbitYawOffset;
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        this._desiredCamPos.set(lx + dx * cosY - dz * sinY, cy, lz + dx * sinY + dz * cosY);
+        this._desiredCamTarget.set(lx, ly, lz);
+      }
+    } else if (!hasStarted) {
       // Wide establishing showcase of the entire circular city, Pendelturm & Sky Chronarch
       const orbitYaw = this.elapsedSec * 0.11;
       this._desiredCamTarget.set(0, 125, 0);
@@ -796,18 +1073,35 @@ export class DioramaRenderer {
       );
     }
 
-    this.camLookAt.x = THREE.MathUtils.damp(this.camLookAt.x, this._desiredCamTarget.x, 8, dt);
-    this.camLookAt.y = THREE.MathUtils.damp(this.camLookAt.y, this._desiredCamTarget.y, 8, dt);
-    this.camLookAt.z = THREE.MathUtils.damp(this.camLookAt.z, this._desiredCamTarget.z, 8, dt);
+    if (shouldSnapCut || reduceMotion) {
+      this.camLookAt.copy(this._desiredCamTarget);
+      this.camPos.copy(this._desiredCamPos);
+      if (Math.abs(this.camera.fov - desiredFov) > 0.05) {
+        this.camera.fov = desiredFov;
+        this.camera.updateProjectionMatrix();
+      }
+    } else {
+      const dampLambda = this.cutsceneOverride ? 18 : 8;
+      this.camLookAt.x = THREE.MathUtils.damp(this.camLookAt.x, this._desiredCamTarget.x, dampLambda, dt);
+      this.camLookAt.y = THREE.MathUtils.damp(this.camLookAt.y, this._desiredCamTarget.y, dampLambda, dt);
+      this.camLookAt.z = THREE.MathUtils.damp(this.camLookAt.z, this._desiredCamTarget.z, dampLambda, dt);
 
-    this.camPos.x = THREE.MathUtils.damp(this.camPos.x, this._desiredCamPos.x, 7, dt);
-    this.camPos.y = THREE.MathUtils.damp(this.camPos.y, this._desiredCamPos.y, 7, dt);
-    this.camPos.z = THREE.MathUtils.damp(this.camPos.z, this._desiredCamPos.z, 7, dt);
+      const posLambda = this.cutsceneOverride ? 16 : 7;
+      this.camPos.x = THREE.MathUtils.damp(this.camPos.x, this._desiredCamPos.x, posLambda, dt);
+      this.camPos.y = THREE.MathUtils.damp(this.camPos.y, this._desiredCamPos.y, posLambda, dt);
+      this.camPos.z = THREE.MathUtils.damp(this.camPos.z, this._desiredCamPos.z, posLambda, dt);
+
+      const nextFov = THREE.MathUtils.damp(this.camera.fov, desiredFov, 10, dt);
+      if (Math.abs(nextFov - this.camera.fov) > 0.02) {
+        this.camera.fov = nextFov;
+        this.camera.updateProjectionMatrix();
+      }
+    }
 
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLookAt);
 
-    if (this.dofEffect) {
+    if (this.dofEffect && this.dofPass?.enabled) {
       this.dofEffect.target = this.camLookAt;
     }
   }
@@ -833,7 +1127,9 @@ export class DioramaRenderer {
     dom.removeEventListener('webglcontextlost', this.onContextLost);
     dom.removeEventListener('webglcontextrestored', this.onContextRestored);
 
+    this.disposeP2FlashbackStage();
     this.disposeActiveActors();
+    this.worldMarkers.dispose();
     this.cityScene.dispose();
     this.chronarch.dispose();
     this.textures.dispose();

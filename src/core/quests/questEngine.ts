@@ -313,7 +313,13 @@ export function evaluateObjectiveCompleted(
   state: GameState,
   solvedQuests?: Set<string>,
 ): boolean {
-  if (obj.grants && Boolean(state.meta.knownFacts[obj.grants])) {
+  if (
+    obj.grants &&
+    obj.verb !== 'give' &&
+    obj.verb !== 'decide' &&
+    obj.verb !== 'be_at' &&
+    Boolean(state.meta.knownFacts[obj.grants])
+  ) {
     return true;
   }
 
@@ -341,7 +347,9 @@ export function evaluateObjectiveCompleted(
       return (
         state.run.inspectedToday.includes(obj.target) ||
         state.meta.foundChalkMarks.includes(obj.target) ||
-        state.meta.prologue.p2Examined.includes(obj.target)
+        state.meta.prologue.p2Examined.includes(obj.target) ||
+        (obj.target === 'prologue_tick_wind' && state.meta.prologue.tickWound) ||
+        (obj.target === 'prologue_note_read' && state.meta.prologue.noteRead)
       );
     case 'deduce':
       return state.meta.discoveredDeductions.includes(obj.target);
@@ -462,8 +470,11 @@ export function deriveQuestState(
       : false;
     const isMetaSolved =
       q.persistence === 'meta' && !q.repeatable && solvedLookup.has(q.id);
+    const isPrologueDone =
+      q.type === 'prologue' && state.meta.prologue.completed && state.meta.loopCount >= 2;
     const isSolved =
-      !excluded && (isMetaSolved || evaluateQuestCondition(q.solvedWhen, state, solvedLookup));
+      !excluded &&
+      (isPrologueDone || isMetaSolved || evaluateQuestCondition(q.solvedWhen, state, solvedLookup));
 
     const watchedFacts = collectQuestWatchedFactIds(q);
     const fadedFactIds = !isSolved

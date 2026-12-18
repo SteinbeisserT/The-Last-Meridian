@@ -6,6 +6,7 @@ import { formatGameTime } from '../core/time';
 export function SaveLoadModal() {
   const [slots, setSlots] = useState(() => listSaveSlots());
   const [importError, setImportError] = useState<string | null>(null);
+  const canSaveCurrentRun = gameStore.getState().meta.hasStarted;
 
   const refresh = () => setSlots(listSaveSlots());
 
@@ -56,7 +57,7 @@ export function SaveLoadModal() {
 
   return (
     <div
-      class="fixed inset-0 z-30 flex items-center justify-center bg-[#06070a]/82 p-4"
+      class="fixed inset-0 z-40 flex items-center justify-center bg-[#06070a]/82 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="saves-title"
@@ -64,7 +65,7 @@ export function SaveLoadModal() {
       <div class="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[var(--border-brass)] bg-[#0f1219] p-6 shadow-2xl">
         <div class="flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <h2 id="saves-title" class="font-display text-2xl font-bold text-[#f4ede0]">
-            Speichern & Laden
+            {canSaveCurrentRun ? 'Speichern & Laden' : 'Spielstände & Import'}
           </h2>
           <button
             type="button"
@@ -96,13 +97,15 @@ export function SaveLoadModal() {
                 </div>
 
                 <div class="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleSaveSlot(slot.id, slot.label)}
-                    class="min-h-[44px] sm:min-h-[38px] rounded-lg bg-[#d4a84f] px-3 py-1.5 text-xs font-semibold text-[#111319] hover:bg-[#e5ba62]"
-                  >
-                    Speichern
-                  </button>
+                  {canSaveCurrentRun && (
+                    <button
+                      type="button"
+                      onClick={() => handleSaveSlot(slot.id, slot.label)}
+                      class="min-h-[44px] sm:min-h-[38px] rounded-lg bg-[#d4a84f] px-3 py-1.5 text-xs font-semibold text-[#111319] hover:bg-[#e5ba62]"
+                    >
+                      Speichern
+                    </button>
+                  )}
                   {existing && (
                     <>
                       <button
@@ -148,13 +151,19 @@ export function SaveLoadModal() {
         </div>
 
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-          <button
-            type="button"
-            onClick={handleExport}
-            class="min-h-[44px] sm:min-h-[40px] rounded-lg border border-[var(--border-brass)] bg-[#171c27] px-4 py-2 text-xs font-medium text-[#f2d388] hover:bg-[#222836]"
-          >
-            Als JSON-Datei exportieren
-          </button>
+          {canSaveCurrentRun ? (
+            <button
+              type="button"
+              onClick={handleExport}
+              class="min-h-[44px] sm:min-h-[40px] rounded-lg border border-[var(--border-brass)] bg-[#171c27] px-4 py-2 text-xs font-medium text-[#f2d388] hover:bg-[#222836]"
+            >
+              Als JSON-Datei exportieren
+            </button>
+          ) : (
+            <span class="text-xs text-[#9c9484]">
+              Importiere eine gesicherte Datei oder lade einen gespeicherten Platz.
+            </span>
+          )}
 
           <label class="inline-flex min-h-[44px] sm:min-h-[40px] cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[#171c27] px-4 py-2 text-xs font-medium text-[#e8e2d5] hover:border-[#d4a84f]">
             JSON-Datei importieren
